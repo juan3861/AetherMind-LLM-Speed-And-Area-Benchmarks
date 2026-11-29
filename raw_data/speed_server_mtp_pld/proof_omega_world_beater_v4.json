@@ -1,0 +1,1496 @@
+{
+  "benchmark": "AetherMind Omega World-Beater Arena v4 (30B-35B MoE + C: Physical Staging + Omega-RLM v4)",
+  "generated_at": "2026-11-28 22:35:20",
+  "governor_events": [
+    "[CAUTELA -> MESTRIA-10C] (RLM4 Code T2) Pressao moderada (Commit=3.81GiB, RAM=1.81GiB, Jitter=0.4ms). Mantendo MESTRE-MOE 10c c/ <think>!",
+    "[CAUTELA -> MESTRIA-10C] (Opus OPUS_06_mediana_dois_arrays_ordenados) Pressao moderada (Commit=3.31GiB, RAM=1.48GiB, Jitter=0.1ms). Mantendo MESTRE-MOE 10c c/ <think>!"
+  ],
+  "models": {
+    "v4_qwen36_35b_a3b_opus47_apex_mtp_icompact": {
+      "id": "v4_qwen36_35b_a3b_opus47_apex_mtp_icompact",
+      "phase": "Phase 5 World-Beater #4 (Qwen3.6-35B-A3B Opus 4.7 APEX-MTP I-Compact)",
+      "name": "Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-APEX-MTP",
+      "quant": "I-Compact",
+      "size_gb": 16.14,
+      "params": "35B-A3B MoE",
+      "boot_seconds": 20.03,
+      "hardware_profile": "CPU 10c MoE mmap + MTP (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 draft-mtp n=2)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 5.14,
+          "pp": 15.42,
+          "boot_s": 27.02
+        },
+        {
+          "profile": "CPU 10c MoE mmap + MTP (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 draft-mtp n=2)",
+          "boot_ok": true,
+          "tg": 5.98,
+          "pp": 12.09,
+          "boot_s": 30.35
+        }
+      ],
+      "pp_tok_s": 12.09,
+      "tg_tok_s": 5.98,
+      "used_rlm": false,
+      "status": "SKIPPED_SLOW_UNDER_6_TPS",
+      "completed": true
+    },
+    "v4_qwen36_35b_a3b_opus47_i1_iq4xs": {
+      "id": "v4_qwen36_35b_a3b_opus47_i1_iq4xs",
+      "phase": "Phase 5 World-Beater #5 (Qwen3.6-35B-A3B Opus 4.7 i1-IQ4_XS)",
+      "name": "Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled",
+      "quant": "i1-IQ4_XS",
+      "size_gb": 17.44,
+      "params": "35B-A3B MoE",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 + ngram-mod)",
+          "boot_ok": true,
+          "aborted_safety": true,
+          "tg": 0.0,
+          "pp": 0.0
+        }
+      ],
+      "status": "SUSPENDED_OR_BOOT_FAILED",
+      "completed": false
+    },
+    "v4_huihui_qwen36_35b_a3b_opus47_mtp_q4k": {
+      "id": "v4_huihui_qwen36_35b_a3b_opus47_mtp_q4k",
+      "phase": "Phase 5 World-Beater #6 (Huihui Qwen3.6-35B-A3B Opus 4.7 MTP Q4_K)",
+      "name": "Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-MTP",
+      "quant": "Q4_K",
+      "size_gb": 20.22,
+      "params": "35B-A3B MoE",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 + ngram-mod)",
+          "boot_ok": true,
+          "aborted_safety": true,
+          "tg": 0.0,
+          "pp": 0.0
+        }
+      ],
+      "status": "SUSPENDED_OR_BOOT_FAILED",
+      "completed": false
+    },
+    "v4_qwen36_35b_a3b_opus47_apex_mtp_imini_rlm4": {
+      "id": "v4_qwen36_35b_a3b_opus47_apex_mtp_imini_rlm4",
+      "phase": "Phase 5 World-Beater #1 (APEX-MTP I-Mini c/ Omega-RLM v4 <think>)",
+      "name": "Qwen3.6-35B-A3B-Claude-4.7-Opus-APEX-MTP [Omega-v4]",
+      "quant": "I-Mini",
+      "size_gb": 13.29,
+      "params": "35B-A3B MoE",
+      "boot_seconds": 4.89,
+      "hardware_profile": "CPU 10c MoE mmap + MTP (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 draft-mtp n=2)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 6.06,
+          "pp": 15.37,
+          "boot_s": 18.47
+        },
+        {
+          "profile": "CPU 10c MoE mmap + MTP (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 draft-mtp n=2)",
+          "boot_ok": true,
+          "tg": 10.74,
+          "pp": 21.95,
+          "boot_s": 7.84
+        }
+      ],
+      "governor_light_mode": true,
+      "governor_events": [
+        "[CAUTELA -> MODO LEVE] (Area 7/13) Pressao detectada (Commit=3.88GiB, RAM=1.54GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!"
+      ],
+      "pp_tok_s": 21.95,
+      "tg_tok_s": 11.38,
+      "norm_tg_tok_s": 11.38,
+      "lambda_raw_tg_tok_s": 11.15,
+      "lambda_wall_tps": 7.93,
+      "baseline_13_areas": 36,
+      "score_13_areas": 38,
+      "baseline_opus": 5,
+      "score_opus": 5,
+      "pts": 88,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 2,
+          "passed": 2,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "FAIL (Codigo vazio retornado.)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": false,
+          "result": "FAIL (RUNTIME_ERROR[0]: IndexError: list index out of ra)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": false,
+          "result": "FAIL (FAIL_ASSERTION[0]: assert tsp_aberto([[0]]) == 0)"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        }
+      },
+      "completed": true
+    },
+    "v4_yoyo_v2_30b_a3b_opus46_i1_iq3m_rlm4": {
+      "id": "v4_yoyo_v2_30b_a3b_opus46_i1_iq3m_rlm4",
+      "phase": "Phase 5 World-Beater #2 (YOYO-V2 IQ3_M c/ Omega-RLM v4 <think>)",
+      "name": "Qwen3-30B-A3B-YOYO-V2-Claude-4.6-Opus [Omega-v4]",
+      "quant": "i1-IQ3_M",
+      "size_gb": 12.58,
+      "params": "30B-A3B MoE",
+      "boot_seconds": 3.51,
+      "hardware_profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 + ngram-mod)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=3072 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 7.23,
+          "pp": 10.79,
+          "boot_s": 5.1
+        }
+      ],
+      "governor_light_mode": false,
+      "governor_events": [
+        "[DISJUNTOR CRITICO ANTI-TRAVAMENTO] (RLM4 Code T3) Commit=2.83GiB, RAM=1.13GiB, Jitter=0.3ms! Suspendendo teste na hora e ativando MODO LEVE!",
+        "[CAUTELA -> MODO LEVE] (13A T01_3) Pressao detectada (Commit=2.22GiB, RAM=4.61GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 2/13) Pressao detectada (Commit=2.34GiB, RAM=4.02GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T02_1) Pressao detectada (Commit=2.34GiB, RAM=4.02GiB, Jitter=0.2ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T02_2) Pressao detectada (Commit=2.23GiB, RAM=3.18GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T02_3) Pressao detectada (Commit=2.15GiB, RAM=3.25GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 3/13) Pressao detectada (Commit=2.18GiB, RAM=3.20GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T03_1) Pressao detectada (Commit=2.18GiB, RAM=3.19GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T03_2) Pressao detectada (Commit=2.21GiB, RAM=3.10GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T03_3) Pressao detectada (Commit=2.23GiB, RAM=3.08GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 4/13) Pressao detectada (Commit=2.29GiB, RAM=3.08GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T04_1) Pressao detectada (Commit=2.30GiB, RAM=3.10GiB, Jitter=0.2ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T04_2) Pressao detectada (Commit=2.30GiB, RAM=2.98GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T04_3) Pressao detectada (Commit=2.23GiB, RAM=2.91GiB, Jitter=0.6ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 5/13) Pressao detectada (Commit=2.22GiB, RAM=2.85GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T05_1) Pressao detectada (Commit=2.22GiB, RAM=2.85GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T05_2) Pressao detectada (Commit=2.07GiB, RAM=2.59GiB, Jitter=0.7ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T05_3) Pressao detectada (Commit=2.13GiB, RAM=2.57GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 6/13) Pressao detectada (Commit=2.24GiB, RAM=2.65GiB, Jitter=0.6ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T06_1) Pressao detectada (Commit=2.24GiB, RAM=2.65GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T06_2) Pressao detectada (Commit=2.02GiB, RAM=2.42GiB, Jitter=0.2ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T06_3) Pressao detectada (Commit=1.98GiB, RAM=2.34GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 7/13) Pressao detectada (Commit=1.95GiB, RAM=2.32GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T07_1) Pressao detectada (Commit=2.00GiB, RAM=2.35GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T07_2) Pressao detectada (Commit=2.07GiB, RAM=2.39GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T07_3) Pressao detectada (Commit=1.99GiB, RAM=2.34GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 8/13) Pressao detectada (Commit=2.04GiB, RAM=2.36GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T08_1) Pressao detectada (Commit=2.04GiB, RAM=2.36GiB, Jitter=0.6ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T08_2) Pressao detectada (Commit=2.03GiB, RAM=2.35GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T08_3) Pressao detectada (Commit=1.91GiB, RAM=2.28GiB, Jitter=0.2ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 9/13) Pressao detectada (Commit=2.05GiB, RAM=2.35GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T09_1) Pressao detectada (Commit=2.06GiB, RAM=2.35GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T09_2) Pressao detectada (Commit=2.05GiB, RAM=2.35GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T09_3) Pressao detectada (Commit=2.24GiB, RAM=2.51GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 10/13) Pressao detectada (Commit=2.37GiB, RAM=2.60GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T10_1) Pressao detectada (Commit=2.38GiB, RAM=2.61GiB, Jitter=0.2ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T12_2) Pressao detectada (Commit=2.39GiB, RAM=2.60GiB, Jitter=0.2ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T12_3) Pressao detectada (Commit=2.35GiB, RAM=2.54GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Area 13/13) Pressao detectada (Commit=2.14GiB, RAM=2.35GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T13_1) Pressao detectada (Commit=2.12GiB, RAM=2.33GiB, Jitter=0.6ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T13_2) Pressao detectada (Commit=2.03GiB, RAM=2.27GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (13A T13_3) Pressao detectada (Commit=2.11GiB, RAM=2.35GiB, Jitter=0.2ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Inicio Fase B RLM4) Pressao detectada (Commit=2.04GiB, RAM=2.26GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Text T1) Pressao detectada (Commit=2.04GiB, RAM=2.26GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Text T2) Pressao detectada (Commit=1.79GiB, RAM=2.07GiB, Jitter=0.3ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Text T1) Pressao detectada (Commit=2.20GiB, RAM=2.38GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Text T2) Pressao detectada (Commit=2.24GiB, RAM=2.43GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Inicio Fase C Opus) Pressao detectada (Commit=2.37GiB, RAM=2.51GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Opus OPUS_01_regex_plus_star_dot) Pressao detectada (Commit=2.37GiB, RAM=2.51GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Code T1) Pressao detectada (Commit=2.33GiB, RAM=2.39GiB, Jitter=0.6ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Code T2) Pressao detectada (Commit=2.05GiB, RAM=2.15GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Code T3) Pressao detectada (Commit=1.93GiB, RAM=1.98GiB, Jitter=0.1ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (Opus OPUS_02_parser_unario_potencia_direita) Pressao detectada (Commit=2.19GiB, RAM=2.15GiB, Jitter=0.4ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Code T1) Pressao detectada (Commit=1.87GiB, RAM=1.87GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!",
+        "[CAUTELA -> MODO LEVE] (RLM4 Code T2) Pressao detectada (Commit=2.14GiB, RAM=2.01GiB, Jitter=0.5ms). Ativando MODO LEVE (-t 4 mmap, pausa 0.35s)!"
+      ],
+      "pp_tok_s": 10.79,
+      "tg_tok_s": 7.87,
+      "norm_tg_tok_s": 7.87,
+      "lambda_raw_tg_tok_s": 6.42,
+      "lambda_wall_tps": 5.22,
+      "baseline_13_areas": 37,
+      "score_13_areas": 37,
+      "baseline_opus": 6,
+      "score_opus": 7,
+      "pts": 107,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 1,
+          "passed": 1,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": true,
+          "result": "PASS (Omega-RLM v4)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        }
+      },
+      "completed": true
+    },
+    "v4_qwen36_35b_a3b_opus47_apex_mtp_imini_rlm4_r2": {
+      "id": "v4_qwen36_35b_a3b_opus47_apex_mtp_imini_rlm4_r2",
+      "phase": "Phase 5 World-Beater #1 (APEX-MTP I-Mini v4.2: budget=768 + c=4096)",
+      "name": "Qwen3.6-35B-A3B-Claude-4.7-Opus-APEX-MTP [Omega-v4.2]",
+      "quant": "I-Mini",
+      "size_gb": 13.29,
+      "params": "35B-A3B MoE",
+      "boot_seconds": 4.87,
+      "hardware_profile": "CPU 10c MoE mmap + MTP (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 draft-mtp n=2)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 8.34,
+          "pp": 23.46,
+          "boot_s": 8.79
+        },
+        {
+          "profile": "CPU 10c MoE mmap + MTP (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 draft-mtp n=2)",
+          "boot_ok": true,
+          "tg": 11.61,
+          "pp": 24.34,
+          "boot_s": 3.85
+        }
+      ],
+      "governor_light_mode": false,
+      "governor_events": [
+        "[CAUTELA -> MESTRIA-10C] (RLM4 Code T2) Pressao moderada (Commit=3.81GiB, RAM=1.81GiB, Jitter=0.4ms). Mantendo MESTRE-MOE 10c c/ <think>!"
+      ],
+      "pp_tok_s": 24.34,
+      "tg_tok_s": 11.61,
+      "norm_tg_tok_s": 9.65,
+      "lambda_raw_tg_tok_s": 9.88,
+      "lambda_wall_tps": 7.77,
+      "baseline_13_areas": 36,
+      "score_13_areas": 38,
+      "baseline_opus": 5,
+      "score_opus": 7,
+      "pts": 108,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 2,
+          "passed": 2,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": true,
+          "result": "PASS (Omega-RLM v4.2)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": true,
+          "result": "PASS (Omega-RLM v4.2)"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        }
+      },
+      "completed": true
+    },
+    "v4_gemma4_26b_a4b_opus_apex_imini": {
+      "id": "v4_gemma4_26b_a4b_opus_apex_imini",
+      "phase": "Phase 5 World-Beater #2 (Gemma-4-26B-A4B Claude Opus APEX I-Mini)",
+      "name": "gemma-4-26B-A4B-it-Claude-Opus-Distill-APEX",
+      "quant": "I-Mini",
+      "size_gb": 12.09,
+      "params": "26B-A4B MoE",
+      "boot_seconds": 4.91,
+      "hardware_profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 9.48,
+          "pp": 23.36,
+          "boot_s": 6.69
+        }
+      ],
+      "governor_light_mode": false,
+      "governor_events": [
+        "[CAUTELA -> MESTRIA-10C] (RLM4 Code T2) Pressao moderada (Commit=3.81GiB, RAM=1.81GiB, Jitter=0.4ms). Mantendo MESTRE-MOE 10c c/ <think>!",
+        "[CAUTELA -> MESTRIA-10C] (Opus OPUS_06_mediana_dois_arrays_ordenados) Pressao moderada (Commit=3.31GiB, RAM=1.48GiB, Jitter=0.1ms). Mantendo MESTRE-MOE 10c c/ <think>!"
+      ],
+      "pp_tok_s": 23.36,
+      "tg_tok_s": 9.48,
+      "norm_tg_tok_s": 8.09,
+      "lambda_raw_tg_tok_s": 6.04,
+      "lambda_wall_tps": 5.09,
+      "baseline_13_areas": 37,
+      "score_13_areas": 37,
+      "baseline_opus": 6,
+      "score_opus": 6,
+      "pts": 97,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 1,
+          "passed": 1,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "FAIL (SyntaxError na linha 2: unterminated string literal (detecte)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": false,
+          "result": "FAIL (RUNTIME_ERROR[0]: NameError: name 'novasclausulas' is not de)"
+        }
+      },
+      "completed": true
+    },
+    "v4_gpt_oss_20b_opus45_i1_iq4xs": {
+      "id": "v4_gpt_oss_20b_opus45_i1_iq4xs",
+      "phase": "Phase 5 World-Beater #3 (GPT-OSS-20B Claude 4.5 Opus Heretic i1-IQ4_XS)",
+      "name": "OpenAI-gpt-oss-20B-Claude-4.5-Opus-Heretic-i1",
+      "quant": "i1-IQ4_XS",
+      "size_gb": 11.27,
+      "params": "21B-A3.6B MoE",
+      "boot_seconds": 3.92,
+      "hardware_profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 11.67,
+          "pp": 24.61,
+          "boot_s": 11.62
+        }
+      ],
+      "governor_light_mode": false,
+      "governor_events": [
+        "[CAUTELA -> MESTRIA-10C] (RLM4 Code T2) Pressao moderada (Commit=3.81GiB, RAM=1.81GiB, Jitter=0.4ms). Mantendo MESTRE-MOE 10c c/ <think>!",
+        "[CAUTELA -> MESTRIA-10C] (Opus OPUS_06_mediana_dois_arrays_ordenados) Pressao moderada (Commit=3.31GiB, RAM=1.48GiB, Jitter=0.1ms). Mantendo MESTRE-MOE 10c c/ <think>!"
+      ],
+      "pp_tok_s": 24.61,
+      "tg_tok_s": 13.51,
+      "norm_tg_tok_s": 13.51,
+      "lambda_raw_tg_tok_s": 8.76,
+      "lambda_wall_tps": 7.09,
+      "baseline_13_areas": 35,
+      "score_13_areas": 37,
+      "baseline_opus": 4,
+      "score_opus": 6,
+      "pts": 97,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 1,
+          "passed": 1,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": true,
+          "result": "PASS (Omega-RLM v4.2)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": false,
+          "result": "FAIL (SyntaxError na linha 30: unmatched ')')"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": false,
+          "result": "FAIL (FAIL_ASSERTION[1]: assert float(mediana_ordenada([1, 2], [3,)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": true,
+          "result": "PASS (Omega-RLM v4.2)"
+        }
+      },
+      "completed": true
+    },
+    "v4_glm47_flash_opus45_v2_i1_iq3xs": {
+      "id": "v4_glm47_flash_opus45_v2_i1_iq3xs",
+      "phase": "Phase 5 World-Beater #4 (GLM-4.7-Flash Claude Opus 4.5 v2 i1-IQ3_XS)",
+      "name": "GLM-4.7-Flash-Claude-Opus-4.5-High-Reasoning-Distill-v2",
+      "quant": "i1-IQ3_XS",
+      "size_gb": 11.5,
+      "params": "30B-A3B MoE",
+      "boot_seconds": 3.87,
+      "hardware_profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 6.52,
+          "pp": 16.5,
+          "boot_s": 5.71
+        }
+      ],
+      "governor_light_mode": false,
+      "governor_events": [
+        "[CAUTELA -> MESTRIA-10C] (RLM4 Code T2) Pressao moderada (Commit=3.81GiB, RAM=1.81GiB, Jitter=0.4ms). Mantendo MESTRE-MOE 10c c/ <think>!",
+        "[CAUTELA -> MESTRIA-10C] (Opus OPUS_06_mediana_dois_arrays_ordenados) Pressao moderada (Commit=3.31GiB, RAM=1.48GiB, Jitter=0.1ms). Mantendo MESTRE-MOE 10c c/ <think>!"
+      ],
+      "pp_tok_s": 16.5,
+      "tg_tok_s": 6.52,
+      "norm_tg_tok_s": 6.11,
+      "lambda_raw_tg_tok_s": 6.02,
+      "lambda_wall_tps": 5.37,
+      "baseline_13_areas": 30,
+      "score_13_areas": 34,
+      "baseline_opus": 1,
+      "score_opus": 1,
+      "pts": 44,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 2,
+          "passed": 2,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 0,
+          "passed": 1,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 2,
+          "passed": 2,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 2,
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": false,
+          "result": "ERROR (timed out)"
+        }
+      },
+      "completed": true
+    },
+    "v4_gemma4_26b_a4b_opus47_q3km": {
+      "id": "v4_gemma4_26b_a4b_opus47_q3km",
+      "phase": "Phase 5 World-Beater #5 (Gemma-4-26B-A4B Opus 4.7 Q3_K_M)",
+      "name": "gemma-4-26b-a4b-opus-4.7-distilled",
+      "quant": "Q3_K_M",
+      "size_gb": 12.37,
+      "params": "26B-A4B MoE",
+      "boot_seconds": 4.96,
+      "hardware_profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 10.51,
+          "pp": 26.04,
+          "boot_s": 4.23
+        }
+      ],
+      "governor_light_mode": false,
+      "governor_events": [
+        "[CAUTELA -> MESTRIA-10C] (RLM4 Code T2) Pressao moderada (Commit=3.81GiB, RAM=1.81GiB, Jitter=0.4ms). Mantendo MESTRE-MOE 10c c/ <think>!",
+        "[CAUTELA -> MESTRIA-10C] (Opus OPUS_06_mediana_dois_arrays_ordenados) Pressao moderada (Commit=3.31GiB, RAM=1.48GiB, Jitter=0.1ms). Mantendo MESTRE-MOE 10c c/ <think>!"
+      ],
+      "pp_tok_s": 26.04,
+      "tg_tok_s": 11.15,
+      "norm_tg_tok_s": 11.15,
+      "lambda_raw_tg_tok_s": 9.22,
+      "lambda_wall_tps": 7.98,
+      "baseline_13_areas": 36,
+      "score_13_areas": 37,
+      "baseline_opus": 5,
+      "score_opus": 6,
+      "pts": 97,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 2,
+          "passed": 3,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 1,
+          "passed": 1,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "FAIL (SyntaxError na linha 18: '[' was never closed)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "FAIL (SyntaxError na linha 28: expected an indented block after 'e)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": true,
+          "result": "PASS (Omega-RLM v4.2)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": false,
+          "result": "FAIL (SyntaxError na linha 21: invalid syntax. Perhaps you forgot )"
+        }
+      },
+      "completed": true
+    },
+    "v4_qwen36_35b_a3b_opus47_i1_iq3xs_13g": {
+      "id": "v4_qwen36_35b_a3b_opus47_i1_iq3xs_13g",
+      "phase": "Phase 5 World-Beater #6 (Qwen3.6-35B-A3B Opus 4.7 i1-IQ3_XS 13.49 GiB)",
+      "name": "Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled",
+      "quant": "i1-IQ3_XS",
+      "size_gb": 13.49,
+      "params": "35B-A3B MoE",
+      "boot_seconds": 4.52,
+      "hardware_profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+      "profiles_tested": [
+        {
+          "profile": "CPU 10c MoE mmap (-t 10 -tb 12 0x5555500 KV q8_0 c=4096 + ngram-mod)",
+          "boot_ok": true,
+          "tg": 6.28,
+          "pp": 20.09,
+          "boot_s": 7.24
+        }
+      ],
+      "governor_light_mode": false,
+      "governor_events": [
+        "[CAUTELA -> MESTRIA-10C] (RLM4 Code T2) Pressao moderada (Commit=3.81GiB, RAM=1.81GiB, Jitter=0.4ms). Mantendo MESTRE-MOE 10c c/ <think>!",
+        "[CAUTELA -> MESTRIA-10C] (Opus OPUS_06_mediana_dois_arrays_ordenados) Pressao moderada (Commit=3.31GiB, RAM=1.48GiB, Jitter=0.1ms). Mantendo MESTRE-MOE 10c c/ <think>!"
+      ],
+      "pp_tok_s": 20.09,
+      "tg_tok_s": 7.94,
+      "norm_tg_tok_s": 7.49,
+      "lambda_raw_tg_tok_s": 7.94,
+      "lambda_wall_tps": 6.77,
+      "baseline_13_areas": 37,
+      "score_13_areas": 37,
+      "baseline_opus": 6,
+      "score_opus": 6,
+      "pts": 97,
+      "used_rlm": true,
+      "status": "COMPLETED",
+      "areas_detail": {
+        "01_reflexo_triagem": {
+          "name": "01. Reflexo / Triagem (Intenção e despacho ágil)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "02_engenharia_codigo": {
+          "name": "02. Engenharia de Código (Código, Refactor, Patches)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "03_matematica_provas": {
+          "name": "03. Matemática & Provas (Raciocínio formal e cálculo)",
+          "baseline_passed": 2,
+          "passed": 2,
+          "total": 3
+        },
+        "04_automacao_so_rpa": {
+          "name": "04. Automação de SO / RPA (Desktop, telas, janelas)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "05_memoria_perene": {
+          "name": "05. Memória Perene (Conhecimento contínuo e Grafo)",
+          "baseline_passed": 2,
+          "passed": 2,
+          "total": 3
+        },
+        "06_metacognicao": {
+          "name": "06. Metacognição (Auto-correção e estabilidade LTI)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "07_cadinho_redteam": {
+          "name": "07. Cadinho Red-Team (Fuzzing, segurança e auditoria)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "08_sintese_vocal": {
+          "name": "08. Síntese Vocal (Normalização fonética e prosódia TTS)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "09_multimodal_visao": {
+          "name": "09. Multimodal & Visão (Geometria de tela, SVG, OCR)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "10_planejamento_deliberativo": {
+          "name": "10. Planejamento Deliberativo (Planos encadeados e PDDL)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "11_raciocinio_cientifico": {
+          "name": "11. Raciocínio Científico (Física, Química, Engenharia)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "12_linguagem_discurso": {
+          "name": "12. Linguagem & Discurso (Coerência, síntese e lógica verbal)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        },
+        "13_governador_hardware": {
+          "name": "13. Governador de Hardware (Clocks, temperaturas e VRAM)",
+          "baseline_passed": 3,
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "opus_detail": {
+        "OPUS_01_regex_plus_star_dot": {
+          "name": "01. Motor Regex Puro com '.', '*' e '+' (Sem módulo re)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_02_parser_unario_potencia_direita": {
+          "name": "02. Parser Algébrico Sem eval() c/ Unário e '^' Associativo à Direita",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_03_dijkstra_k_pedagios_gratis": {
+          "name": "03. Dijkstra 2D no Espaço de Estados (Até K Arestas Grátis)",
+          "passed": false,
+          "result": "FAIL (Timeout excedido (8.0s) - provável loop infinito.)"
+        },
+        "OPUS_04_maior_retangulo_matriz_binaria": {
+          "name": "04. Pilha Monotônica 2D: Maior Retângulo de 1s em Matriz",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_05_bitmask_dp_tsp_aberto": {
+          "name": "05. Bitmask DP: Caminho Hamiltoniano Mínimo (TSP Aberto)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_06_mediana_dois_arrays_ordenados": {
+          "name": "06. Busca Particionada: Mediana de Dois Arrays Ordenados",
+          "passed": false,
+          "result": "FAIL (RUNTIME_ERROR[2]: IndexError: list index out of range)"
+        },
+        "OPUS_07_maior_parenteses_valido_trap": {
+          "name": "07. DP/Pilha de Índices: Maior Substring de Parênteses Válidos",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_08_trapping_rain_water": {
+          "name": "08. Two-Pointers: Água da Chuva Retida entre Barras",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_09_arvore_caminho_maximo_negativos": {
+          "name": "09. Árvore Binária: Maior Soma de Caminho Any-to-Any (c/ Negativos)",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        },
+        "OPUS_10_solver_dpll_sat_cnf": {
+          "name": "10. Solver Lógico DPLL SAT para Fórmulas CNF",
+          "passed": true,
+          "result": "PASS (Baseline)"
+        }
+      },
+      "completed": true
+    }
+  }
+}

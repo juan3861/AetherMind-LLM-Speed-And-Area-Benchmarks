@@ -202,3 +202,19 @@ Evaluated via `BENCHMARK_HIGH_CALIBER_RESULTS.json`, `BENCHMARK_CHALLENGERS_RESU
 2. **Thinking Toggle Is Task-Specific (`Qwen3-8B`):** Keeping `<think>` ON yields **98.0% (`66/66` Math, `27/27` Extract, `sd=0`)**, while toggling `<think>` OFF cuts generation tokens by **17.3× (`16.4 tok/correct`)**, fixes `code` truncations (`57/57`), and preserves `27/27` Extract—losing accuracy exclusively in multi-step `Math` (`52/66`).
 3. **Lambda-RLM Rescues Verbose Reasoning & Weak-Format Models:** `G9v3-3B` (`27/39 -> 38/39`), `Phi-4-reasoning-14B` (`3/39 -> 31/39`), `Gemma4-12B-Agentic` (`24/39 -> 38/39`, `3/10 -> 6/10` Opus), `Qwen3-1.7B` (`22/39 -> 36/39`, `0/10 -> 4/10` Opus), and `IBM-Grok4-1B` (`1/39 -> 25–30/39`) prove that formal-verifier feedback + prompt framing eliminates `<think>` exhaustion and formatting failures.
 4. **MoE vs. Dense Scaling on Xeon AVX2:** Sparse MoE models with `1.4B–3B` active parameters (`Ring-mini 2.0` at `20.82 tok/s`, `Qwen3-30B-A3B` at `8.14 tok/s`, `Qwen3.6-35B-A3B + MTP` at `7.05 tok/s` warm) consistently clear the `7.0 tok/s` Golden Rule, while dense `17B–27B` models (`Agents-A1` at `1.56 tok/s`, `Qwen3.8-27B-IQ3_XXS` at `1.68 tok/s`) collapse under DDR4 memory-bandwidth saturation.
+
+---
+
+## Category 5 — Arena World-Beater v4 / v4.2 (`28/11/2026`, `219 Unified Models`)
+
+Full dossier: [`RELATORIO_OMEGA_WORLD_BEATER_v4.md`](RELATORIO_OMEGA_WORLD_BEATER_v4.md) · Proof: [`raw_data/proof_omega_world_beater_v4.json`](raw_data/proof_omega_world_beater_v4.json) · Interactive Pillars: [`4_pilares.html`](4_pilares.html).
+
+| Model | Arch / Quant | Size | CPU Xeon `PP` / `TG` | 13 Areas (`Base->RLM`) | Opus (`Base->RLM`) | Total Score | Notes |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`Qwen3.6-35B-A3B-Claude-4.7-Opus-APEX-MTP [Omega-v4.2]`** | MoE 35B-A3B `I-Mini` | 13.29 GiB | `24.34` / **11.61** tok/s | **`36 -> 38/39`** | **`5 -> 7/10`** | **108 pts (#1)** | MTP (`n=2`), `OPUS_04`+`05` fixed via `--reasoning-budget 768` |
+| **`Qwen3-30B-A3B-YOYO-V2-Claude-4.6-Opus [Omega-v4]`** | MoE 30B-A3B `i1-IQ3_M` | 12.58 GiB | `10.79` / **7.87** tok/s | `37 -> 37/39` | **`6 -> 7/10`** | **107 pts (#2)** | `OPUS_09` fixed via Omega-RLM v4 |
+| **`OpenAI-gpt-oss-20B-Claude-4.5-Opus-Heretic-i1`** | MoE 21B-A3.6B `i1-IQ4_XS` | 11.27 GiB | `24.61` / **13.51** tok/s | `35 -> 37/39` | `4 -> 6/10` | **97 pts** | Fastest 97-pt model; only model to solve `OPUS_03` |
+| **`gemma-4-26b-a4b-opus-4.7-distilled`** | MoE 26B-A4B `Q3_K_M` | 12.37 GiB | `26.04` / **11.15** tok/s | `36 -> 37/39` | `5 -> 6/10` | **97 pts** | `OPUS_04` fixed via RLM v4.2 |
+| **`gemma-4-26B-A4B-it-Claude-Opus-Distill-APEX`** | MoE 26B-A4B `I-Mini` | 12.09 GiB | `23.36` / **9.48** tok/s | `37 -> 37/39` | `6 -> 6/10` | **97 pts** | 2.1× faster than `Gemma4-12B [Q4_K_M]` (`4.46 tok/s`) |
+| **`Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled`** | MoE 35B-A3B `i1-IQ3_XS` | 13.49 GiB | `20.09` / **7.94** tok/s | `37 -> 37/39` | `6 -> 6/10` | **97 pts** | `6/10` Opus Zero-Shot baseline |
+| **`GLM-4.7-Flash-Claude-Opus-4.5-High-Reasoning-Distill-v2`** | MoE 30B-A3B `i1-IQ3_XS` | 11.50 GiB | `16.50` / **6.52** tok/s | `30 -> 34/39` | `1 -> 1/10` | **44 pts** | Passed `OPUS_05`; timeouts on remaining 9 Opus tasks |

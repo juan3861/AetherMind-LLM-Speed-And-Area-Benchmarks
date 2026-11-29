@@ -135,3 +135,23 @@ Comparativo empírico controlado ([`proof_ab_tuning_winners.json`](raw_data/spee
 2. **Regra do KV Cache Quantizado (`-ctk/v q8_0`):** No backend Vulkan (RX 580), `-ctk/v q8_0` exige `-fa 1` (Flash Attention ligado); com `-fa 0` o servidor recusa iniciar (`exit 1`). Em `f16` padrão (`B1`), o reuse de prefixo em GPU é mais rápido (`215ms` vs `721ms`) e o `TG` de geração pura é `+14.9%` maior (`19.93` vs `17.34 t/s`) — logo **`-ctk/v q8_0` só compensa quando for preciso economizar VRAM**, enquanto **`-t 7 -tb 14 -C 0x5555555` com KV padrão (`f16`) combina o melhor prefill com o maior TG**.
 3. **N-Gram Cache (`--spec-type ngram-cache`):** Em CPU pura no `0.9B`, reduziu o `TG` (`26.2 -> 20.6 t/s`) pelo custo de verificação, e na GPU Vulkan com `3.7B` falhou ao subir (`exit 1`).
 4. **CPU Zero-VRAM (`A3`) viável para sub-1B:** O `0.9B` em CPU pura com afinidade física roda a **26.21 tok/s** com **328 ms** de latência reuse e `10/13` + `3/4` Opus, consumindo **0 MB de VRAM**.
+
+---
+
+## 🏆 Arena World-Beater v4 / v4.2 (`28/11/2026`) — Telemetria MoE 30B–35B CPU-Only (`mmap` + `KV q8_0` + `MTP` + `--reasoning-budget 768`)
+
+Relatório completo: [`RELATORIO_OMEGA_WORLD_BEATER_v4.md`](RELATORIO_OMEGA_WORLD_BEATER_v4.md) · Prova bruta: [`raw_data/proof_omega_world_beater_v4.json`](raw_data/proof_omega_world_beater_v4.json) · Painel 4 Pilares: [`4_pilares.html`](4_pilares.html) (`219 modelos`).
+
+Devido a **1.796 eventos `LiveKernelEvent P1: 141` (TDR da GPU RX 580 no WDDM)** registrados antes do travamento de `27/11/2026 ~23:41:52`, a suíte v4/v4.2 executou em **CPU pura Xeon 10 núcleos (`0x5555500`, `--device none -ngl 0 --load-mode mmap --no-repack -ctk/v q8_0 -c 4096 --reasoning-budget 768`)**, mantendo `Jitter_SO = 0.1–0.6 ms` sem nenhum travamento de SO:
+
+| Modelo (`11.27 – 20.22 GiB` GGUF) | Quant | Tam (GiB) | `PP` (t/s) | `TG` (t/s) | 13 Áreas | Opus | Pontos | Perfil / Status |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **`Qwen3.6-35B-A3B-Claude-4.7-Opus-APEX-MTP [Omega-v4.2]`** | `I-Mini` | 13.29 | **24.34** | **11.61** | `36→38/39` | **`5→7/10`** | **108** | **#1 Mundial Absoluto** (`draft-mtp n=2`) |
+| **`Qwen3-30B-A3B-YOYO-V2-Claude-4.6-Opus [Omega-v4]`** | `i1-IQ3_M` | 12.58 | 10.79 | **7.87** | `37→37/39` | **`6→7/10`** | **107** | **#2 Mundial** (`ngram-mod`) |
+| **`OpenAI-gpt-oss-20B-Claude-4.5-Opus-Heretic-i1`** | `i1-IQ4_XS` | 11.27 | **24.61** | **13.51** | `35→37/39` | `4→6/10` | **97** | **#1 Velocidade Top 10 + único no `OPUS_03`** |
+| **`gemma-4-26b-a4b-opus-4.7-distilled`** | `Q3_K_M` | 12.37 | **26.04** | **11.15** | `36→37/39` | `5→6/10` | **97** | `CPU 10c mmap + ngram-mod` |
+| **`gemma-4-26B-A4B-it-Claude-Opus-Distill-APEX`** | `I-Mini` | 12.09 | 23.36 | **9.48** | `37→37/39` | `6→6/10` | **97** | `CPU 10c mmap + ngram-mod` |
+| **`Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled`** | `i1-IQ3_XS` | 13.49 | 20.09 | **7.94** | `37→37/39` | `6→6/10` | **97** | `CPU 10c mmap + ngram-mod` |
+| **`GLM-4.7-Flash-Claude-Opus-4.5-High-Reasoning-Distill-v2`** | `i1-IQ3_XS` | 11.50 | 16.50 | **6.52** | `30→34/39` | `1→1/10` | **44** | `CPU 10c mmap + ngram-mod` |
+| **`Qwen3.6-35B-A3B-APEX-MTP [I-Compact]`** | `I-Compact` | 16.14 | 12.09 | 5.98 | — | — | — | `SKIPPED_SLOW_UNDER_6_TPS` (`< 6.0 t/s`) |
+| **`Qwen3.6-35B [17G]` / `Huihui Q4_K`** | `IQ4_XS` / `Q4_K` | 17.44 / 20.22 | — | — | — | — | — | `SUSPENDED_OR_BOOT_FAILED` (teto RAM física ~13.5 GiB) |

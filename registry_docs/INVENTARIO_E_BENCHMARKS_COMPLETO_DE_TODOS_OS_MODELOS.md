@@ -10,6 +10,7 @@
 > **Hardware de Referência:** Intel Xeon E5-2697 v3 (14C/28T AVX2) | 32 GB RAM DDR4 | AMD Radeon RX 580 8GB  
 > **Diretório Canônico de Modelos:** `F:\data\models\`  
 > **Regra de Ouro Inegociável:** Throughput mínimo de geração = **7.0 tok/s**. Modelos abaixo de 7.0 tok/s são considerados densos demais para loops agênticos locais e **DEVEM SER PODADOS/DELETADOS DO DISCO**.
+> **Atualização Arena World-Beater v4 / v4.2 (`28/11/2026` — ver [`../RELATORIO_OMEGA_WORLD_BEATER_v4.md`](../RELATORIO_OMEGA_WORLD_BEATER_v4.md)):** Recordes de `98 pts` superados em CPU Xeon 10c `mmap` (`--device none -ngl 0`, sem `LiveKernelEvent 141` da RX 580) por `Qwen3.6-35B-A3B-Claude-4.7-Opus-APEX-MTP [Omega-v4.2]` (`108 pts @ 11.61 t/s`) e `Qwen3-30B-A3B-YOYO-V2 [Omega-v4]` (`107 pts @ 7.87 t/s`), além de `OpenAI-gpt-oss-20B-Claude-4.5-Opus-Heretic` (`97 pts @ 13.51 t/s`) e `Gemma-4-26B-A4B-Opus` (`97 pts @ 9.48–11.15 t/s`).
 
 ---
 
