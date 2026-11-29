@@ -91,6 +91,7 @@ Medições empíricas via `llama-bench` (`pp512` / `tg128`) e `llama-server` (`c
 | Arquivo / Pasta | O que Contém |
 | :--- | :--- |
 | **[`RELATORIO_OMEGA_HUMAN_CONV_V5.md`](RELATORIO_OMEGA_HUMAN_CONV_V5.md)** · [`human_conv_v5.html`](human_conv_v5.html) | **Arena Conversacional Humana & Velocidade v5 (`20` modelos no KoboldCPP v1.125.1):** `TTFT`, `TG t/s` e naturalidade PT-BR em 3 sessões (`1B` a `26B-A4B`, incl. trio `12B`), com JSON bruto em [`raw_data/proof_omega_human_conv_v5.json`](raw_data/proof_omega_human_conv_v5.json). |
+| **[`RELATORIO_FINALISTAS_5_QUANT_HARDWARE.md`](RELATORIO_FINALISTAS_5_QUANT_HARDWARE.md)** · [`finalistas_5.html`](finalistas_5.html) | **5 Finalistas · Quantizações & RX 580 vs CPU AVX2 (`24` rodadas + A/B `Fiendish 3B`):** Campeão `Human-Like-Qwen2.5-1.5B [Q8_0]` = `100.0/100 @ 36.40 t/s` GPU Vulkan, zero TDR. |
 | **[`GUIA_MESTRE_CONFIGURACAO_HARDWARE.md`](GUIA_MESTRE_CONFIGURACAO_HARDWARE.md)** | **Guia Mestre Prático (GPU, Híbrido e CPU Pura):** matriz equilibrada de flags, variáveis `GGML_VK_*`, KV `f16` vs `q8_0`, `--repack` e comandos prontos para modelos de `0.36B` a `35B+`. |
 | **[`SPEED_AND_HARDWARE_TUNING_DOSSIER.md`](SPEED_AND_HARDWARE_TUNING_DOSSIER.md)** | Dossiê técnico completo de hardware (`PCIe BAR`, `Thread Scaling`, `MTP`, `CPU_REPACK`, `PLD`, `-fa`, `ShadowRouter 3ms`) e todas as tabelas detalhadas por modelo. |
 | **[`STANDALONE_AREA_HIGHLIGHTS_CATALOG.md`](STANDALONE_AREA_HIGHLIGHTS_CATALOG.md)** | Catálogo de destaques isolados por área (`Coding`, `Battery 50 ThinkON/OFF`, `Campeonatos`, `Titans`). |

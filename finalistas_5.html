@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AetherMind — 5 Finalistas: Quantizações & Tuning RX 580 / CPU</title>
+<style>
+:root {
+  --bg: #090d16; --surface: #111827; --surface-2: #1e293b; --border: #1f293d;
+  --text: #f1f5f9; --muted: #94a3b8; --gold: #f59e0b; --blue: #38bdf8; --green: #10b981; --purple: #a855f7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px 16px 70px; line-height: 1.5; }
+.container { max-width: 1440px; margin: 0 auto; }
+.nav-switch { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: rgba(30,41,59,0.75); border: 1px solid var(--border); padding: 12px 18px; border-radius: 12px; margin-bottom: 24px; }
+.nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.nav-tab { text-decoration: none; font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
+.nav-tab.active { background: #3b82f6; color: #fff; }
+.nav-tab.inactive { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+.nav-tab.inactive:hover { color: #fff; border-color: #3b82f6; }
+.header { text-align: center; margin-bottom: 24px; }
+.badge { display: inline-block; background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; }
+h1 { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+.subtitle { color: var(--muted); font-size: 0.94rem; max-width: 900px; margin: 0 auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card.gold { border-color: rgba(245,158,11,0.5); }
+.card.blue { border-color: rgba(56,189,248,0.5); }
+.card.green { border-color: rgba(16,185,129,0.5); }
+.card.purple { border-color: rgba(168,85,247,0.5); }
+.card-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+.card-stat { font-size: 0.85rem; color: #cbd5e1; }
+.section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 24px; overflow-x: auto; }
+.section h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.search { width: 100%; max-width: 480px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+th { background: #0f172a; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tag-quant { background: #334155; color: #f1f5f9; padding: 2px 7px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; }
+.rank-pill { font-weight: 800; color: var(--gold); }
+.score-pill { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; display: inline-block; }
+.score-pill.band-green { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+.score-pill.band-yellow { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+.score-pill.band-orange { background: rgba(249,115,22,0.2); color: #fb923c; border: 1px solid rgba(249,115,22,0.45); }
+.status-badge.ok { background: rgba(16,185,129,0.18); color: #34d399; padding: 2px 8px; border-radius: 6px; font-size: 0.73rem; font-weight: 700; }
+.status-badge.err { background: rgba(239,68,68,0.18); color: #f87171; padding: 2px 8px; border-radius: 6px; font-size: 0.73rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="nav-switch">
+    <div style="font-weight:800;">🏛️ AetherMind Benchmark Lab · Área Conversacional Separada</div>
+    <div class="nav-tabs">
+      <a class="nav-tab inactive" href="index.html">🏆 Arena 13 Áreas & Opus (219)</a>
+      <a class="nav-tab inactive" href="4_pilares.html">🧭 4 Pilares</a>
+      <a class="nav-tab inactive" href="human_conv_v5.html">💬 Arena Conversacional v5 (20)</a>
+      <a class="nav-tab active" href="finalistas_5.html">🥇 5 Finalistas · Quants & Tuning (24)</a>
+    </div>
+  </div>
+
+  <div class="header">
+    <span class="badge">Arquivo Separado · llama-server b12420 · CPU AVX2 vs RX 580 Vulkan · Zero TDR</span>
+    <h1>Dossiê dos 5 Finalistas: Quantizações & Tuning de Hardware</h1>
+    <p class="subtitle">Comparativo isolado e auditado das 24 rodadas nos 5 finalistas + teste A/B do Fiendish_LLAMA_3B (`2026-11-29 17:02:28`).</p>
+  </div>
+
+  <div class="cards">
+    <div class="card gold">
+      <div class="card-tag">🥇 #1 Campeão Absoluto (Nota Perfeita)</div>
+      <div class="card-title">Human-Like-Qwen2.5-1.5B-Instruct [Q8_0]</div>
+      <div class="card-stat"><b>100,0 / 100</b> (Qualidade 70,0/70 + Velocidade 30,0/30)<br>GPU RX 580 Vulkan · <b>36,40 t/s</b> · TTFT <b>0,24s</b> · Recall 4/4 · Math42 SIM · ZERO TDR</div>
+    </div>
+    <div class="card blue">
+      <div class="card-tag">🥈 #2 Vice-Campeão (2B)</div>
+      <div class="card-title">Gemma4-E2B-Neon-Veil-RP-v2 [Q4_K_M]</div>
+      <div class="card-stat"><b>99,2 / 100</b> (Qualidade 70,0/70 + Velocidade 29,2/30)<br>GPU RX 580 Vulkan · <b>18,60 t/s</b> · TTFT <b>0,63s</b> · Recall 4/4 · Math42 SIM · ZERO TDR</div>
+    </div>
+    <div class="card green">
+      <div class="card-tag">🥉 Campeão em CPU Pura (0 MB VRAM)</div>
+      <div class="card-title">Nano_Imp_1B [Q8_0] (-t 7 -C 0x5555555)</div>
+      <div class="card-stat"><b>98,2 / 100</b> (Qualidade 68,2/70 + Velocidade 30,0/30)<br>CPU Xeon 7C · <b>24,61 t/s</b> · TTFT <b>0,57s</b> · Recorde GPU: <b>53,90 t/s</b> (i1-Q6_K)</div>
+    </div>
+    <div class="card purple">
+      <div class="card-tag">⚡ Maior Salto A/B (Fiendish 3B)</div>
+      <div class="card-title">Fiendish_LLAMA_3B [i1-Q4_K_M] GPU Vulkan</div>
+      <div class="card-stat">De 13,91 t/s (KoboldCPP CPU) para <b>33,06 t/s (+137,7%)</b><br>TTFT de 1,44s para <b>0,45s</b> · <b>96,0 / 100</b> · ZERO TDR</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🧪 Teste A/B Hardware & Engine — Fiendish_LLAMA_3B (i1-Q4_K_M, 2,09 GiB)</h2>
+    <table>
+      <thead>
+        <tr><th>Perfil</th><th>Descrição</th><th>Hardware</th><th>Boot</th><th>TTFT</th><th>TG (t/s)</th><th>Total /100</th><th>Qual. /70</th><th>Vel. /30</th><th>TDR</th></tr>
+      </thead>
+      <tbody><tr class='band-yellow'><td><b>kobold_v5_baseline</b></td><td style='white-space:normal'>KoboldCPP v1.125.1 Baseline (--usecpu --usemmap --threads 10 --blasthreads 12)</td><td>CPU Xeon</td><td>12.78s</td><td>1.44s</td><td><b>13.91 t/s</b></td><td><span class='score-pill band-yellow'>94.3</span></td><td>70.0/70</td><td>24.3/30</td><td><span class='status-badge ok'>ZERO TDR</span></td></tr><tr class='band-yellow'><td><b>cpu_opt_12c_f16</b></td><td style='white-space:normal'>CPU Pura AVX2 Otimizada (b12420, -t 12 -tb 14 -C 0x5555550 -fa 1 -ctk f16 -ctv f16 --cache-reuse 256 --prio 2 --poll 100)</td><td>CPU Xeon</td><td>2.29s</td><td>1.1s</td><td><b>14.39 t/s</b></td><td><span class='score-pill band-yellow'>86.5</span></td><td>60.8/70</td><td>25.7/30</td><td><span class='status-badge ok'>ZERO TDR</span></td></tr><tr class='band-yellow'><td><b>cpu_opt_7c_q8k_f16v</b></td><td style='white-space:normal'>CPU Pura Banda DDR4 (-t 7 -tb 14 -C 0x5555555 -fa 1 -ctk q8_0 -ctv f16 --cache-reuse 256 --prio 2 --poll 100)</td><td>CPU Xeon</td><td>2.28s</td><td>1.27s</td><td><b>13.82 t/s</b></td><td><span class='score-pill band-yellow'>90.0</span></td><td>65.2/70</td><td>24.8/30</td><td><span class='status-badge ok'>ZERO TDR</span></td></tr><tr class='band-green'><td><b>gpu_vulkan_rx580</b></td><td style='white-space:normal'>GPU RX 580 8GB Vulkan (-ngl 99 --fit off -fa 1 -t 7 -tb 14 -C 0x5555555 -ctk f16 -ctv f16 --cache-reuse 256 + GGML_VK_*)</td><td>GPU RX 580</td><td>7.3s</td><td>0.45s</td><td><b>33.06 t/s</b></td><td><span class='score-pill band-green'>96.0</span></td><td>66.0/70</td><td>30.0/30</td><td><span class='status-badge ok'>ZERO TDR</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>🏁 Placar Completo dos 5 Finalistas (24 Execuções Ordenadas)</h2>
+    <input class="search" id="q" type="text" placeholder="Filtrar por modelo, quantização (Q8_0, Q6_K, F16...) ou gpu/cpu..." oninput="filterFin()">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Finalista</th><th>Quant</th><th>Tam.</th><th>Perfil</th><th>Total /100</th><th>Qual. /70</th><th>Vel. /30</th><th>TTFT</th><th>TG (t/s)</th><th>Recall</th><th>Math42</th><th>TDR (4101/141/WDG)</th></tr>
+      </thead>
+      <tbody id="finBody"><tr class='fin-row band-green' data-search='5. human-like-qwen2.5-1.5b-instruct q8_0 gpu_vulkan completed'><td><span class='rank-pill'>#1</span></td><td style='white-space:normal'><b>5. Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>Q8_0</span></td><td>1.53 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-green'>100.0</span></td><td>70.0/70</td><td>30.0/30</td><td>0.24s</td><td><b>36.4 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-green' data-search='2. gemma4-e2b-neon-veil-rp-v2 q4_k_m (v2) gpu_vulkan completed'><td><span class='rank-pill'>#2</span></td><td style='white-space:normal'><b>2. Gemma4-E2B-Neon-Veil-RP-v2</b></td><td><span class='tag-quant'>Q4_K_M (v2)</span></td><td>3.19 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-green'>99.2</span></td><td>70.0/70</td><td>29.2/30</td><td>0.63s</td><td><b>18.6 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-green' data-search='1. nano_imp_1b q8_0 cpu_7c completed'><td><span class='rank-pill'>#3</span></td><td style='white-space:normal'><b>1. Nano_Imp_1B</b></td><td><span class='tag-quant'>Q8_0</span></td><td>1.49 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_7c</span></td><td><span class='score-pill band-green'>98.2</span></td><td>68.2/70</td><td>30.0/30</td><td>0.57s</td><td><b>24.61 t/s</b></td><td>3/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-green' data-search='5. human-like-qwen2.5-1.5b-instruct f16 gpu_vulkan completed'><td><span class='rank-pill'>#4</span></td><td style='white-space:normal'><b>5. Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>F16</span></td><td>2.88 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-green'>97.8</span></td><td>67.8/70</td><td>30.0/30</td><td>0.24s</td><td><b>27.29 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-green' data-search='1. nano_imp_1b i1-q6_k gpu_vulkan completed'><td><span class='rank-pill'>#5</span></td><td style='white-space:normal'><b>1. Nano_Imp_1B</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>1.15 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-green'>96.0</span></td><td>66.0/70</td><td>30.0/30</td><td>0.19s</td><td><b>53.9 t/s</b></td><td>4/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-green' data-search='5. human-like-qwen2.5-1.5b-instruct i1-q6_k gpu_vulkan completed'><td><span class='rank-pill'>#6</span></td><td style='white-space:normal'><b>5. Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>1.19 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-green'>96.0</span></td><td>66.0/70</td><td>30.0/30</td><td>0.28s</td><td><b>34.77 t/s</b></td><td>4/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='4. gemma-3-1b-it-human-like q4_k_m gpu_vulkan completed'><td><span class='rank-pill'>#7</span></td><td style='white-space:normal'><b>4. Gemma-3-1B-it-Human-Like</b></td><td><span class='tag-quant'>Q4_K_M</span></td><td>0.75 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-yellow'>94.2</span></td><td>64.2/70</td><td>30.0/30</td><td>0.37s</td><td><b>30.5 t/s</b></td><td>3/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='1. nano_imp_1b q8_0 gpu_vulkan completed'><td><span class='rank-pill'>#8</span></td><td style='white-space:normal'><b>1. Nano_Imp_1B</b></td><td><span class='tag-quant'>Q8_0</span></td><td>1.49 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-yellow'>93.3</span></td><td>63.3/70</td><td>30.0/30</td><td>0.17s</td><td><b>53.46 t/s</b></td><td>4/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='3. fiendish_llama_3b i1-q6_k gpu_vulkan completed'><td><span class='rank-pill'>#9</span></td><td style='white-space:normal'><b>3. Fiendish_LLAMA_3B</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>2.76 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-yellow'>93.3</span></td><td>63.3/70</td><td>30.0/30</td><td>0.46s</td><td><b>29.07 t/s</b></td><td>1/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='3. fiendish_llama_3b i1-q6_k cpu_12c completed'><td><span class='rank-pill'>#10</span></td><td style='white-space:normal'><b>3. Fiendish_LLAMA_3B</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>2.76 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>92.6</span></td><td>69.2/70</td><td>23.4/30</td><td>1.04s</td><td><b>10.06 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='2. gemma4-e2b-neon-veil-rp-v2 q4_k_m (v2) cpu_12c completed'><td><span class='rank-pill'>#11</span></td><td style='white-space:normal'><b>2. Gemma4-E2B-Neon-Veil-RP-v2</b></td><td><span class='tag-quant'>Q4_K_M (v2)</span></td><td>3.19 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>91.7</span></td><td>69.7/70</td><td>22.0/30</td><td>1.1s</td><td><b>8.04 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='3. fiendish_llama_3b i1-q3_k_m cpu_12c completed'><td><span class='rank-pill'>#12</span></td><td style='white-space:normal'><b>3. Fiendish_LLAMA_3B</b></td><td><span class='tag-quant'>i1-Q3_K_M</span></td><td>1.73 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>91.7</span></td><td>65.7/70</td><td>26.0/30</td><td>0.98s</td><td><b>14.13 t/s</b></td><td>4/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='1. nano_imp_1b i1-q4_k_m cpu_7c completed'><td><span class='rank-pill'>#13</span></td><td style='white-space:normal'><b>1. Nano_Imp_1B</b></td><td><span class='tag-quant'>i1-Q4_K_M</span></td><td>0.89 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_7c</span></td><td><span class='score-pill band-yellow'>91.5</span></td><td>61.5/70</td><td>30.0/30</td><td>0.43s</td><td><b>27.38 t/s</b></td><td>3/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='1. nano_imp_1b i1-q6_k cpu_7c completed'><td><span class='rank-pill'>#14</span></td><td style='white-space:normal'><b>1. Nano_Imp_1B</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>1.15 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_7c</span></td><td><span class='score-pill band-yellow'>90.4</span></td><td>60.4/70</td><td>30.0/30</td><td>0.5s</td><td><b>19.94 t/s</b></td><td>3/4</td><td>NÃO</td><td>0/1/0</td></tr><tr class='fin-row band-yellow' data-search='5. human-like-qwen2.5-1.5b-instruct f16 cpu_12c completed'><td><span class='rank-pill'>#15</span></td><td style='white-space:normal'><b>5. Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>F16</span></td><td>2.88 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>89.6</span></td><td>67.8/70</td><td>21.8/30</td><td>0.8s</td><td><b>6.76 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='3. fiendish_llama_3b i1-iq4_xs cpu_12c completed'><td><span class='rank-pill'>#16</span></td><td style='white-space:normal'><b>3. Fiendish_LLAMA_3B</b></td><td><span class='tag-quant'>i1-IQ4_XS</span></td><td>1.9 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>89.3</span></td><td>66.0/70</td><td>23.3/30</td><td>1.13s</td><td><b>10.35 t/s</b></td><td>4/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='2. gemma4-e2b-neon-veil-rp-v1 q5_k_m (v1) cpu_12c completed'><td><span class='rank-pill'>#17</span></td><td style='white-space:normal'><b>2. Gemma4-E2B-Neon-Veil-RP-v1</b></td><td><span class='tag-quant'>Q5_K_M (v1)</span></td><td>3.38 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>89.1</span></td><td>70.0/70</td><td>19.1/30</td><td>1.23s</td><td><b>5.57 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='2. gemma4-e2b-neon-veil-rp-v1 q8_0 (v1) cpu_12c completed'><td><span class='rank-pill'>#18</span></td><td style='white-space:normal'><b>2. Gemma4-E2B-Neon-Veil-RP-v1</b></td><td><span class='tag-quant'>Q8_0 (v1)</span></td><td>4.63 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>89.1</span></td><td>66.0/70</td><td>23.1/30</td><td>0.8s</td><td><b>8.22 t/s</b></td><td>4/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='5. human-like-qwen2.5-1.5b-instruct i1-q4_k_m cpu_7c completed'><td><span class='rank-pill'>#19</span></td><td style='white-space:normal'><b>5. Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>i1-Q4_K_M</span></td><td>0.92 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_7c</span></td><td><span class='score-pill band-yellow'>89.1</span></td><td>59.8/70</td><td>29.3/30</td><td>0.56s</td><td><b>18.86 t/s</b></td><td>4/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='5. human-like-qwen2.5-1.5b-instruct i1-q6_k cpu_7c completed'><td><span class='rank-pill'>#20</span></td><td style='white-space:normal'><b>5. Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>1.19 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_7c</span></td><td><span class='score-pill band-yellow'>87.7</span></td><td>61.3/70</td><td>26.4/30</td><td>0.66s</td><td><b>13.81 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='5. human-like-qwen2.5-1.5b-instruct q8_0 cpu_7c completed'><td><span class='rank-pill'>#21</span></td><td style='white-space:normal'><b>5. Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>Q8_0</span></td><td>1.53 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_7c</span></td><td><span class='score-pill band-yellow'>86.4</span></td><td>58.8/70</td><td>27.6/30</td><td>0.78s</td><td><b>15.82 t/s</b></td><td>4/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='1. nano_imp_1b f16 cpu_12c completed'><td><span class='rank-pill'>#22</span></td><td style='white-space:normal'><b>1. Nano_Imp_1B</b></td><td><span class='tag-quant'>F16</span></td><td>2.8 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_12c</span></td><td><span class='score-pill band-yellow'>85.4</span></td><td>62.1/70</td><td>23.3/30</td><td>0.7s</td><td><b>8.47 t/s</b></td><td>1/4</td><td>SIM</td><td>0/0/0</td></tr><tr class='fin-row band-yellow' data-search='1. nano_imp_1b f16 gpu_vulkan completed'><td><span class='rank-pill'>#23</span></td><td style='white-space:normal'><b>1. Nano_Imp_1B</b></td><td><span class='tag-quant'>F16</span></td><td>2.8 GiB</td><td><span class='tag-quant'>GPU Vulkan · gpu_vulkan</span></td><td><span class='score-pill band-yellow'>85.2</span></td><td>55.2/70</td><td>30.0/30</td><td>0.18s</td><td><b>35.02 t/s</b></td><td>0/4</td><td>NÃO</td><td>0/0/0</td></tr><tr class='fin-row band-orange' data-search='4. gemma-3-1b-it-human-like q4_k_m cpu_7c completed'><td><span class='rank-pill'>#24</span></td><td style='white-space:normal'><b>4. Gemma-3-1B-it-Human-Like</b></td><td><span class='tag-quant'>Q4_K_M</span></td><td>0.75 GiB</td><td><span class='tag-quant'>CPU AVX2 · cpu_7c</span></td><td><span class='score-pill band-orange'>83.8</span></td><td>54.6/70</td><td>29.2/30</td><td>1.03s</td><td><b>23.9 t/s</b></td><td>3/4</td><td>NÃO</td><td>0/0/0</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<script>
+function filterFin() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('tr.fin-row').forEach(tr => {
+    tr.style.display = (!q || (tr.dataset.search || '').includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
