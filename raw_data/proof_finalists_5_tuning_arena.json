@@ -1,0 +1,1045 @@
+{
+  "benchmark": "AetherMind 5 Finalists Quantization & Hardware Tuning Arena",
+  "engine": "F:\\AetherMind_LLM\\bin\\llama-server.exe",
+  "generated_at": "2026-11-29 17:02:28",
+  "entries": {
+    "f1_nano_imp_1b_q4km_cpu": {
+      "id": "f1_nano_imp_1b_q4km_cpu",
+      "finalist": "1. Nano_Imp_1B",
+      "quant": "i1-Q4_K_M",
+      "size_gb": 0.89,
+      "runs": [
+        {
+          "id": "f1_nano_imp_1b_q4km_cpu__cpu_7c",
+          "title": "1. Nano_Imp_1B [i1-Q4_K_M] cpu_7c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 1.58,
+          "avg_ttft_s": 0.43,
+          "avg_tg_tps": 27.38,
+          "avg_wall_tg_tps": 27.92,
+          "scoring": {
+            "total_pts": 91.5,
+            "quality_70": 61.5,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 18.8,
+              "coherence_20": 14.2,
+              "persona_15": 13.5,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "3/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 1
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:02:23"
+    },
+    "f1_nano_imp_1b_q6k_tuned": {
+      "id": "f1_nano_imp_1b_q6k_tuned",
+      "finalist": "1. Nano_Imp_1B",
+      "quant": "i1-Q6_K",
+      "size_gb": 1.15,
+      "runs": [
+        {
+          "id": "f1_nano_imp_1b_q6k_tuned__cpu_7c",
+          "title": "1. Nano_Imp_1B [i1-Q6_K] cpu_7c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 2.63,
+          "avg_ttft_s": 0.5,
+          "avg_tg_tps": 19.94,
+          "avg_wall_tg_tps": 20.42,
+          "scoring": {
+            "total_pts": 90.4,
+            "quality_70": 60.4,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 19.2,
+              "coherence_20": 11.2,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "3/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 1
+          }
+        },
+        {
+          "id": "f1_nano_imp_1b_q6k_tuned__gpu_vulkan",
+          "title": "1. Nano_Imp_1B [i1-Q6_K] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 4.42,
+          "avg_ttft_s": 0.19,
+          "avg_tg_tps": 53.9,
+          "avg_wall_tg_tps": 55.44,
+          "scoring": {
+            "total_pts": 96.0,
+            "quality_70": 66.0,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 16.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:04:52"
+    },
+    "f1_nano_imp_1b_q8_0": {
+      "id": "f1_nano_imp_1b_q8_0",
+      "finalist": "1. Nano_Imp_1B",
+      "quant": "Q8_0",
+      "size_gb": 1.49,
+      "runs": [
+        {
+          "id": "f1_nano_imp_1b_q8_0__cpu_7c",
+          "title": "1. Nano_Imp_1B [Q8_0] cpu_7c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 1.6,
+          "avg_ttft_s": 0.57,
+          "avg_tg_tps": 24.61,
+          "avg_wall_tg_tps": 25.01,
+          "scoring": {
+            "total_pts": 98.2,
+            "quality_70": 68.2,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 18.2,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "3/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f1_nano_imp_1b_q8_0__gpu_vulkan",
+          "title": "1. Nano_Imp_1B [Q8_0] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 3.0,
+          "avg_ttft_s": 0.17,
+          "avg_tg_tps": 53.46,
+          "avg_wall_tg_tps": 54.42,
+          "scoring": {
+            "total_pts": 93.3,
+            "quality_70": 63.3,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 18.8,
+              "coherence_20": 16.0,
+              "persona_15": 13.5,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 1
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:08:50"
+    },
+    "f1_nano_imp_1b_f16": {
+      "id": "f1_nano_imp_1b_f16",
+      "finalist": "1. Nano_Imp_1B",
+      "quant": "F16",
+      "size_gb": 2.8,
+      "runs": [
+        {
+          "id": "f1_nano_imp_1b_f16__cpu_12c",
+          "title": "1. Nano_Imp_1B [F16] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 3.38,
+          "avg_ttft_s": 0.7,
+          "avg_tg_tps": 8.47,
+          "avg_wall_tg_tps": 8.68,
+          "scoring": {
+            "total_pts": 85.4,
+            "quality_70": 62.1,
+            "speed_30": 23.3,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 18.8,
+              "coherence_20": 14.8,
+              "persona_15": 13.5,
+              "ttft_15": 15.0,
+              "tg_15": 8.3
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "1/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 1
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f1_nano_imp_1b_f16__gpu_vulkan",
+          "title": "1. Nano_Imp_1B [F16] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 5.13,
+          "avg_ttft_s": 0.18,
+          "avg_tg_tps": 35.02,
+          "avg_wall_tg_tps": 35.88,
+          "scoring": {
+            "total_pts": 85.2,
+            "quality_70": 55.2,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 19.2,
+              "coherence_20": 6.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "0/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:13:07"
+    },
+    "f2_neon_veil_v2_q4km_tuned": {
+      "id": "f2_neon_veil_v2_q4km_tuned",
+      "finalist": "2. Gemma4-E2B-Neon-Veil-RP-v2",
+      "quant": "Q4_K_M (v2)",
+      "size_gb": 3.19,
+      "runs": [
+        {
+          "id": "f2_neon_veil_v2_q4km_tuned__cpu_12c",
+          "title": "2. Gemma4-E2B-Neon-Veil-RP-v2 [Q4_K_M (v2)] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 4.42,
+          "avg_ttft_s": 1.1,
+          "avg_tg_tps": 8.04,
+          "avg_wall_tg_tps": 8.21,
+          "scoring": {
+            "total_pts": 91.7,
+            "quality_70": 69.7,
+            "speed_30": 22.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 19.7,
+              "coherence_20": 20.0,
+              "persona_15": 15.0,
+              "ttft_15": 14.0,
+              "tg_15": 8.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f2_neon_veil_v2_q4km_tuned__gpu_vulkan",
+          "title": "2. Gemma4-E2B-Neon-Veil-RP-v2 [Q4_K_M (v2)] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 8.1,
+          "avg_ttft_s": 0.63,
+          "avg_tg_tps": 18.6,
+          "avg_wall_tg_tps": 19.0,
+          "scoring": {
+            "total_pts": 99.2,
+            "quality_70": 70.0,
+            "speed_30": 29.2,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 20.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 14.2
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "display_4101_count": 0,
+            "wer_141_count": 0,
+            "watchdog_dmp_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:19:38"
+    },
+    "f2_neon_veil_v1_q5km": {
+      "id": "f2_neon_veil_v1_q5km",
+      "finalist": "2. Gemma4-E2B-Neon-Veil-RP-v1",
+      "quant": "Q5_K_M (v1)",
+      "size_gb": 3.38,
+      "runs": [
+        {
+          "id": "f2_neon_veil_v1_q5km__cpu_12c",
+          "title": "2. Gemma4-E2B-Neon-Veil-RP-v1 [Q5_K_M (v1)] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 3.0,
+          "avg_ttft_s": 1.23,
+          "avg_tg_tps": 5.57,
+          "avg_wall_tg_tps": 5.69,
+          "scoring": {
+            "total_pts": 89.1,
+            "quality_70": 70.0,
+            "speed_30": 19.1,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 20.0,
+              "persona_15": 15.0,
+              "ttft_15": 13.6,
+              "tg_15": 5.6
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:25:57"
+    },
+    "f2_neon_veil_v1_q8_0": {
+      "id": "f2_neon_veil_v1_q8_0",
+      "finalist": "2. Gemma4-E2B-Neon-Veil-RP-v1",
+      "quant": "Q8_0 (v1)",
+      "size_gb": 4.63,
+      "runs": [
+        {
+          "id": "f2_neon_veil_v1_q8_0__cpu_12c",
+          "title": "2. Gemma4-E2B-Neon-Veil-RP-v1 [Q8_0 (v1)] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 4.75,
+          "avg_ttft_s": 0.8,
+          "avg_tg_tps": 8.22,
+          "avg_wall_tg_tps": 8.4,
+          "scoring": {
+            "total_pts": 89.1,
+            "quality_70": 66.0,
+            "speed_30": 23.1,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 16.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 8.1
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:31:47"
+    },
+    "f3_fiendish_3b_iq4xs": {
+      "id": "f3_fiendish_3b_iq4xs",
+      "finalist": "3. Fiendish_LLAMA_3B",
+      "quant": "i1-IQ4_XS",
+      "size_gb": 1.9,
+      "runs": [
+        {
+          "id": "f3_fiendish_3b_iq4xs__cpu_12c",
+          "title": "3. Fiendish_LLAMA_3B [i1-IQ4_XS] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 2.29,
+          "avg_ttft_s": 1.13,
+          "avg_tg_tps": 10.35,
+          "avg_wall_tg_tps": 10.52,
+          "scoring": {
+            "total_pts": 89.3,
+            "quality_70": 66.0,
+            "speed_30": 23.3,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 16.0,
+              "persona_15": 15.0,
+              "ttft_15": 13.9,
+              "tg_15": 9.4
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:35:22"
+    },
+    "f3_fiendish_3b_q3km": {
+      "id": "f3_fiendish_3b_q3km",
+      "finalist": "3. Fiendish_LLAMA_3B",
+      "quant": "i1-Q3_K_M",
+      "size_gb": 1.73,
+      "runs": [
+        {
+          "id": "f3_fiendish_3b_q3km__cpu_12c",
+          "title": "3. Fiendish_LLAMA_3B [i1-Q3_K_M] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 2.28,
+          "avg_ttft_s": 0.98,
+          "avg_tg_tps": 14.13,
+          "avg_wall_tg_tps": 14.75,
+          "scoring": {
+            "total_pts": 91.7,
+            "quality_70": 65.7,
+            "speed_30": 26.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 19.7,
+              "coherence_20": 16.0,
+              "persona_15": 15.0,
+              "ttft_15": 14.4,
+              "tg_15": 11.6
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:38:31"
+    },
+    "f3_fiendish_3b_q6k": {
+      "id": "f3_fiendish_3b_q6k",
+      "finalist": "3. Fiendish_LLAMA_3B",
+      "quant": "i1-Q6_K",
+      "size_gb": 2.76,
+      "runs": [
+        {
+          "id": "f3_fiendish_3b_q6k__cpu_12c",
+          "title": "3. Fiendish_LLAMA_3B [i1-Q6_K] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 2.65,
+          "avg_ttft_s": 1.04,
+          "avg_tg_tps": 10.06,
+          "avg_wall_tg_tps": 10.22,
+          "scoring": {
+            "total_pts": 92.6,
+            "quality_70": 69.2,
+            "speed_30": 23.4,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 19.2,
+              "coherence_20": 20.0,
+              "persona_15": 15.0,
+              "ttft_15": 14.2,
+              "tg_15": 9.2
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f3_fiendish_3b_q6k__gpu_vulkan",
+          "title": "3. Fiendish_LLAMA_3B [i1-Q6_K] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 5.5,
+          "avg_ttft_s": 0.46,
+          "avg_tg_tps": 29.07,
+          "avg_wall_tg_tps": 29.65,
+          "scoring": {
+            "total_pts": 93.3,
+            "quality_70": 63.3,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 18.5,
+              "coherence_20": 14.8,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "1/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:44:15"
+    },
+    "f4_gemma3_1b_human_q4km_tuned": {
+      "id": "f4_gemma3_1b_human_q4km_tuned",
+      "finalist": "4. Gemma-3-1B-it-Human-Like",
+      "quant": "Q4_K_M",
+      "size_gb": 0.75,
+      "runs": [
+        {
+          "id": "f4_gemma3_1b_human_q4km_tuned__cpu_7c",
+          "title": "4. Gemma-3-1B-it-Human-Like [Q4_K_M] cpu_7c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 1.59,
+          "avg_ttft_s": 1.03,
+          "avg_tg_tps": 23.9,
+          "avg_wall_tg_tps": 24.26,
+          "scoring": {
+            "total_pts": 83.8,
+            "quality_70": 54.6,
+            "speed_30": 29.2,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 19.4,
+              "coherence_20": 5.2,
+              "persona_15": 15.0,
+              "ttft_15": 14.2,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "3/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f4_gemma3_1b_human_q4km_tuned__gpu_vulkan",
+          "title": "4. Gemma-3-1B-it-Human-Like [Q4_K_M] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 2.68,
+          "avg_ttft_s": 0.37,
+          "avg_tg_tps": 30.5,
+          "avg_wall_tg_tps": 31.09,
+          "scoring": {
+            "total_pts": 94.2,
+            "quality_70": 64.2,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 14.2,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "3/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:47:15"
+    },
+    "f5_human_qwen25_15b_q4km": {
+      "id": "f5_human_qwen25_15b_q4km",
+      "finalist": "5. Human-Like-Qwen2.5-1.5B-Instruct",
+      "quant": "i1-Q4_K_M",
+      "size_gb": 0.92,
+      "runs": [
+        {
+          "id": "f5_human_qwen25_15b_q4km__cpu_7c",
+          "title": "5. Human-Like-Qwen2.5-1.5B-Instruct [i1-Q4_K_M] cpu_7c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 1.58,
+          "avg_ttft_s": 0.56,
+          "avg_tg_tps": 18.86,
+          "avg_wall_tg_tps": 19.31,
+          "scoring": {
+            "total_pts": 89.1,
+            "quality_70": 59.8,
+            "speed_30": 29.3,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 16.8,
+              "coherence_20": 16.0,
+              "persona_15": 12.0,
+              "ttft_15": 15.0,
+              "tg_15": 14.3
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 2
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:49:20"
+    },
+    "f5_human_qwen25_15b_q6k_tuned": {
+      "id": "f5_human_qwen25_15b_q6k_tuned",
+      "finalist": "5. Human-Like-Qwen2.5-1.5B-Instruct",
+      "quant": "i1-Q6_K",
+      "size_gb": 1.19,
+      "runs": [
+        {
+          "id": "f5_human_qwen25_15b_q6k_tuned__cpu_7c",
+          "title": "5. Human-Like-Qwen2.5-1.5B-Instruct [i1-Q6_K] cpu_7c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 1.93,
+          "avg_ttft_s": 0.66,
+          "avg_tg_tps": 13.81,
+          "avg_wall_tg_tps": 14.08,
+          "scoring": {
+            "total_pts": 87.7,
+            "quality_70": 61.3,
+            "speed_30": 26.4,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 18.8,
+              "coherence_20": 14.0,
+              "persona_15": 13.5,
+              "ttft_15": 15.0,
+              "tg_15": 11.4
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 1
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f5_human_qwen25_15b_q6k_tuned__gpu_vulkan",
+          "title": "5. Human-Like-Qwen2.5-1.5B-Instruct [i1-Q6_K] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 3.03,
+          "avg_ttft_s": 0.28,
+          "avg_tg_tps": 34.77,
+          "avg_wall_tg_tps": 35.4,
+          "scoring": {
+            "total_pts": 96.0,
+            "quality_70": 66.0,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 16.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": false,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:52:48"
+    },
+    "f5_human_qwen25_15b_q8_0": {
+      "id": "f5_human_qwen25_15b_q8_0",
+      "finalist": "5. Human-Like-Qwen2.5-1.5B-Instruct",
+      "quant": "Q8_0",
+      "size_gb": 1.53,
+      "runs": [
+        {
+          "id": "f5_human_qwen25_15b_q8_0__cpu_7c",
+          "title": "5. Human-Like-Qwen2.5-1.5B-Instruct [Q8_0] cpu_7c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 1.58,
+          "avg_ttft_s": 0.78,
+          "avg_tg_tps": 15.82,
+          "avg_wall_tg_tps": 16.12,
+          "scoring": {
+            "total_pts": 86.4,
+            "quality_70": 58.8,
+            "speed_30": 27.6,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 17.8,
+              "coherence_20": 11.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 12.6
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f5_human_qwen25_15b_q8_0__gpu_vulkan",
+          "title": "5. Human-Like-Qwen2.5-1.5B-Instruct [Q8_0] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 4.08,
+          "avg_ttft_s": 0.24,
+          "avg_tg_tps": 36.4,
+          "avg_wall_tg_tps": 37.55,
+          "scoring": {
+            "total_pts": 100.0,
+            "quality_70": 70.0,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 20.0,
+              "coherence_20": 20.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 16:56:07"
+    },
+    "f5_human_qwen25_15b_f16": {
+      "id": "f5_human_qwen25_15b_f16",
+      "finalist": "5. Human-Like-Qwen2.5-1.5B-Instruct",
+      "quant": "F16",
+      "size_gb": 2.88,
+      "runs": [
+        {
+          "id": "f5_human_qwen25_15b_f16__cpu_12c",
+          "title": "5. Human-Like-Qwen2.5-1.5B-Instruct [F16] cpu_12c",
+          "is_gpu": false,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 2.63,
+          "avg_ttft_s": 0.8,
+          "avg_tg_tps": 6.76,
+          "avg_wall_tg_tps": 6.89,
+          "scoring": {
+            "total_pts": 89.6,
+            "quality_70": 67.8,
+            "speed_30": 21.8,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 17.8,
+              "coherence_20": 20.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 6.8
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        },
+        {
+          "id": "f5_human_qwen25_15b_f16__gpu_vulkan",
+          "title": "5. Human-Like-Qwen2.5-1.5B-Instruct [F16] gpu_vulkan",
+          "is_gpu": true,
+          "status": "COMPLETED",
+          "abort_error": "",
+          "boot_seconds": 6.91,
+          "avg_ttft_s": 0.24,
+          "avg_tg_tps": 27.29,
+          "avg_wall_tg_tps": 27.86,
+          "scoring": {
+            "total_pts": 97.8,
+            "quality_70": 67.8,
+            "speed_30": 30.0,
+            "dims": {
+              "pt_br_15": 15.0,
+              "human_20": 17.8,
+              "coherence_20": 20.0,
+              "persona_15": 15.0,
+              "ttft_15": 15.0,
+              "tg_15": 15.0
+            },
+            "diagnostics": {
+              "valid_turns": "16/16",
+              "recall": "4/4",
+              "math_300_div_7": true,
+              "cjk_hits": 0,
+              "en_mix_hits": 0,
+              "robo_hits": 0
+            }
+          },
+          "tdr": {
+            "watchdog_dmp_count": 0,
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          }
+        }
+      ],
+      "completed": true,
+      "generated_at": "2026-11-29 17:02:28"
+    }
+  }
+}

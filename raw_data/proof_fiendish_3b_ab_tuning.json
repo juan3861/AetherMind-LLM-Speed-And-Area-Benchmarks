@@ -1,0 +1,153 @@
+{
+  "model": "Fiendish_LLAMA_3B (i1-Q4_K_M, 2.09 GiB)",
+  "engine_tuned": "F:\\AetherMind_LLM\\bin\\llama-server.exe",
+  "generated_at": "2026-11-29 15:59:51",
+  "profiles": [
+    {
+      "id": "kobold_v5_baseline",
+      "title": "KoboldCPP v1.125.1 Baseline (--usecpu --usemmap --threads 10 --blasthreads 12)",
+      "is_gpu": false,
+      "status": "COMPLETED",
+      "boot_seconds": 12.78,
+      "avg_ttft_s": 1.44,
+      "avg_tg_tps": 13.91,
+      "scoring": {
+        "total_pts": 94.3,
+        "quality_70": 70.0,
+        "speed_30": 24.3,
+        "dims": {
+          "pt_br_15": 15.0,
+          "human_20": 20.0,
+          "coherence_20": 20.0,
+          "persona_15": 15.0,
+          "ttft_15": 12.9,
+          "tg_15": 11.4
+        },
+        "diagnostics": {
+          "valid_turns": "16/16",
+          "recall": "4/4",
+          "math_300_div_7": true,
+          "cjk_hits": 0,
+          "en_mix_hits": 0,
+          "robo_hits": 0
+        }
+      },
+      "tdr": {
+        "display_4101_count": 0,
+        "wer_141_count": 0,
+        "watchdog_dmp_count": 0
+      }
+    },
+    {
+      "id": "cpu_opt_12c_f16",
+      "title": "CPU Pura AVX2 Otimizada (b12420, -t 12 -tb 14 -C 0x5555550 -fa 1 -ctk f16 -ctv f16 --cache-reuse 256 --prio 2 --poll 100)",
+      "is_gpu": false,
+      "status": "COMPLETED",
+      "abort_error": "",
+      "boot_seconds": 2.29,
+      "avg_ttft_s": 1.1,
+      "avg_tg_tps": 14.39,
+      "avg_wall_tg_tps": 14.61,
+      "scoring": {
+        "total_pts": 86.5,
+        "quality_70": 60.8,
+        "speed_30": 25.7,
+        "dims": {
+          "pt_br_15": 15.0,
+          "human_20": 20.0,
+          "coherence_20": 10.8,
+          "persona_15": 15.0,
+          "ttft_15": 14.0,
+          "tg_15": 11.7
+        },
+        "diagnostics": {
+          "valid_turns": "16/16",
+          "recall": "1/4",
+          "math_300_div_7": false,
+          "cjk_hits": 0,
+          "en_mix_hits": 0,
+          "robo_hits": 0
+        }
+      },
+      "tdr": {
+        "watchdog_dmp_count": 0,
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      }
+    },
+    {
+      "id": "cpu_opt_7c_q8k_f16v",
+      "title": "CPU Pura Banda DDR4 (-t 7 -tb 14 -C 0x5555555 -fa 1 -ctk q8_0 -ctv f16 --cache-reuse 256 --prio 2 --poll 100)",
+      "is_gpu": false,
+      "status": "COMPLETED",
+      "abort_error": "",
+      "boot_seconds": 2.28,
+      "avg_ttft_s": 1.27,
+      "avg_tg_tps": 13.82,
+      "avg_wall_tg_tps": 14.08,
+      "scoring": {
+        "total_pts": 90.0,
+        "quality_70": 65.2,
+        "speed_30": 24.8,
+        "dims": {
+          "pt_br_15": 15.0,
+          "human_20": 19.2,
+          "coherence_20": 16.0,
+          "persona_15": 15.0,
+          "ttft_15": 13.4,
+          "tg_15": 11.4
+        },
+        "diagnostics": {
+          "valid_turns": "16/16",
+          "recall": "4/4",
+          "math_300_div_7": false,
+          "cjk_hits": 0,
+          "en_mix_hits": 0,
+          "robo_hits": 0
+        }
+      },
+      "tdr": {
+        "watchdog_dmp_count": 0,
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      }
+    },
+    {
+      "id": "gpu_vulkan_rx580",
+      "title": "GPU RX 580 8GB Vulkan (-ngl 99 --fit off -fa 1 -t 7 -tb 14 -C 0x5555555 -ctk f16 -ctv f16 --cache-reuse 256 + GGML_VK_*)",
+      "is_gpu": true,
+      "status": "COMPLETED",
+      "abort_error": "",
+      "boot_seconds": 7.3,
+      "avg_ttft_s": 0.45,
+      "avg_tg_tps": 33.06,
+      "avg_wall_tg_tps": 33.67,
+      "scoring": {
+        "total_pts": 96.0,
+        "quality_70": 66.0,
+        "speed_30": 30.0,
+        "dims": {
+          "pt_br_15": 15.0,
+          "human_20": 20.0,
+          "coherence_20": 16.0,
+          "persona_15": 15.0,
+          "ttft_15": 15.0,
+          "tg_15": 15.0
+        },
+        "diagnostics": {
+          "valid_turns": "16/16",
+          "recall": "4/4",
+          "math_300_div_7": false,
+          "cjk_hits": 0,
+          "en_mix_hits": 0,
+          "robo_hits": 0
+        }
+      },
+      "tdr": {
+        "watchdog_dmp_count": 0,
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      }
+    }
+  ]
+}
