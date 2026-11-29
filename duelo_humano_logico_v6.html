@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AetherMind — Duelo Final Lógico & Humanizado v6 (1.5B–7B)</title>
+<style>
+:root { --bg:#090d16; --surface:#111827; --surface-2:#1e293b; --border:#1f293d; --text:#f1f5f9; --muted:#94a3b8; --gold:#f59e0b; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:24px 16px 70px; line-height:1.5; }
+.container { max-width:1440px; margin:0 auto; }
+.nav-switch { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:rgba(30,41,59,0.75); border:1px solid var(--border); padding:12px 18px; border-radius:12px; margin-bottom:24px; }
+.nav-tabs { display:flex; gap:10px; flex-wrap:wrap; }
+.nav-tab { text-decoration:none; font-size:0.85rem; font-weight:700; padding:8px 14px; border-radius:8px; }
+.nav-tab.active { background:#3b82f6; color:#fff; }
+.nav-tab.inactive { background:var(--surface-2); color:var(--muted); border:1px solid var(--border); }
+.header { text-align:center; margin-bottom:24px; }
+.badge { display:inline-block; background:linear-gradient(135deg,#6d28d9,#a855f7); color:#fff; font-size:0.74rem; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:10px; text-transform:uppercase; }
+h1 { font-size:2rem; font-weight:900; margin-bottom:8px; }
+.subtitle { color:var(--muted); font-size:0.94rem; max-width:900px; margin:0 auto; }
+.section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:24px; overflow-x:auto; }
+.section h2 { font-size:1.18rem; margin-bottom:12px; }
+table { width:100%; border-collapse:collapse; font-size:0.82rem; text-align:left; }
+th { background:#0f172a; color:var(--muted); padding:10px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+td { padding:9px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+.tag-quant { background:#334155; color:#f1f5f9; padding:2px 7px; border-radius:5px; font-size:0.74rem; font-weight:700; }
+.rank-pill { font-weight:800; color:var(--gold); }
+.score-pill { padding:3px 9px; border-radius:999px; font-weight:800; font-size:0.82rem; display:inline-block; }
+.score-pill.band-green { background:rgba(16,185,129,0.2); color:#34d399; border:1px solid rgba(16,185,129,0.45); }
+.score-pill.band-yellow { background:rgba(245,158,11,0.2); color:#fbbf24; border:1px solid rgba(245,158,11,0.45); }
+.score-pill.band-red { background:rgba(239,68,68,0.2); color:#f87171; border:1px solid rgba(239,68,68,0.45); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="nav-switch">
+    <div style="font-weight:800;">🏛️ AetherMind Benchmark Lab · Duelo Lógico & Humanizado</div>
+    <div class="nav-tabs">
+      <a class="nav-tab inactive" href="index.html">🏆 Arena 13 Áreas (219)</a>
+      <a class="nav-tab inactive" href="human_conv_v5.html">💬 Arena v5 (20)</a>
+      <a class="nav-tab inactive" href="finalistas_5.html">🥇 5 Finalistas (24)</a>
+      <a class="nav-tab active" href="duelo_humano_logico_v6.html">🧠 Duelo Lógico & Humano v6 (1.5B–7B)</a>
+    </div>
+  </div>
+  <div class="header">
+    <span class="badge">0% Peso Velocidade no Duelo Final · 4 Sessões (21 Turnos) · 2026-11-29 19:43:53</span>
+    <h1>Grande Duelo Final: Lógica & Grau de Humanização (1.5B × 2B × 3B × 4B × 7B)</h1>
+    <p class="subtitle">Campeão Geral: <b>Human-Like-DPO-Qwen3-4B-Instruct-2507 [i1-Q6_K]</b> com <b>95,9/100</b> (25/25 Lógica + 25/25 Memória).</p>
+  </div>
+  <div class="section">
+    <h2>🥇 Etapa 4 — Grande Duelo Final Lógico & Humanizado (0–100 pts)</h2>
+    <table><thead><tr><th>Rank</th><th>Tier</th><th>Modelo</th><th>Quant</th><th>Modo</th><th>Nota /100</th><th>Humano /25</th><th>Lógica /25</th><th>Memória /25</th><th>Persona /25</th><th>TTFT</th><th>TG</th></tr></thead><tbody><tr><td><span class='rank-pill'>#1</span></td><td><span class='tag-quant'>4B</span></td><td><b>Human-Like-DPO-Qwen3-4B-Instruct-2507</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>cpu_12c_fallback</td><td><span class='score-pill band-green'>95.9</span></td><td>22.4/25</td><td>25.0/25</td><td>25.0/25</td><td>23.5/25</td><td>1.48s</td><td><b>9.55 t/s</b></td></tr><tr><td><span class='rank-pill'>#2</span></td><td><span class='tag-quant'>7B</span></td><td><b>Kunoichi-DPO-v2-7B</b></td><td><span class='tag-quant'>Q4_K_M-imatrix</span></td><td>cpu_12c_fallback</td><td><span class='score-pill band-yellow'>89.5</span></td><td>24.5/25</td><td>25.0/25</td><td>25.0/25</td><td>15.0/25</td><td>3.14s</td><td><b>7.83 t/s</b></td></tr><tr><td><span class='rank-pill'>#3</span></td><td><span class='tag-quant'>2B</span></td><td><b>Gemma4-E2B-Neon-Veil-RP-v2</b></td><td><span class='tag-quant'>Q4_K_M</span></td><td>cpu_12c_fallback</td><td><span class='score-pill band-yellow'>88.6</span></td><td>23.6/25</td><td>25.0/25</td><td>25.0/25</td><td>15.0/25</td><td>0.51s</td><td><b>15.95 t/s</b></td></tr><tr><td><span class='rank-pill'>#4</span></td><td><span class='tag-quant'>3B</span></td><td><b>Fiendish_LLAMA_3B</b></td><td><span class='tag-quant'>i1-Q4_K_M</span></td><td>cpu_12c_fallback</td><td><span class='score-pill band-yellow'>84.3</span></td><td>23.8/25</td><td>18.8/25</td><td>18.2/25</td><td>23.5/25</td><td>1.02s</td><td><b>14.85 t/s</b></td></tr><tr><td><span class='rank-pill'>#5</span></td><td><span class='tag-quant'>1.5B</span></td><td><b>Human-Like-Qwen2.5-1.5B-Instruct</b></td><td><span class='tag-quant'>Q8_0</span></td><td>gpu_vulkan_f16</td><td><span class='score-pill band-red'>15.3</span></td><td>0.0/25</td><td>6.2/25</td><td>9.1/25</td><td>0.0/25</td><td>0.8s</td><td><b>33.55 t/s</b></td></tr></tbody></table>
+  </div>
+  <div class="section"><h2>⚔️ Etapa 1 — Duelo 7B (Q4_K_M)</h2><table><thead><tr><th>Modelo</th><th>Quant</th><th>Tam.</th><th>Modo</th><th>Total /100</th><th>Qual. /70</th><th>TG</th></tr></thead><tbody><tr><td><b>Human-Like-Qwen2.5-7B-Instruct</b></td><td><span class='tag-quant'>Q4_K_M</span></td><td>4.36 GiB</td><td>gpu_vulkan_f16</td><td><b>99.2</b></td><td>69.2/70</td><td><b>21.87 t/s</b></td></tr><tr><td><b>Kunoichi-DPO-v2-7B</b></td><td><span class='tag-quant'>Q4_K_M-imatrix</span></td><td>4.07 GiB</td><td>gpu_vulkan_q8kv</td><td><b>97.4</b></td><td>70.0/70</td><td><b>18.29 t/s</b></td></tr><tr><td><b>OpenHermes-2.5-Mistral-7B</b></td><td><span class='tag-quant'>Q4_K_M-imatrix</span></td><td>4.07 GiB</td><td>gpu_vulkan_f16</td><td><b>91.7</b></td><td>61.7/70</td><td><b>21.68 t/s</b></td></tr></tbody></table></div>
+  <div class="section"><h2>🎛️ Etapa 2 — Quantizações do Campeão 7B</h2><table><thead><tr><th>Modelo</th><th>Quant</th><th>Tam.</th><th>Modo</th><th>Total /100</th><th>Qual. /70</th><th>TG</th></tr></thead><tbody><tr><td><b>Kunoichi-DPO-v2-7B</b></td><td><span class='tag-quant'>Q4_K_S-imatrix</span></td><td>3.86 GiB</td><td>gpu_vulkan_f16</td><td><b>97.8</b></td><td>69.2/70</td><td><b>21.82 t/s</b></td></tr><tr><td><b>Kunoichi-DPO-v2-7B</b></td><td><span class='tag-quant'>Q4_K_M-imatrix</span></td><td>4.07 GiB</td><td>gpu_vulkan_q8kv</td><td><b>97.4</b></td><td>70.0/70</td><td><b>18.29 t/s</b></td></tr><tr><td><b>Kunoichi-DPO-v2-7B</b></td><td><span class='tag-quant'>Q5_K_M-imatrix</span></td><td>4.78 GiB</td><td>gpu_vulkan_f16</td><td><b>95.8</b></td><td>68.5/70</td><td><b>18.43 t/s</b></td></tr></tbody></table></div>
+  <div class="section"><h2>🎛️ Etapa 3 — Varredura de Quantizações 4B</h2><table><thead><tr><th>Modelo</th><th>Quant</th><th>Tam.</th><th>Modo</th><th>Total /100</th><th>Qual. /70</th><th>TG</th></tr></thead><tbody><tr><td><b>Human-Like-DPO-Qwen3-4B-Instruct-2507</b></td><td><span class='tag-quant'>i1-Q6_K</span></td><td>3.08 GiB</td><td>gpu_vulkan_f16</td><td><b>99.4</b></td><td>70.0/70</td><td><b>18.94 t/s</b></td></tr><tr><td><b>Human-Like-DPO-Qwen3-4B-Instruct-2507</b></td><td><span class='tag-quant'>i1-Q4_K_M</span></td><td>2.33 GiB</td><td>gpu_vulkan_f16</td><td><b>98.5</b></td><td>68.5/70</td><td><b>21.66 t/s</b></td></tr><tr><td><b>Human-Like-DPO-Qwen3-4B-Instruct-2507</b></td><td><span class='tag-quant'>Q8_0</span></td><td>3.99 GiB</td><td>gpu_vulkan_f16</td><td><b>98.1</b></td><td>68.5/70</td><td><b>19.24 t/s</b></td></tr><tr><td><b>Gemma-4-E4B-it-SDFT_Heretic_RP</b></td><td><span class='tag-quant'>Q4_K_M</span></td><td>4.97 GiB</td><td>gpu_vulkan_f16</td><td><b>96.3</b></td><td>69.2/70</td><td><b>15.1 t/s</b></td></tr><tr><td><b>Gemma-4-E4B-it-SDFT_Heretic_RP</b></td><td><span class='tag-quant'>Q5_K_M</span></td><td>5.37 GiB</td><td>gpu_vulkan_q8kv</td><td><b>92.2</b></td><td>67.3/70</td><td><b>12.97 t/s</b></td></tr></tbody></table></div>
+</div>
+</body>
+</html>
