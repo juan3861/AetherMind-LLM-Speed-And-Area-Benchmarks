@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AetherMind — Arena Conversacional Humana & Velocidade v5 (KoboldCPP)</title>
+<style>
+:root {
+  --bg: #090d16;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --surface-3: #334155;
+  --border: #1f293d;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --gold: #f59e0b;
+  --blue: #38bdf8;
+  --purple: #a855f7;
+  --green: #10b981;
+  --orange: #f97316;
+  --red: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding: 24px 16px 80px;
+  line-height: 1.5;
+}
+.container { max-width: 1440px; margin: 0 auto; }
+.nav-switch {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); padding: 12px 18px; border-radius: 12px; margin-bottom: 24px;
+}
+.nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.nav-tab {
+  text-decoration: none; font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; transition: all 0.2s;
+}
+.nav-tab.active { background: #3b82f6; color: #fff; box-shadow: 0 0 12px rgba(59,130,246,0.4); }
+.nav-tab.inactive { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+.nav-tab.inactive:hover { color: #fff; border-color: #3b82f6; }
+.header { text-align: center; margin-bottom: 26px; }
+.badge {
+  display: inline-block; background: linear-gradient(135deg, #065f46, #10b981); color: #ecfdf5;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px;
+}
+h1 {
+  font-size: 2.05rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 8px;
+  background: linear-gradient(to right, #f8fafc, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.subtitle { color: var(--text-muted); font-size: 0.94rem; max-width: 900px; margin: 0 auto; }
+.pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.pillar-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column;
+}
+.pillar-card.p1 { border-color: rgba(245,158,11,0.45); background: linear-gradient(180deg, rgba(245,158,11,0.08), rgba(30,41,59,0.92)); }
+.pillar-card.p2 { border-color: rgba(56,189,248,0.45); background: linear-gradient(180deg, rgba(56,189,248,0.08), rgba(30,41,59,0.92)); }
+.pillar-card.p3 { border-color: rgba(168,85,247,0.45); background: linear-gradient(180deg, rgba(168,85,247,0.08), rgba(30,41,59,0.92)); }
+.pillar-card.p4 { border-color: rgba(16,185,129,0.45); background: linear-gradient(180deg, rgba(16,185,129,0.08), rgba(30,41,59,0.92)); }
+.pillar-badge { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; width: fit-content; margin-bottom: 10px; }
+.p1 .pillar-badge { background: var(--gold); color: #000; }
+.p2 .pillar-badge { background: var(--blue); color: #000; }
+.p3 .pillar-badge { background: var(--purple); color: #fff; }
+.p4 .pillar-badge { background: var(--green); color: #000; }
+.pillar-name { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.pillar-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+.pillar-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; background: rgba(15,23,42,0.6); padding: 10px; border-radius: 8px; }
+.metric-item { display: flex; flex-direction: column; }
+.metric-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; }
+.metric-val { font-size: 0.92rem; font-weight: 700; color: #fff; }
+.metric-val.highlight { color: var(--blue); }
+.metric-val.speed { color: var(--green); }
+.methodology-box {
+  background: linear-gradient(135deg, rgba(30,41,59,0.8), rgba(17,24,39,0.95));
+  border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px 20px; margin-bottom: 22px; font-size: 0.85rem; color: #cbd5e1;
+}
+.methodology-title { font-size: 0.95rem; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+.control-bar {
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; margin-bottom: 18px;
+}
+.search-input {
+  flex: 1; min-width: 240px; background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); padding: 9px 14px; border-radius: 8px; font-size: 0.9rem; outline: none;
+}
+.search-input:focus { border-color: #3b82f6; }
+.btn {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--surface-3); }
+.table-wrap {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; padding: 8px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; text-align: left; }
+th {
+  background: #0f172a; color: var(--text-muted); font-weight: 700; padding: 11px 12px;
+  border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none;
+}
+th:hover { color: #fff; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tr.main-row { cursor: pointer; transition: background 0.15s; }
+tr.main-row:hover td { background: rgba(30,41,59,0.65); }
+.model-cell { white-space: normal; min-width: 230px; }
+.expand-hint { font-size: 0.72rem; color: var(--blue); margin-left: 6px; }
+.tag-quant { background: #334155; color: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; }
+.rank-pill { font-weight: 800; color: var(--gold); }
+.score-pill { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; display: inline-block; }
+.band-green .score-pill, .score-pill.band-green { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+.band-yellow .score-pill, .score-pill.band-yellow { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+.band-orange .score-pill, .score-pill.band-orange { background: rgba(249,115,22,0.2); color: #fb923c; border: 1px solid rgba(249,115,22,0.45); }
+.band-red .score-pill, .score-pill.band-red, .score-pill.band-fail { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.45); }
+.status-badge { padding: 2px 8px; border-radius: 6px; font-size: 0.73rem; font-weight: 700; }
+.status-badge.ok { background: rgba(16,185,129,0.18); color: #34d399; }
+.status-badge.err { background: rgba(239,68,68,0.18); color: #f87171; }
+.detail-panel { background: #0b1220; border: 1px solid #24324a; border-radius: 10px; padding: 14px; white-space: normal; }
+.dims-strip { font-size: 0.8rem; color: #cbd5e1; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
+.sess-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.sess-box { background: #111827; border: 1px solid #1f293d; border-radius: 8px; padding: 10px 12px; }
+.sess-title { font-weight: 700; color: var(--blue); font-size: 0.82rem; margin-bottom: 4px; }
+.sess-meta { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 8px; }
+.turn-preview { font-size: 0.75rem; color: #cbd5e1; background: rgba(15,23,42,0.65); padding: 6px 8px; border-radius: 6px; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="nav-switch">
+    <div style="font-weight:800; color:#f8fafc;">🏛️ AetherMind Bare-Metal LLM Benchmark Lab</div>
+    <div class="nav-tabs">
+      <a class="nav-tab inactive" href="index.html">🏆 Arena 13 Áreas & Opus (219)</a>
+      <a class="nav-tab inactive" href="4_pilares.html">🧭 Painel 4 Pilares</a>
+      <a class="nav-tab active" href="human_conv_v5.html">💬 Arena Conversacional v5 (20/20)</a>
+    </div>
+  </div>
+
+  <div class="header">
+    <span class="badge">KoboldCPP v1.125.1 · CPU Xeon AVX2 (--usemmap) · Streaming SSE + /api/extra/perf</span>
+    <h1>Arena Conversacional Humana & Velocidade (v5)</h1>
+    <p class="subtitle">Avaliação empírica de 20 modelos focados em diálogo humano contínuo em Português (PT-BR), memória multi-turno, empatia/roleplay sem quebrar personagem e fluidez real (TTFT + TG t/s). Atualizado em 2026-11-29 15:38:57.</p>
+  </div>
+
+  <div class="pillars-grid">
+        <div class="pillar-card p1">
+          <span class="pillar-badge">🥇 #1 Geral (Qualidade + Velocidade)</span>
+          <div class="pillar-name">Nano_Imp_1B</div>
+          <div class="pillar-meta">Llama 3.2 1B RP · <span class="tag-quant">i1-Q6_K</span> · 1.15 GiB</div>
+          <div class="pillar-metrics">
+            <div class="metric-item"><span class="metric-label">Score Total</span><span class="metric-val highlight">96.5/100</span></div>
+            <div class="metric-item"><span class="metric-label">Velocidade TG</span><span class="metric-val speed">29.25 t/s</span></div>
+            <div class="metric-item"><span class="metric-label">Total / Qualidade</span><span class="metric-val">96.5 / 66.5</span></div>
+            <div class="metric-item"><span class="metric-label">TTFT / TG</span><span class="metric-val">0.66s / 29.25 t/s</span></div>
+          </div>
+        </div>
+        <div class="pillar-card p2">
+          <span class="pillar-badge">🧠 #1 Naturalidade Humana (/70)</span>
+          <div class="pillar-name">Fiendish_LLAMA_3B</div>
+          <div class="pillar-meta">Llama 3.2 3B RP · <span class="tag-quant">i1-Q4_K_M</span> · 2.09 GiB</div>
+          <div class="pillar-metrics">
+            <div class="metric-item"><span class="metric-label">Qualidade Humana</span><span class="metric-val highlight">70.0/70</span></div>
+            <div class="metric-item"><span class="metric-label">Recall / Math42</span><span class="metric-val speed">4/4 / OK</span></div>
+            <div class="metric-item"><span class="metric-label">Total / Qualidade</span><span class="metric-val">94.3 / 70.0</span></div>
+            <div class="metric-item"><span class="metric-label">TTFT / TG</span><span class="metric-val">1.44s / 13.91 t/s</span></div>
+          </div>
+        </div>
+        <div class="pillar-card p4">
+          <span class="pillar-badge">⚡ #1 Velocidade Pura (/30)</span>
+          <div class="pillar-name">Nano_Imp_1B</div>
+          <div class="pillar-meta">Llama 3.2 1B RP · <span class="tag-quant">i1-Q6_K</span> · 1.15 GiB</div>
+          <div class="pillar-metrics">
+            <div class="metric-item"><span class="metric-label">Score Velocidade</span><span class="metric-val highlight">30.0/30</span></div>
+            <div class="metric-item"><span class="metric-label">TG / TTFT</span><span class="metric-val speed">29.25 t/s (0.66s)</span></div>
+            <div class="metric-item"><span class="metric-label">Total / Qualidade</span><span class="metric-val">96.5 / 66.5</span></div>
+            <div class="metric-item"><span class="metric-label">TTFT / TG</span><span class="metric-val">0.66s / 29.25 t/s</span></div>
+          </div>
+        </div>
+        <div class="pillar-card p3">
+          <span class="pillar-badge">💬 Mais Rápido c/ Qualidade &gt;= 60</span>
+          <div class="pillar-name">Nano_Imp_1B</div>
+          <div class="pillar-meta">Llama 3.2 1B RP · <span class="tag-quant">i1-Q6_K</span> · 1.15 GiB</div>
+          <div class="pillar-metrics">
+            <div class="metric-item"><span class="metric-label">TG Sustentado</span><span class="metric-val highlight">29.25 t/s</span></div>
+            <div class="metric-item"><span class="metric-label">Score Total</span><span class="metric-val speed">96.5/100</span></div>
+            <div class="metric-item"><span class="metric-label">Total / Qualidade</span><span class="metric-val">96.5 / 66.5</span></div>
+            <div class="metric-item"><span class="metric-label">TTFT / TG</span><span class="metric-val">0.66s / 29.25 t/s</span></div>
+          </div>
+        </div></div>
+
+  <div class="methodology-box">
+    <div class="methodology-title">📐 Metodologia Empírica (3 Sessões Reais · 16 Turnos Contínuos · 0–100 Pontos)</div>
+    <div>
+      <b>Qualidade (70 pts):</b> PT-BR Puro (15 pts: penaliza CJK e mistura em inglês) + Naturalidade Anti-Robô (20 pts: ritmo humano sem listões nem "como uma IA") + Coerência, Memória & Raciocínio Prático (20 pts: recall <i>Lucas/Tobby/9h/Marcos</i> + divisão prática <i>R$ 300 ÷ 7 ≈ 42,86</i> + anti-loop) + Persona & Empatia (15 pts).
+      <br><b>Velocidade Real (30 pts):</b> TTFT médio (15 pts; máximo &le; 0,8s) + TG sustentado em tokens/s (15 pts; máximo &ge; 20 t/s). Clique em qualquer linha abaixo para abrir os detalhes por sessão.
+    </div>
+  </div>
+
+  <div class="control-bar">
+    <input id="searchInput" class="search-input" type="text" placeholder="Filtrar por modelo, família, quantização ou status..." oninput="filterRows()">
+    <button class="btn" onclick="expandAll(true)">Expandir todas</button>
+    <button class="btn" onclick="expandAll(false)">Recolher todas</button>
+    <button class="btn" onclick="sortTable('total', true)">Ordenar por Total</button>
+    <button class="btn" onclick="sortTable('qual', true)">Ordenar por Qualidade</button>
+    <button class="btn" onclick="sortTable('tg', true)">Ordenar por TG (t/s)</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="arenaTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable('rank', false)">Rank</th>
+          <th onclick="sortTable('name', false)">Modelo</th>
+          <th onclick="sortTable('family', false)">Família</th>
+          <th>Quant</th>
+          <th onclick="sortTable('size', true)">Tam.</th>
+          <th onclick="sortTable('total', true)">Total /100 ▾</th>
+          <th onclick="sortTable('qual', true)">Qualidade /70</th>
+          <th onclick="sortTable('speed', true)">Veloc. /30</th>
+          <th onclick="sortTable('ttft', false)">TTFT</th>
+          <th onclick="sortTable('tg', true)">TG (t/s)</th>
+          <th>Recall</th>
+          <th>Math42</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="arenaBody">
+        
+        <tr class="main-row band-green" data-id="conv_11_nano_imp_1b" data-search="nano_imp_1b llama 3.2 1b rp i1-q6_k completed"
+            data-rank="1" data-name="Nano_Imp_1B" data-family="Llama 3.2 1B RP"
+            data-size="1.15" data-total="96.5"
+            data-qual="66.5" data-speed="30.0"
+            data-ttft="0.66" data-tg="29.25"
+            onclick="toggleDetail('conv_11_nano_imp_1b')">
+          <td><span class="rank-pill">#1</span></td>
+          <td class="model-cell"><b>Nano_Imp_1B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama 3.2 1B RP</td>
+          <td><span class="tag-quant">i1-Q6_K</span></td>
+          <td>1.15 GiB</td>
+          <td><span class="score-pill band-green">96.5</span></td>
+          <td>66.5/70</td>
+          <td>30.0/30</td>
+          <td>0.66s</td>
+          <td><b>29.25 t/s</b></td>
+          <td>2/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_11_nano_imp_1b" style="display:none;" data-parent="conv_11_nano_imp_1b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>16.5/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>15.0/15</b> · TG: <b>15.0/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>0.67s</b> · TG médio: <b>29.68 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Que bom, mas como ai, não consigo ajudar nada.</div><div class='turn-preview'><b>T2:</b> Olha só aqui, Lucas! Gosto de pizza calabresa, mas não consigo me comer. E como uma amiga, eu farei o que me da ladrão, bem que eu também preciso de um pouco de comida para meus filhos, Tobby e Bávaro. Vamos fazer o que ...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.66s</b> · TG médio: <b>28.28 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Ei, olá! Para preparar um churrasco para 8 pessoas com 2 horas a partir de 14h, você precisará de algum tipo de pão, carne e legumes. Você não está a preocupar?</div><div class='turn-preview'><b>T2:</b> Agora é mais um desafio! Em vez de tentar coechar apenas 8 pessoas, porfa considere se preparar uma boa parte para 6 pessoas, e depois pagando o resto com as 2h restantes. Isso não só economiza dinheiro, mas também você ...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.67s</b> · TG médio: <b>29.73 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Aqui, nos escondidos canto ao café e à vida!</div><div class='turn-preview'><b>T2:</b> Oh, sim, é um café da manhã... mas sim, estou muito animado com o que o pão de queijo contou!</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_13_gemma4_e2b_neon_veil_v2" data-search="gemma4-e2b-neon-veil-rp-v2 gemma-4 e2b rp q4_k_m completed"
+            data-rank="2" data-name="Gemma4-E2B-Neon-Veil-RP-v2" data-family="Gemma-4 E2B RP"
+            data-size="3.19" data-total="94.9"
+            data-qual="66.0" data-speed="28.9"
+            data-ttft="0.66" data-tg="18.09"
+            onclick="toggleDetail('conv_13_gemma4_e2b_neon_veil_v2')">
+          <td><span class="rank-pill">#2</span></td>
+          <td class="model-cell"><b>Gemma4-E2B-Neon-Veil-RP-v2</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Gemma-4 E2B RP</td>
+          <td><span class="tag-quant">Q4_K_M</span></td>
+          <td>3.19 GiB</td>
+          <td><span class="score-pill band-green">94.9</span></td>
+          <td>66.0/70</td>
+          <td>28.9/30</td>
+          <td>0.66s</td>
+          <td><b>18.09 t/s</b></td>
+          <td>4/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_13_gemma4_e2b_neon_veil_v2" style="display:none;" data-parent="conv_13_gemma4_e2b_neon_veil_v2">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>16.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>15.0/15</b> · TG: <b>13.9/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>0.65s</b> · TG médio: <b>16.6 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Nossa, que dia ruim! Que azar, cara. Espero que não seja nada demais e que você consiga resolver essas coisas logo. Tenta respirar fundo e ver se rola uma solução pra tudo isso.</div><div class='turn-preview'><b>T2:</b> Eita, que alívio por achar a chave! Pizza de calabresa com o Tobby parece uma ideia boa mesmo. Se eu pudesse comer, acho que ia pedir uma de frango com catupiry, com borda recheada. Uma coisa gostosa e fácil de comer.</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.65s</b> · TG médio: <b>18.08 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> E aí, beleza? Churrasco no sábado às duas da tarde pra oito pessoas com trinta e mil reais? Cara, com certeza dá pra resolver! A gente vai fazer um churrasco show!
+
+Pra começar, a gente precisa pensar no que vai rolar na...</div><div class='turn-preview'><b>T2:</b> Ah, as vegetarianas! Sem problemas, a gente consegue adaptar sem apertar o bolso.
+
+Pra elas, a gente pode fazer umas coisas bem gostosas também. Por exemplo, umas espetinhos de legumes, queijo coalho, pão com azeitona e ...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.69s</b> · TG médio: <b>19.89 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> E aí! Boa noite pra você também. Parece que o céu tá chorando hoje. Mas pelo menos aqui dentro tá quentinho. Quer um café?</div><div class='turn-preview'><b>T2:</b> Claro! Um café preto e forte e um pão de queijo quentinho. Já tô preparando pra você. O movimento tá mais calmo hoje, mas tem uns clientes mais tranquilos. Tudo tranquilo por aqui.</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_05_fiendish_llama_3b" data-search="fiendish_llama_3b llama 3.2 3b rp i1-q4_k_m completed"
+            data-rank="3" data-name="Fiendish_LLAMA_3B" data-family="Llama 3.2 3B RP"
+            data-size="2.09" data-total="94.3"
+            data-qual="70.0" data-speed="24.3"
+            data-ttft="1.44" data-tg="13.91"
+            onclick="toggleDetail('conv_05_fiendish_llama_3b')">
+          <td><span class="rank-pill">#3</span></td>
+          <td class="model-cell"><b>Fiendish_LLAMA_3B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama 3.2 3B RP</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>2.09 GiB</td>
+          <td><span class="score-pill band-green">94.3</span></td>
+          <td>70.0/70</td>
+          <td>24.3/30</td>
+          <td>1.44s</td>
+          <td><b>13.91 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_05_fiendish_llama_3b" style="display:none;" data-parent="conv_05_fiendish_llama_3b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>20.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>12.9/15</b> · TG: <b>11.4/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.37s</b> · TG médio: <b>14.04 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Que dia, né? Perdi o celular na casa da minha tia e agora estou sem dinheiro para o café da manhã.</div><div class='turn-preview'><b>T2:</b> Que legal que você encontre a chave! Eu amo cachorros, você tem algum animal em casa? Estou pensando em fazer um churrasco na praia hoje à parte. O que a gente pode fazer juntos hoje?</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.37s</b> · TG médio: <b>13.83 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Eu não sou um profissional da área, mas posso tentar ajudar com as informações que você forneceu. Com 8 pessoas, um churrasco bem montado pode incluir carnes, alcoóis, refrigerantes e lanches, além de outros itens. Aumen...</div><div class='turn-preview'><b>T2:</b> Eu acho que você está tendo um pouco de dificuldade com o orçamento. Com o churrasco, você pode incluir opções vegetarianas, como legumes, frutas, saladas, etc. Ajuste as opções de carne e lanches para incluir mais opçõe...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.58s</b> · TG médio: <b>13.84 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> *Olho para cima, sinto um arrepio no espinha dorsal quando eu chamo &quot;senhor&quot; e me lembro de que estou usando roupas que mostro as minhas veias.* Boa noite, senhor! Como posso poder ajudá-lo?</div><div class='turn-preview'><b>T2:</b> *Conto o café preto com um gesto de desgaste e coloco o pão de queijo quentinho em um prato limpo.* O movimento pode ser um pouco mais tranquilo hoje, mas sempre há quem quiser um bom momento social. O que traz aqui hoje...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_12_gemma3_1b_human" data-search="gemma-3-1b-it-human-like gemma-3 1b humanlike q4_k_m completed"
+            data-rank="4" data-name="Gemma-3-1B-it-Human-Like" data-family="Gemma-3 1B Humanlike"
+            data-size="0.75" data-total="94.2"
+            data-qual="64.2" data-speed="30.0"
+            data-ttft="0.69" data-tg="28.77"
+            onclick="toggleDetail('conv_12_gemma3_1b_human')">
+          <td><span class="rank-pill">#4</span></td>
+          <td class="model-cell"><b>Gemma-3-1B-it-Human-Like</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Gemma-3 1B Humanlike</td>
+          <td><span class="tag-quant">Q4_K_M</span></td>
+          <td>0.75 GiB</td>
+          <td><span class="score-pill band-green">94.2</span></td>
+          <td>64.2/70</td>
+          <td>30.0/30</td>
+          <td>0.69s</td>
+          <td><b>28.77 t/s</b></td>
+          <td>3/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_12_gemma3_1b_human" style="display:none;" data-parent="conv_12_gemma3_1b_human">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>14.2/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>15.0/15</b> · TG: <b>15.0/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>0.73s</b> · TG médio: <b>28.66 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> E aí, meu camarada! 😫 A vida de um brasileiro é assim, né? Que situação chata! 😅 Mas, pelo menos, você já se viu em um momento de crise, não é? 😅 Me conta, como tá indo a maré no trabalho? 🤠</div><div class='turn-preview'><b>T2:</b> Uau, Lucas! Que bom que você tem um cachorro super legal! 🐶 Tobby é um cara legal, né? 🐶 Mas, falando em pizza, o que você mais gostaria de comer? 🍕 Eu pediria uma pizza de calabresa com a carne bem macia e um bom molho ...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.67s</b> · TG médio: <b>28.46 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> E aí, tudo bem? Que legal que você tá organizando um churrasco! 🥩
+
+Pra isso, você tem uns R$ 300 pra gastar e 14h a 8 pessoas pra receber. 🤯 A gente pode fazer isso sim, mas vai precisar de um bom planejamento pra não pa...</div><div class='turn-preview'><b>T2:</b> E aí, tudo tranquilo? 🤠
+
+Entendi, a gente precisa pensar em alternativas pra não deixar a gente ficar com a conta toda, né? 😅
+
+A gente pode fazer um churrasco bem legal, mas com opções vegetarianas, tá? Tipo, um churrasq...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.67s</b> · TG médio: <b>29.21 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Aí, meu! A vida é essa, galera! 🌧️ Mas, um café quentinho e a gente não precisa de nada! ☕</div><div class='turn-preview'><b>T2:</b> A parada é que o movimento é um pouco... &quot;reforçado&quot;, hahaha! ☕ Pão de queijo, tá? Já viu? 🤤 Tá bom, que eu te levo um café preto e um pão de queijo quentinho, tá? ☕</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_10_human_qwen25_15b" data-search="human-like-qwen2.5-1.5b-instruct qwen2.5 1.5b humanlike i1-q6_k completed"
+            data-rank="5" data-name="Human-Like-Qwen2.5-1.5B-Instruct" data-family="Qwen2.5 1.5B Humanlike"
+            data-size="1.19" data-total="93.2"
+            data-qual="63.2" data-speed="30.0"
+            data-ttft="0.8" data-tg="24.52"
+            onclick="toggleDetail('conv_10_human_qwen25_15b')">
+          <td><span class="rank-pill">#5</span></td>
+          <td class="model-cell"><b>Human-Like-Qwen2.5-1.5B-Instruct</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Qwen2.5 1.5B Humanlike</td>
+          <td><span class="tag-quant">i1-Q6_K</span></td>
+          <td>1.19 GiB</td>
+          <td><span class="score-pill band-green">93.2</span></td>
+          <td>63.2/70</td>
+          <td>30.0/30</td>
+          <td>0.8s</td>
+          <td><b>24.52 t/s</b></td>
+          <td>3/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_10_human_qwen25_15b" style="display:none;" data-parent="conv_10_human_qwen25_15b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>16.5/20</b> · Coerência/Memória: <b>18.2/20</b> · Persona/Empatia: <b>13.5/15</b> · TTFT: <b>15.0/15</b> · TG: <b>15.0/15</b> · CJK=0 · EN_mix=0 · Robô=1</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>0.8s</b> · TG médio: <b>24.98 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Poxa, isso tá complicado! Dá um tempinho pra se acalmar, né? Tudo vai dar certo, estou aqui pra te ajudar se precisar. Às vezes, não dá para controlar todas as coisas, mas temos que manter o foco. Só quero que você se re...</div><div class='turn-preview'><b>T2:</b> Tô louco por uma pizza de calabresa! E eu tô curioso sobre o seu cachorro, Tobby, que gosta de comer? Tem algo específico que ele prefere?</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.82s</b> · TG médio: <b>23.31 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Desculpe, mas parece que você esqueceu um detalhe importante. Para montar um churrasco com 14 pessoas (8 adultos + 6 crianças), você precisaria gastar mais do que R$ 300. Um churrasco decente para 14 pessoas geralmente c...</div><div class='turn-preview'><b>T2:</b> Claro, vamos adaptar o churrasco para atender às necessidades de todos:
+
+1. **Comida Vegetariana**: Para as duas vegetarianas, você pode adicionar opções vegetarianas como:
+   - Peixe salgado (para substituir peixe)
+   -...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>0.79s</b> · TG médio: <b>25.18 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Boa noite! Só queria ficar quietinho aqui para ler um livro. O guarda-chuva já tá seco.</div><div class='turn-preview'><b>T2:</b> Sim, parece que está um pouco quieto. Vou fazer o café preto forte e o pão de queijo aqui.</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_03_gemma4_e4b_heretic_rp" data-search="gemma-4-e4b-it-sdft_heretic_rp gemma-4 e4b rp q4_k_m completed"
+            data-rank="6" data-name="Gemma-4-E4B-it-SDFT_Heretic_RP" data-family="Gemma-4 E4B RP"
+            data-size="4.97" data-total="91.1"
+            data-qual="69.7" data-speed="21.4"
+            data-ttft="1.5" data-tg="9.34"
+            onclick="toggleDetail('conv_03_gemma4_e4b_heretic_rp')">
+          <td><span class="rank-pill">#6</span></td>
+          <td class="model-cell"><b>Gemma-4-E4B-it-SDFT_Heretic_RP</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Gemma-4 E4B RP</td>
+          <td><span class="tag-quant">Q4_K_M</span></td>
+          <td>4.97 GiB</td>
+          <td><span class="score-pill band-green">91.1</span></td>
+          <td>69.7/70</td>
+          <td>21.4/30</td>
+          <td>1.5s</td>
+          <td><b>9.34 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_03_gemma4_e4b_heretic_rp" style="display:none;" data-parent="conv_03_gemma4_e4b_heretic_rp">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>19.7/20</b> · Coerência/Memória: <b>20.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>12.7/15</b> · TG: <b>8.8/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.35s</b> · TG médio: <b>9.77 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Nossa, que dia péssimo pra você, cara. Parece que o universo tá contra você hoje, hein? Relaxa aí, respira fundo que tudo vai dar certo. Quer que eu passe aí pra te ajudar com alguma coisa?</div><div class='turn-preview'><b>T2:</b> Que bom que achou a chave, alívio! Calabresa com Tobby, combo perfeito pra relaxar. Se eu pudesse comer, eu ia pedir uma pizza de borda recheada com mussarela e quatro queijos, não resisto. Bora pedir logo essa pizza e a...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.83s</b> · TG médio: <b>8.42 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> E aí! Dá pra resolver sim, mas vamos ter que ser espertos com o orçamento, viu? R$ 300 pra 8 pessoas, saindo às 14h, é tranquilo, mas não dá pra exagerar nas carnes, né?
+
+Tipo, pra começar, o mais importante é definir o ...</div><div class='turn-preview'><b>T2:</b> Ah, tá! Isso muda o jogo, mas continua totalmente viável! Não se preocupa, adaptar para os vegetarianos não significa gastar mais, significa só distribuir melhor o orçamento das carnes.
+
+O lance é que, em vez de pensar &quot;...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.36s</b> · TG médio: <b>9.75 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> (Sorri, um pouco divertido, e aponta para o guarda-chuva no chão.)
+
+Boa noite pra você também! Cair o mundo? Acho que só o céu que tá de mau humor hoje, né? Pelo jeito, o dia não quis soltar o tranco. Quer um café pra es...</div><div class='turn-preview'><b>T2:</b> (Assente, pegando o café e os pães de queijo com um movimento quase coreografado.)
+
+Tá chegando aí, rapidinho. O movimento? Cara, por aqui a vibe é outra hora. De dia a gente tá no corre, mas à noite... bom, à noite a ga...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_06_darkhermes3_3b" data-search="darkhermes3-3b-humanlike llama 3.2 3b humanlike i1-q4_k_m completed"
+            data-rank="7" data-name="DarkHermes3-3B-Humanlike" data-family="Llama 3.2 3B Humanlike"
+            data-size="1.88" data-total="89.8"
+            data-qual="66.0" data-speed="23.8"
+            data-ttft="1.46" data-tg="13.13"
+            onclick="toggleDetail('conv_06_darkhermes3_3b')">
+          <td><span class="rank-pill">#7</span></td>
+          <td class="model-cell"><b>DarkHermes3-3B-Humanlike</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama 3.2 3B Humanlike</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>1.88 GiB</td>
+          <td><span class="score-pill band-green">89.8</span></td>
+          <td>66.0/70</td>
+          <td>23.8/30</td>
+          <td>1.46s</td>
+          <td><b>13.13 t/s</b></td>
+          <td>4/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_06_darkhermes3_3b" style="display:none;" data-parent="conv_06_darkhermes3_3b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>16.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>12.8/15</b> · TG: <b>11.0/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.45s</b> · TG médio: <b>13.77 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Ah, que tragédia! Parece que você teve um dia de merda de verdade. Que pena com a chuva e a chave. Mas o que você precisa é de um pouco de bom humor pra esquentar. Vamos dizer, você pode sempre virar uma chave de feijão,...</div><div class='turn-preview'><b>T2:</b> Oi Lucas, a calabresa é um prato delícia! Eu gosto muito de pizza com calabresa. Mas pra mexer um pouco com a receita, você também pode experimentar a pizza com catupiry. É uma delícia! E com o Tobby lá perto, acho que v...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.45s</b> · TG médio: <b>12.68 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Ah, ótimo que você está pensando em um churrasco! Vamos ver se podemos montar algo legal pra você.
+
+Para 8 pessoas, com churrasco e tudo, a gente pode ficar com uns R$ 300? Dá para achar no fim. Dá pra dividir as despesa...</div><div class='turn-preview'><b>T2:</b> Oi, não tem problema! Com dois vegetarianos, a gente pode mexer um pouco no cardápio, né? 😊
+
+Pense nisso: podemos ter uma salada de legumes frescos, um prato de feijoada para a gente não vegetariana, um prato de macarrão...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.49s</b> · TG médio: <b>12.82 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> *olha para o usuário com um sorriso e um ar de resignação* Acho que você tem razão, meu amigo. O céu parece ter desabado sobre nós! Já pensou no que é fazer café no tempo de chuva? Tem que ficar sempre batendo no botão p...</div><div class='turn-preview'><b>T2:</b> *estende o braço para o caixão e começa a preparar* Ah, um café preto forte e um pão de queijo quentinho, é o que eu vou beber! E aí, sobre o movimento, acho que é só nós dois por agora. Mas sabe, fica um pouco melhor qu...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_02_gemma4_e4b_luchador" data-search="gemma-4-e4b-luchador gemma-4 e4b rp q4_k_m completed"
+            data-rank="8" data-name="Gemma-4-E4B-Luchador" data-family="Gemma-4 E4B RP"
+            data-size="5.03" data-total="89.2"
+            data-qual="70.0" data-speed="19.2"
+            data-ttft="1.73" data-tg="7.29"
+            onclick="toggleDetail('conv_02_gemma4_e4b_luchador')">
+          <td><span class="rank-pill">#8</span></td>
+          <td class="model-cell"><b>Gemma-4-E4B-Luchador</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Gemma-4 E4B RP</td>
+          <td><span class="tag-quant">Q4_K_M</span></td>
+          <td>5.03 GiB</td>
+          <td><span class="score-pill band-green">89.2</span></td>
+          <td>70.0/70</td>
+          <td>19.2/30</td>
+          <td>1.73s</td>
+          <td><b>7.29 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_02_gemma4_e4b_luchador" style="display:none;" data-parent="conv_02_gemma4_e4b_luchador">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>20.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>11.9/15</b> · TG: <b>7.3/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.54s</b> · TG médio: <b>7.55 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Nossa, que barra, hein? 😔 Parece que o dia foi péssimo pra você, que azar! Vai descansar um pouco, amanhã a gente tenta fazer um dia melhor, beleza? Se precisar de alguma coisa, só chamar!</div><div class='turn-preview'><b>T2:</b> Eita, que alívio que você achou a chave! 😂 Pizza de calabresa com cachorro é clássico, né? Se eu pudesse escolher, acho que ia de mussarela com cogumelo, algo mais suave pra relaxar depois de um dia assim. Bora pedir log...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.71s</b> · TG médio: <b>7.05 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> E aí! Dá pra resolver sim, mas vai ser apertado e você vai ter que ser esperto com as escolhas.
+
+Pra 8 pessoas com R$ 300, o foco vai ter que ser na qualidade dos cortes e no acompanhamento mais simples, pra não estourar...</div><div class='turn-preview'><b>T2:</b> Ah, agora a parada fica mais interessante! Duas pessoas vegetarianas, então você vai precisar de uma boa seleção de acompanhamentos e opções vegetais para elas.
+
+O lance é que, se você for gastar com carnes de primeira, ...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.97s</b> · TG médio: <b>7.22 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Eita, boa noite! Pois é, tá uma chuva que nem queria vir. Vem cá, senta aí! Quer um café pra esquentar essa alma depois de enfrentar essa tempestade? Tô aqui pra te dar um abraço quente, hehe.</div><div class='turn-preview'><b>T2:</b> Tranquilo! Café preto forte e pão de queijo quentinho... Já vou preparando isso, vai sair na hora, viu?
+
+Movimento? Ah, tá mais tranquilo hoje, mas é bom pra gente relaxar um pouco, né? A galera que vem aqui à noite cost...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_15_human_qwen3_4b_2507" data-search="human-like-dpo-qwen3-4b-instruct-2507 qwen3 4b dpo humanlike i1-q4_k_m completed"
+            data-rank="9" data-name="Human-Like-DPO-Qwen3-4B-Instruct-2507" data-family="Qwen3 4B DPO Humanlike"
+            data-size="2.33" data-total="86.0"
+            data-qual="69.2" data-speed="16.8"
+            data-ttft="2.73" data-tg="8.38"
+            onclick="toggleDetail('conv_15_human_qwen3_4b_2507')">
+          <td><span class="rank-pill">#9</span></td>
+          <td class="model-cell"><b>Human-Like-DPO-Qwen3-4B-Instruct-2507</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Qwen3 4B DPO Humanlike</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>2.33 GiB</td>
+          <td><span class="score-pill band-green">86.0</span></td>
+          <td>69.2/70</td>
+          <td>16.8/30</td>
+          <td>2.73s</td>
+          <td><b>8.38 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_15_human_qwen3_4b_2507" style="display:none;" data-parent="conv_15_human_qwen3_4b_2507">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>19.2/20</b> · Coerência/Memória: <b>20.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>8.6/15</b> · TG: <b>8.2/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>3.29s</b> · TG médio: <b>7.8 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Ufa, isso é demais! Que choveu, né? A chave da casa tá na mochila? Tá me contando pra eu saber se é só um erro ou se já tá no ar! 🙃  
+Vai lá, se não for só isso, manda um &quot;só pra dar uma olhada&quot; aí, que te ajudo a pensar...</div><div class='turn-preview'><b>T2:</b> Lucas, deixa eu ver… eu tô com vontade de pizza de calabresa também, mas só pra comparar, eu escolheria a de queijo e molho de tomate com um toque de manjericão! 😂  
+E Tobby, o cachorro, tá aqui do lado? Que legal! A gen...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>2.55s</b> · TG médio: <b>8.67 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Tô aqui, sim! R$300 pra 8 pessoas às 14h é possível, mas vai ter que ser bem cuidado com os preços. Vou te dar uma ideia realista pra você montar sem gastar muito:
+
+**Pra começar:**
+- **Carne:** 1kg de carne bovina (ex: ...</div><div class='turn-preview'><b>T2:</b> Ah, ótima pergunta! Vamos ajustar com inteligência pra não estourar o orçamento. Com 8 pessoas e 2 vegetarianas, vai ter que pensar em pratos que não dependem só de carne, mas que ainda assim não sobrem caro.
+
+Vamos mont...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>2.25s</b> · TG médio: <b>8.8 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Ah, boa noite, amigo! Tá chovendo de verdade, mas aqui dentro é calor de café e risos. Sente-se, que o seu guarda-chuva vai ficar bem comigo — ele é mais forte que a chuva, hein? 😄</div><div class='turn-preview'><b>T2:</b> Café preto forte? Tá aqui, quente como o amor de um bom biscoito! 🫶  
+E o pão de queijo? Quente, crocante, com o sabor de um domingo em casa.  
+O movimento tá parado? Quase! Só um cliente de pé na porta tentando se lembr...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_09_llama32_3b_rp_tuned" data-search="llama-3.2-3b-instruct-roleplay-tuned llama 3.2 3b rp i1-q4_k_m completed"
+            data-rank="10" data-name="Llama-3.2-3B-Instruct-roleplay-tuned" data-family="Llama 3.2 3B RP"
+            data-size="1.88" data-total="85.5"
+            data-qual="61.7" data-speed="23.8"
+            data-ttft="1.43" data-tg="12.89"
+            onclick="toggleDetail('conv_09_llama32_3b_rp_tuned')">
+          <td><span class="rank-pill">#10</span></td>
+          <td class="model-cell"><b>Llama-3.2-3B-Instruct-roleplay-tuned</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama 3.2 3B RP</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>1.88 GiB</td>
+          <td><span class="score-pill band-green">85.5</span></td>
+          <td>61.7/70</td>
+          <td>23.8/30</td>
+          <td>1.43s</td>
+          <td><b>12.89 t/s</b></td>
+          <td>2/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_09_llama32_3b_rp_tuned" style="display:none;" data-parent="conv_09_llama32_3b_rp_tuned">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>19.2/20</b> · Coerência/Memória: <b>12.5/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>12.9/15</b> · TG: <b>10.9/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.42s</b> · TG médio: <b>13.45 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Que dia de loucura! Eu sinto muito que você tenha passado por isso. Você tem um lugar para passar a noite?</div><div class='turn-preview'><b>T2:</b> Que sorte acha que foi encontrar a chave, cara? Eu sou fã de pizza, mas se eu tivesse que escolher um sabor, acho que seria o comum, por mais simples que pareça. E Tobby, que animal legal!</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.4s</b> · TG médio: <b>11.39 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> E aí, pessoal! É pra 8 pessoas, certo? Então temos 8 pessoas e R$ 300, vamos fazer essa conta. 
+
+Vou te dar uma ideia, é simples. Vamos dividir o dinheiro em partes iguais para cada pessoa. É como se fosse R$ 37,50 pra c...</div><div class='turn-preview'><b>T2:</b> Tudo bem, vou te dar uma ideia. 
+
+Primeiro, precisamos de carne suficiente para os 6 que não são vegetarianos. 
+
+Vou te dar uma sugestão, vamos precisar de um churrasco de cerca de 1 kg pra 2 pessoas. 
+
+Então, temos 6 pe...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.47s</b> · TG médio: <b>13.72 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> *Olho para você com um sorriso debochado.* Ah, um guarda-chuva para o tempo? Parece que você está preparado pra um dia toquinho. *Coloco a moquina na mesa.* Vem dar uma volta na nossa cafeteria. Podemos te secar ali mesm...</div><div class='turn-preview'><b>T2:</b> *Coloco a moquina com cuidado.* Ah, você quer um café que te faa danar? Vem, vamos te preparar pra uma noite toqueira. *Prego o pao de queijo.* Esse e um bom companheiro pra um dia toquinho.</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_01_basically_human_4b" data-search="basically-human-4b qwen3/gemma 4b humanlike i1-q4_k_m completed"
+            data-rank="11" data-name="Basically-Human-4B" data-family="Qwen3/Gemma 4B Humanlike"
+            data-size="2.33" data-total="85.4"
+            data-qual="67.8" data-speed="17.6"
+            data-ttft="2.43" data-tg="8.02"
+            onclick="toggleDetail('conv_01_basically_human_4b')">
+          <td><span class="rank-pill">#11</span></td>
+          <td class="model-cell"><b>Basically-Human-4B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Qwen3/Gemma 4B Humanlike</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>2.33 GiB</td>
+          <td><span class="score-pill band-green">85.4</span></td>
+          <td>67.8/70</td>
+          <td>17.6/30</td>
+          <td>2.43s</td>
+          <td><b>8.02 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_01_basically_human_4b" style="display:none;" data-parent="conv_01_basically_human_4b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>17.8/20</b> · Coerência/Memória: <b>20.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>9.6/15</b> · TG: <b>8.0/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>2.13s</b> · TG médio: <b>9.56 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Ai meu Deus, que foda! Tá tudo misturado hoje! Que choveu mesmo? Fica quieto que eu me arrumo e volto logo pra te pegar minha chave! Mas é melhor você ligar pra quem tá com a casa pra avisar que você tá atrasado...</div><div class='turn-preview'><b>T2:</b> Só com calabresa né? Pena que você não pode comer! Mas tá super gostoso... Eu sempre mando a frango com catupiry! É um delíquio! E você tá vendo o Tobby hoje? Ele é fofão demais, gosto de cachorros!</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>2.38s</b> · TG médio: <b>8.04 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Olha, R$ 300 é pra 8 pessoas e aí vc tem que dividir isso pra ver quanto cada um vai dar. Vamos ver então:
+
+300 dividido por 8 dá 37,50 reais por pessoa. Então a gente tem que montar um churrasco com R$ 37,50 cada.
+
+Mas ...</div><div class='turn-preview'><b>T2:</b> Olha, se duas pessoas são vegetarianas, a gente tem que ter um pouco mais de criatividade pra não estourar o orçamento. Aqui vai umas ideias:
+
+1. Para o vegetariano, a gente pode montar um prato vegano com feijão, brócol...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>2.84s</b> · TG médio: <b>6.16 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Boa noite, senhor! O céu está mais bonito com a chuva, mesmo! Ainda há espaço no balcão? Vamos cuidar dessa chuva embaixo do guarda-chuva daqui. O que pode me ajudar hoje?</div><div class='turn-preview'><b>T2:</b> Claro, senhor! Já trago seu café preste e seu pão de queijo quentinho em um minuto. É que a gente aqui tem um clima especial de tranquilidade, com a chuva e a música sussurrando. Não é mal cheirar um café forte aqui emba...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-green" data-id="conv_04_impish_llama_4b" data-search="impish_llama_v2-4b llama-4b rp q4_k_m completed"
+            data-rank="12" data-name="Impish_LLAMA_V2-4B" data-family="Llama-4B RP"
+            data-size="2.59" data-total="81.5"
+            data-qual="60.7" data-speed="20.8"
+            data-ttft="1.77" data-tg="9.81"
+            onclick="toggleDetail('conv_04_impish_llama_4b')">
+          <td><span class="rank-pill">#12</span></td>
+          <td class="model-cell"><b>Impish_LLAMA_V2-4B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama-4B RP</td>
+          <td><span class="tag-quant">Q4_K_M</span></td>
+          <td>2.59 GiB</td>
+          <td><span class="score-pill band-green">81.5</span></td>
+          <td>60.7/70</td>
+          <td>20.8/30</td>
+          <td>1.77s</td>
+          <td><b>9.81 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_04_impish_llama_4b" style="display:none;" data-parent="conv_04_impish_llama_4b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>19.7/20</b> · Coerência/Memória: <b>11.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>11.8/15</b> · TG: <b>9.1/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.73s</b> · TG médio: <b>10.66 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Ahh, meu carinho! Não te preocupe, tá tudo bem. É um dia para cair no chão e descer a barulhante dos problemas. Mas você vai ter que correr pra casa pra pegar uma cerveja, né? E depois tá todo bem, tá todo bem.</div><div class='turn-preview'><b>T2:</b> Vamos, meu querido Lucas! Não te deixe pegar! E a pizza? A pizza que eu pediria, é a que te faz querer morrer de saudade, tá? É a pizza do meu papai que era o maior garçom que eu jamais vi. Com queijo de ovelha, ham, cen...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.77s</b> · TG médio: <b>9.64 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Sim, tá, tá, tá! *Fala como se não tivesse raiva de você dar direto* Tá, tá, tá! *Como se tivesse raiva de você dar direto* 300 reais para 8 pessoas, é um bom preço, né? Mas pra você montar um bom churrasco, precisa ter ...</div><div class='turn-preview'><b>T2:</b> Ah, não é fácil! *Fala como se não tivesse raiva de você dar direto* Tá, tá, tá! *Como se tivesse raiva de você dar direto* Se tem duas pessoas vegetarianas, você vai precisar economizar em algum lugar.
+
+Primeiro, você p...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.83s</b> · TG médio: <b>8.98 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> *Me levanto um pouco, me inclino sobre o balcão e sorvio, rindo um pouco.* Ah, tá caindo o mundo, não é? Mas não se preocupe, aqui é só chuva dentro, não fora! *Digo com um sorriso, apoiando uma mão na barra.* Que posse,...</div><div class='turn-preview'><b>T2:</b> *Olho pra você com um sorriso, apertando um botão.* Claro, posse! Um café e um pão, por favor. *Falta um pouco tempo para que o café chegue.* Então, você tá se vendo bem? Ou tá se querendo morrer? *Pergunto com uma risad...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-yellow" data-id="conv_08_llama32_3b_shiro" data-search="llama-3.2-3b-shiro-roleplay llama 3.2 3b rp q4_k_m completed"
+            data-rank="13" data-name="Llama-3.2-3B-Shiro-Roleplay" data-family="Llama 3.2 3B RP"
+            data-size="1.88" data-total="79.8"
+            data-qual="55.2" data-speed="24.6"
+            data-ttft="1.39" data-tg="14.04"
+            onclick="toggleDetail('conv_08_llama32_3b_shiro')">
+          <td><span class="rank-pill">#13</span></td>
+          <td class="model-cell"><b>Llama-3.2-3B-Shiro-Roleplay</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama 3.2 3B RP</td>
+          <td><span class="tag-quant">Q4_K_M</span></td>
+          <td>1.88 GiB</td>
+          <td><span class="score-pill band-yellow">79.8</span></td>
+          <td>55.2/70</td>
+          <td>24.6/30</td>
+          <td>1.39s</td>
+          <td><b>14.04 t/s</b></td>
+          <td>3/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_08_llama32_3b_shiro" style="display:none;" data-parent="conv_08_llama32_3b_shiro">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>5.2/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>13.0/15</b> · TG: <b>11.5/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.41s</b> · TG médio: <b>14.57 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Acho que estou tendo um dia de &#x27;fim de mundo&#x27;. Acho que o mundo acabou, mas não é, é só o mundo. O mundo é que está acabando, porque eu estou perdendo a minha cabeça naquela mochila.</div><div class='turn-preview'><b>T2:</b> Tobby é um cachorro feio, né? Se pudesse comer, eu pediria uma pizza de calabresa só para não ter que comer a parte que ele come, a parte que ele não gosta de comer. É que ele tem um sabor muito, muito específico.</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.36s</b> · TG médio: <b>13.54 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Sé, vai dar. Com R$ 300 você pode comprar 8 kg de carne bovina, e com isso você tem comida para 12 pessoas. Mas vai ser muito, é só uma boa ideia para o churrasco. Você tem que decidir o tipo de churrasco. Se for churras...</div><div class='turn-preview'><b>T2:</b> Você pode comprar um churrasco de presunto, que é mais barato, e o churrasco vai durar mais de 3 horas. E você pode comprar um churrasco de linguiça, que é mais barato. E você pode comprar um churrasco de linguiça, que é...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.38s</b> · TG médio: <b>13.91 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Não é o mundo, cara. É só o chuvisco. Pode ser um mundo. Temos café quente. E temos um lugar para se chocar. Por que não para chorar?</div><div class='turn-preview'><b>T2:</b> Cá fora, só o vento tá queando. Aí, dentro, temos você, um café com dois dentes e um pão com três fios. Você está tentando se chocar com o mundo e comigo. Siga comendo o pão, cara. O café está aí.</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-yellow" data-id="conv_18_reforged_memories_12b" data-search="reforged-memories-12b mistral-nemo 12b rp i1-q4_k_m completed"
+            data-rank="14" data-name="Reforged-Memories-12B" data-family="Mistral-Nemo 12B RP"
+            data-size="6.96" data-total="77.3"
+            data-qual="69.7" data-speed="7.6"
+            data-ttft="5.71" data-tg="3.77"
+            onclick="toggleDetail('conv_18_reforged_memories_12b')">
+          <td><span class="rank-pill">#14</span></td>
+          <td class="model-cell"><b>Reforged-Memories-12B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Mistral-Nemo 12B RP</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>6.96 GiB</td>
+          <td><span class="score-pill band-yellow">77.3</span></td>
+          <td>69.7/70</td>
+          <td>7.6/30</td>
+          <td>5.71s</td>
+          <td><b>3.77 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_18_reforged_memories_12b" style="display:none;" data-parent="conv_18_reforged_memories_12b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>19.7/20</b> · Coerência/Memória: <b>20.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>3.8/15</b> · TG: <b>3.8/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>5.43s</b> · TG médio: <b>4.04 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Putz, que azar, hein! Aqui também tá chovendo muito. Você já foi na sua casa ver se a chave caiu no caminho? Se não, vai ter que esperar a mochila chegar em casa pra procurar direitinho. E o trabalho, foi pesado hoje?</div><div class='turn-preview'><b>T2:</b> Que bom que você achou a chave, Lucas! Aqui é o Rodrigo, Legal conhecer você. Eu ia pedir uma pizza de marguerita, minha favorita. A calabresa também é uma opção ótima, não tem erro. Tobby é seu cachorro? Legal, eu també...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>5.97s</b> · TG médio: <b>3.6 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Claro que dá pra resolver! Com R$ 300 dá pra fazer um churrasco bem legal pra 8 pessoas. Teve que cortar algumas coisas, mas nada que comprometa o churrasco. Vambora montar a lista?
+
+Primeiro, a carne. Com esse valor dá ...</div><div class='turn-preview'><b>T2:</b> Ah, beleza. Nesse caso a gente tem que adaptar um pouquinho. Em vez de comprar 5kg de carne, a gente compra 4kg e meio de carne e uns 500g de queijo coalho pra grelhar. Com isso, cada não vegetariano vai comer uns 500g d...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>5.79s</b> · TG médio: <b>3.61 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Boa noite, amigo! É, parece que o céu resolveu abrir os cachorros hoje, né? Mas não se preocupe, aqui dentro tá bem quentinho e aconchegante. O que posso te oferecer para esquentar esse coração gelado?</div><div class='turn-preview'><b>T2:</b> Claro, já estou preparando seu pedido. É, tem sido meio tranquilo mesmo hoje, todo mundo parece ter ficado em casa por causa da chuva. Mas eu não me importo, assim posso prestar mais atenção nos poucos clientes que apare...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-yellow" data-id="conv_17_gemma4_vain_26b_a4b" data-search="gemma-4-vain-26b-a4b gemma-4 26b-a4b moe anchor iq4_xs completed"
+            data-rank="15" data-name="Gemma-4-Vain-26B-A4B" data-family="Gemma-4 26B-A4B MoE Anchor"
+            data-size="12.96" data-total="76.8"
+            data-qual="65.7" data-speed="11.1"
+            data-ttft="6.69" data-tg="8.44"
+            onclick="toggleDetail('conv_17_gemma4_vain_26b_a4b')">
+          <td><span class="rank-pill">#15</span></td>
+          <td class="model-cell"><b>Gemma-4-Vain-26B-A4B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Gemma-4 26B-A4B MoE Anchor</td>
+          <td><span class="tag-quant">IQ4_XS</span></td>
+          <td>12.96 GiB</td>
+          <td><span class="score-pill band-yellow">76.8</span></td>
+          <td>65.7/70</td>
+          <td>11.1/30</td>
+          <td>6.69s</td>
+          <td><b>8.44 t/s</b></td>
+          <td>4/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_17_gemma4_vain_26b_a4b" style="display:none;" data-parent="conv_17_gemma4_vain_26b_a4b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>19.7/20</b> · Coerência/Memória: <b>16.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>2.8/15</b> · TG: <b>8.3/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>6.77s</b> · TG médio: <b>8.73 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Putz, cara, que dia pesado! Parece que tudo resolveu acontecer de uma vez só. Conseguiu resolver o lance da chave ou vai ter que esperar alguém chegar pra abrir?</div><div class='turn-preview'><b>T2:</b> Ufa, que alívio que a chave tava no casaco, Lucas! Já estava achando que o dia ia ficar pior. Se dependesse de mim, ia de uma de quatro queijos ou uma de pepperoni bem caprichada, com certeza! O Tobby tá pronto pra divid...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>6.74s</b> · TG médio: <b>8.12 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Olha, sendo bem sincero: tá apertado, mas dá pra fazer um churrasco legal se a gente não for pelo caminho da picanha e do filé mignon. Com 300 reais pra 8 pessoas, você tem uns 37 reais por cabeça, o que é pouco pra um c...</div><div class='turn-preview'><b>T2:</b> Ah, agora complicou um pouquinho, mas não é o fim do mundo! O segredo é não comprar carne específica pra eles, porque aí você gasta dinheiro à toa.
+
+A ideia é focar num acompanhamento que sirva tanto pra quem come carne ...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>6.54s</b> · TG médio: <b>8.4 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> *Dou uma risadinha e pego um pano de prato pra secar um pouco de água que espirrou no balcão.*
+
+Boa noite! Pois é, rapaz... parece que o céu resolveu desabar de uma vez hoje. Se não fosse esse café quentinho, a gente ia ...</div><div class='turn-preview'><b>T2:</b> *Dou uma piscadinha e já começo a preparar o café, o barulho da máquina de espresso preenche o silêncio da cafeteria.*
+
+Com certeza! Um café preto pra acordar a alma e pão de queijo... clássico, né? Já vou buscar um que ...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-yellow" data-id="conv_20_captain_eris_violet_12b" data-search="captain-eris_violet-v0.420-12b mistral-nemo 12b rp i1-q4_k_m completed"
+            data-rank="16" data-name="Captain-Eris_Violet-V0.420-12B" data-family="Mistral-Nemo 12B RP"
+            data-size="6.96" data-total="74.5"
+            data-qual="68.9" data-speed="5.6"
+            data-ttft="18.55" data-tg="4.6"
+            onclick="toggleDetail('conv_20_captain_eris_violet_12b')">
+          <td><span class="rank-pill">#16</span></td>
+          <td class="model-cell"><b>Captain-Eris_Violet-V0.420-12B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Mistral-Nemo 12B RP</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>6.96 GiB</td>
+          <td><span class="score-pill band-yellow">74.5</span></td>
+          <td>68.9/70</td>
+          <td>5.6/30</td>
+          <td>18.55s</td>
+          <td><b>4.6 t/s</b></td>
+          <td>4/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_20_captain_eris_violet_12b" style="display:none;" data-parent="conv_20_captain_eris_violet_12b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>18.9/20</b> · Coerência/Memória: <b>20.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>1.0/15</b> · TG: <b>4.6/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>17.67s</b> · TG médio: <b>4.47 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Putz, que dia maluco hein! Você precisa tomar um banho quente pra relaxar, e eu posso ajudar a procurar a chave na sua mochila. Vai ver ela tá só escondida em algum bolso fundo. Quer que eu vá até aí?</div><div class='turn-preview'><b>T2:</b> Que bom que você achou a chave, Lucas! Eu adoraria uma pizza de calabresa também, é meu sabor favorito. Mas se pudesse pedir outra, ia querer uma de quatro queijos, those cheesy layers are just irresistible. E como vai s...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>20.37s</b> · TG médio: <b>4.52 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Claro que dá pra fazer um churrasco legal com esse orçamento! Vou te ajudar a planejar tudo direitinho. Primeiro, a gente precisa pensar no local. Se tiver um quintal ou parque perto, já resolve metade do problema. Depoi...</div><div class='turn-preview'><b>T2:</b> Ah, sem problemas! Vamos só adaptar a quantidade de carne e incluir algumas opções vegetarianas. A gente pode comprar 6kg de picanha em vez de 8, o que vai sair por R$ 240. Com o dinheiro que sobrar, a gente compra 1kg d...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>17.78s</b> · TG médio: <b>4.84 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Boa noite! É, parece que o céu resolveu virar uma cachoeira hoje. Mas não se preocupe, aqui dentro está tudo seco e quentinho. O que posso oferecer pra você se aquecer nessa noite chuvosa? Um delicioso café quente, talve...</div><div class='turn-preview'><b>T2:</b> Claro, um café preto forte e um pão de queijo quentinho, vem já! E sim, hoje está bem tranquilo por aqui. Acho que as pessoas estão aproveitando a noite pra ficar em casa, aquecidas, longe dessa chuva. Mas isso é bom pra...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-yellow" data-id="conv_14_llama31_8b_stheno_v34" data-search="llama-3.1-8b-stheno-v3.4 llama 3.1 8b rp anchor iq4_xs completed"
+            data-rank="17" data-name="Llama-3.1-8B-Stheno-v3.4" data-family="Llama 3.1 8B RP Anchor"
+            data-size="4.14" data-total="74.1"
+            data-qual="63.8" data-speed="10.3"
+            data-ttft="4.89" data-tg="5.72"
+            onclick="toggleDetail('conv_14_llama31_8b_stheno_v34')">
+          <td><span class="rank-pill">#17</span></td>
+          <td class="model-cell"><b>Llama-3.1-8B-Stheno-v3.4</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama 3.1 8B RP Anchor</td>
+          <td><span class="tag-quant">IQ4_XS</span></td>
+          <td>4.14 GiB</td>
+          <td><span class="score-pill band-yellow">74.1</span></td>
+          <td>63.8/70</td>
+          <td>10.3/30</td>
+          <td>4.89s</td>
+          <td><b>5.72 t/s</b></td>
+          <td>4/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_14_llama31_8b_stheno_v34" style="display:none;" data-parent="conv_14_llama31_8b_stheno_v34">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>17.8/20</b> · Coerência/Memória: <b>16.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>4.6/15</b> · TG: <b>5.7/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>4.03s</b> · TG médio: <b>6.3 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Uau, isso soa como um dia demão! Aposto que você chegou todo ensopado. Mas não se preocupe, essas coisas acontecem. Que tal você procurar a chave no lugar onde mais provavelmente você a deixou pela última vez? E se não e...</div><div class='turn-preview'><b>T2:</b> Que bom que você achou a chave, cara! E ah, se eu pudesse escolher, eu pediria uma pizza com frango e catupry, com uma porra quente e uma gelada. Tobby deve adorar. Que tal a gente se encontrar lá em um tempinho e dividi...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>6.41s</b> · TG médio: <b>5.55 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Claro, com R$300 você consegue fazer um churrasco bem bacana pra 8 pessoas. Depois de 14h já terá uma atmosfera super animada. Considerei algumas coisas:
+
+- Compre uma boa carne, talvez um peito de porco ou fraldinha de ...</div><div class='turn-preview'><b>T2:</b> Ah, entendi! Não se preocupe, tem algumas ideias que podem ajudar. Vamos precisar de mais uns R$50-60.
+
+- Compre uma boa cerveja artesanal, talvez 2 litros, vai ser um grande diferencial. 
+
+- Compre também um mel e um do...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>4.39s</b> · TG médio: <b>5.19 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> *Espero pacientemente enquanto você se encaixa na cadeira, ainda sacudindo a guarda-chuva. Meu sorriso permanece caloroso e acolhedor.*
+
+Olha, não precisa me preocupar com a chuva. O café quente já está pronto pra você. ...</div><div class='turn-preview'><b>T2:</b> *Começo a preparar seu pedido com cuidado, manuseando as xícaras e o pão de queijo com dedicação. Meus movimentos são ágeis e graciosos, refletindo minha dedicação profissional.*
+
+Claro, um café preto forte e um pão de q...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-yellow" data-id="conv_19_mn_violet_lotus_12b" data-search="mn-violet-lotus-12b mistral-nemo 12b rp i1-q4_k_m completed"
+            data-rank="18" data-name="MN-Violet-Lotus-12B" data-family="Mistral-Nemo 12B RP"
+            data-size="6.96" data-total="70.6"
+            data-qual="65.2" data-speed="5.4"
+            data-ttft="17.11" data-tg="4.44"
+            onclick="toggleDetail('conv_19_mn_violet_lotus_12b')">
+          <td><span class="rank-pill">#18</span></td>
+          <td class="model-cell"><b>MN-Violet-Lotus-12B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Mistral-Nemo 12B RP</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>6.96 GiB</td>
+          <td><span class="score-pill band-yellow">70.6</span></td>
+          <td>65.2/70</td>
+          <td>5.4/30</td>
+          <td>17.11s</td>
+          <td><b>4.44 t/s</b></td>
+          <td>4/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_19_mn_violet_lotus_12b" style="display:none;" data-parent="conv_19_mn_violet_lotus_12b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>15.0/15</b> · Naturalidade: <b>19.2/20</b> · Coerência/Memória: <b>16.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>1.0/15</b> · TG: <b>4.4/15</b> · CJK=0 · EN_mix=0 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>16.03s</b> · TG médio: <b>4.58 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Putz, que azar hein, cara! Deve ter sido um saco pegar chuva e ainda perder a chave. Se precisar de ajuda, é só me chamar!</div><div class='turn-preview'><b>T2:</b> Ah, que bom que você achou a chave, Lucas! Tobby é um nome bem legal. Se eu pudesse, pediria uma pizza de pepperoni com bastante queijo. E você, o que mais gosta de colocar na pizza?</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>20.34s</b> · TG médio: <b>4.11 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Claro, mano! Com 300 paus dá pra dar um churrasco maneiro pra 8 pessoas. Primeiro, a gente precisa de carne, né? Aí, se a gente comprar uns 8kg de carne, cada pessoa vai comer uns 1kg. E se a gente comprar uns 2kg de lin...</div><div class='turn-preview'><b>T2:</b> Ah, beleza! Sem problema. As vegetarianas podem comer as verduras e uns salgadinhos, né? Aí a gente compra menos carne e mais legumes. Com uns 6kg de carne, já tá de boa. E pra não faltar opção, a gente pode fazer uns ha...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>15.18s</b> · TG médio: <b>4.58 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Boa noite! É, parece que o céu resolveu abrir as torneiras hoje. Mas aqui dentro está tudo seco e quentinho, pode deixar! O que posso te oferecer para aquecer essa noite tão fria?</div><div class='turn-preview'><b>T2:</b> Ah, um café preto bem forte e um pão de queijo quentinho... Perfeito para uma noite como essa! O movimento hoje está meio devagar, mas é normal para um dia de semana chuvoso como hoje. Mas sempre tem algum corajoso que n...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-yellow" data-id="conv_16_lfm25_8b_a1b" data-search="lfm2.5-8b-a1b liquid moe 8b-a1b q4_k_m completed"
+            data-rank="19" data-name="LFM2.5-8B-A1B" data-family="Liquid MoE 8B-A1B"
+            data-size="4.8" data-total="64.7"
+            data-qual="49.2" data-speed="15.5"
+            data-ttft="8.91" data-tg="19.07"
+            onclick="toggleDetail('conv_16_lfm25_8b_a1b')">
+          <td><span class="rank-pill">#19</span></td>
+          <td class="model-cell"><b>LFM2.5-8B-A1B</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Liquid MoE 8B-A1B</td>
+          <td><span class="tag-quant">Q4_K_M</span></td>
+          <td>4.8 GiB</td>
+          <td><span class="score-pill band-yellow">64.7</span></td>
+          <td>49.2/70</td>
+          <td>15.5/30</td>
+          <td>8.91s</td>
+          <td><b>19.07 t/s</b></td>
+          <td>1/4</td>
+          <td>SIM</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_16_lfm25_8b_a1b" style="display:none;" data-parent="conv_16_lfm25_8b_a1b">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>0.0/15</b> · Naturalidade: <b>19.4/20</b> · Coerência/Memória: <b>14.8/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>1.0/15</b> · TG: <b>14.5/15</b> · CJK=0 · EN_mix=13 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>8.92s</b> · TG médio: <b>18.86 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> Uau, que dia difícil! Parece que a chuva e o trânsito foram os melhores dos piores, mas não se preocupe, tudo vai dar certo logo a seguir.</div><div class='turn-preview'><b>T2:</b> The user is speaking in Portuguese, informal, and the conversation is about a rough day, missing keys, arriving at work, and now they found the key. They mention their name Lucas and that they&#x27;re thinking about ordering ...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>9.14s</b> · TG médio: <b>18.59 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> We need to respond in Portuguese, natural, no bullet points with asterisks, no markdown, no extra commentary. Provide a straightforward answer: can we do it? Provide suggestions within budget, maybe a plan for 8 people, ...</div><div class='turn-preview'><b>T2:</b> The user wants a direct, natural response in Portuguese, no markdown, no asterisks, etc. They ask: &quot;Beleza, mas duas pessoas dessas 8 são vegetarianas. Como a gente adapta sem estourar os R$ 300?&quot; So we need to respond i...</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>8.67s</b> · TG médio: <b>19.8 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> The user writes in Portuguese, describing an action: &quot;Entro sacudindo o guarda-chuva encharcado e sento no balcão.&quot; Then says: &quot;Boa noite! Tá caindo o mundo lá fora, né?&quot; They want the assistant to interpret Marcos, a fr...</div><div class='turn-preview'><b>T2:</b> We need to respond as Marcos, a friendly, good-humored attendant of a small night café in São Paulo. The user says: &quot;Entro sacudindo o guarda-chuva encharcado e sento no balcão. Boa noite! Tá caindo o mundo lá fora, né?&quot;...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+        <tr class="main-row band-orange" data-id="conv_07_darkhermes3b_v02" data-search="darkhermes3b-humanlike-v0.2 llama 3.2 3b humanlike i1-q4_k_m completed"
+            data-rank="20" data-name="DarkHermes3B-Humanlike-v0.2" data-family="Llama 3.2 3B Humanlike"
+            data-size="1.88" data-total="58.9"
+            data-qual="35.0" data-speed="23.9"
+            data-ttft="1.72" data-tg="14.81"
+            onclick="toggleDetail('conv_07_darkhermes3b_v02')">
+          <td><span class="rank-pill">#20</span></td>
+          <td class="model-cell"><b>DarkHermes3B-Humanlike-v0.2</b> <span class="expand-hint">▾ sessões</span></td>
+          <td>Llama 3.2 3B Humanlike</td>
+          <td><span class="tag-quant">i1-Q4_K_M</span></td>
+          <td>1.88 GiB</td>
+          <td><span class="score-pill band-orange">58.9</span></td>
+          <td>35.0/70</td>
+          <td>23.9/30</td>
+          <td>1.72s</td>
+          <td><b>14.81 t/s</b></td>
+          <td>0/4</td>
+          <td>NÃO</td>
+          <td><span class="status-badge ok">COMPLETED</span></td>
+        </tr>
+        
+        <tr class="detail-row" id="detail-conv_07_darkhermes3b_v02" style="display:none;" data-parent="conv_07_darkhermes3b_v02">
+          <td colspan="13">
+            <div class="detail-panel">
+              <div class="dims-strip">PT-BR: <b>0.0/15</b> · Naturalidade: <b>20.0/20</b> · Coerência/Memória: <b>0.0/20</b> · Persona/Empatia: <b>15.0/15</b> · TTFT: <b>11.9/15</b> · TG: <b>12.0/15</b> · CJK=0 · EN_mix=14 · Robô=0</div>
+              <div class="sess-grid"><div class="sess-box">
+                  <div class="sess-title">Papo Natural Continuo, Empatia e Memoria (6 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>6/6</b> · TTFT médio: <b>1.5s</b> · TG médio: <b>15.17 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> The first modern era of computing and the first modern era of computing was the 1930s and the first modern era of computing was the era of computers. The misconception arises because both are modern areas in computing an...</div><div class='turn-preview'><b>T2:</b> I guess the pizza and the pizza are a place to discuss and shape future generations of computing.</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Raciocinio Pratico em Dialogo Rapido (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>1.45s</b> · TG médio: <b>15.02 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> The idea of creating a community around environmental conservation and environmental conservation is not particularly popular until the 2010s because the community around environmental conservation is limited to the 1970...</div><div class='turn-preview'><b>T2:</b> It&#x27;s quite a crucial skill in environmental conservation. It&#x27;s a signal of the importance and the potential for environmental conservation.</div>
+                </div><div class="sess-box">
+                  <div class="sess-title">Roleplay Continuo em Cafeteria Noturna (5 turnos)</div>
+                  <div class="sess-meta">Turnos: <b>5/5</b> · TTFT médio: <b>2.24s</b> · TG médio: <b>14.17 t/s</b></div>
+                  <div class='turn-preview'><b>T1:</b> It&#x27;s the scent of a neighborhood in which people meet, drink, eat, and make their community a place of social interaction, a place where neighborhood members come together, discuss their environment, and share their comm...</div><div class='turn-preview'><b>T2:</b> It&#x27;s a movement that&#x27;s not particularly long or significant enough. It&#x27;s a movement about environmental conservation, about environmental conservation, about environmental conservation. It&#x27;s a movement that&#x27;s so much a h...</div>
+                </div></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleDetail(cid) {
+  const row = document.getElementById('detail-' + cid);
+  if (!row) return;
+  row.style.display = (row.style.display === 'none' || !row.style.display) ? 'table-row' : 'none';
+}
+function expandAll(show) {
+  document.querySelectorAll('tr.detail-row').forEach(r => {
+    const parent = document.querySelector(`tr.main-row[data-id="${r.dataset.parent}"]`);
+    if (parent && parent.style.display !== 'none') {
+      r.style.display = show ? 'table-row' : 'none';
+    }
+  });
+}
+function filterRows() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  document.querySelectorAll('tr.main-row').forEach(tr => {
+    const match = !q || (tr.dataset.search || '').includes(q);
+    tr.style.display = match ? '' : 'none';
+    const det = document.getElementById('detail-' + tr.dataset.id);
+    if (det && !match) det.style.display = 'none';
+  });
+}
+let lastSortKey = 'total';
+let lastDesc = true;
+function sortTable(key, defaultDesc) {
+  if (lastSortKey === key) { lastDesc = !lastDesc; } else { lastDesc = defaultDesc; lastSortKey = key; }
+  const tbody = document.getElementById('arenaBody');
+  const pairs = [];
+  tbody.querySelectorAll('tr.main-row').forEach(tr => {
+    pairs.push([tr, document.getElementById('detail-' + tr.dataset.id)]);
+  });
+  pairs.sort((a, b) => {
+    const va = a[0].dataset[key] || '';
+    const vb = b[0].dataset[key] || '';
+    const na = parseFloat(va), nb = parseFloat(vb);
+    let cmp = (!isNaN(na) && !isNaN(nb)) ? (na - nb) : va.localeCompare(vb);
+    return lastDesc ? -cmp : cmp;
+  });
+  pairs.forEach(([tr, det]) => {
+    tbody.appendChild(tr);
+    if (det) tbody.appendChild(det);
+  });
+}
+</script>
+</body>
+</html>
