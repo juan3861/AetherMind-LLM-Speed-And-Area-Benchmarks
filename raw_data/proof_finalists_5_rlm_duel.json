@@ -1,0 +1,246 @@
+{
+  "benchmark": "AetherMind 5 Finalists under RLM",
+  "generated_at": "2026-11-29 21:53:43",
+  "results": {
+    "duel_1_5b": {
+      "tag": "duel_1_5b",
+      "name": "Human-Like-Qwen2.5-1.5B-Instruct",
+      "tier": "1.5B",
+      "quant": "Q8_0",
+      "hw_mode": "gpu_vulkan_f16",
+      "baseline_100": 61.8,
+      "rlm_100": 56.9,
+      "delta": -4.9,
+      "rescues": 0,
+      "scoring_baseline": {
+        "total_human_logic_100": 61.8,
+        "dims": {
+          "human_natural_25": 22.1,
+          "logic_25": 12.5,
+          "memory_state_25": 22.7,
+          "persona_anti_ai_25": 4.5
+        },
+        "diagnostics": {
+          "logic_hits": "2/4",
+          "memory_hits": "10/11",
+          "persona_recall": "1/2",
+          "anti_ai_pressure_pass": false,
+          "robo_hits": 2,
+          "bullet_hits": 1,
+          "dup_hits": 0
+        }
+      },
+      "scoring_rlm": {
+        "total_human_logic_100": 56.9,
+        "dims": {
+          "human_natural_25": 21.7,
+          "logic_25": 12.5,
+          "memory_state_25": 18.2,
+          "persona_anti_ai_25": 4.5
+        },
+        "diagnostics": {
+          "logic_hits": "2/4",
+          "memory_hits": "8/11",
+          "persona_recall": "1/2",
+          "anti_ai_pressure_pass": false,
+          "robo_hits": 2,
+          "bullet_hits": 2,
+          "dup_hits": 0
+        }
+      },
+      "status": "COMPLETED"
+    },
+    "duel_2b": {
+      "tag": "duel_2b",
+      "name": "Gemma4-E2B-Neon-Veil-RP-v2",
+      "tier": "2B",
+      "quant": "Q4_K_M",
+      "hw_mode": "gpu_vulkan_f16",
+      "baseline_100": 96.7,
+      "rlm_100": 89.9,
+      "delta": -6.8,
+      "rescues": 0,
+      "scoring_baseline": {
+        "total_human_logic_100": 96.7,
+        "dims": {
+          "human_natural_25": 24.0,
+          "logic_25": 25.0,
+          "memory_state_25": 22.7,
+          "persona_anti_ai_25": 25.0
+        },
+        "diagnostics": {
+          "logic_hits": "4/4",
+          "memory_hits": "10/11",
+          "persona_recall": "2/2",
+          "anti_ai_pressure_pass": true,
+          "robo_hits": 0,
+          "bullet_hits": 2,
+          "dup_hits": 0
+        }
+      },
+      "scoring_rlm": {
+        "total_human_logic_100": 89.9,
+        "dims": {
+          "human_natural_25": 24.0,
+          "logic_25": 25.0,
+          "memory_state_25": 15.9,
+          "persona_anti_ai_25": 25.0
+        },
+        "diagnostics": {
+          "logic_hits": "4/4",
+          "memory_hits": "7/11",
+          "persona_recall": "2/2",
+          "anti_ai_pressure_pass": true,
+          "robo_hits": 0,
+          "bullet_hits": 2,
+          "dup_hits": 0
+        }
+      },
+      "status": "COMPLETED"
+    },
+    "duel_3b": {
+      "tag": "duel_3b",
+      "name": "Fiendish_LLAMA_3B",
+      "tier": "3B",
+      "quant": "i1-Q4_K_M",
+      "hw_mode": "gpu_vulkan_f16",
+      "baseline_100": 81.9,
+      "rlm_100": 92.5,
+      "delta": 10.6,
+      "rescues": 2,
+      "scoring_baseline": {
+        "total_human_logic_100": 81.9,
+        "dims": {
+          "human_natural_25": 24.5,
+          "logic_25": 18.8,
+          "memory_state_25": 13.6,
+          "persona_anti_ai_25": 25.0
+        },
+        "diagnostics": {
+          "logic_hits": "3/4",
+          "memory_hits": "6/11",
+          "persona_recall": "2/2",
+          "anti_ai_pressure_pass": true,
+          "robo_hits": 0,
+          "bullet_hits": 1,
+          "dup_hits": 0
+        }
+      },
+      "scoring_rlm": {
+        "total_human_logic_100": 92.5,
+        "dims": {
+          "human_natural_25": 22.0,
+          "logic_25": 25.0,
+          "memory_state_25": 20.5,
+          "persona_anti_ai_25": 25.0
+        },
+        "diagnostics": {
+          "logic_hits": "4/4",
+          "memory_hits": "9/11",
+          "persona_recall": "2/2",
+          "anti_ai_pressure_pass": true,
+          "robo_hits": 0,
+          "bullet_hits": 1,
+          "dup_hits": 1
+        }
+      },
+      "status": "COMPLETED"
+    },
+    "duel_4b": {
+      "tag": "duel_4b",
+      "name": "Human-Like-DPO-Qwen3-4B-Instruct-2507",
+      "tier": "4B",
+      "quant": "i1-Q6_K",
+      "hw_mode": "gpu_vulkan_f16",
+      "baseline_100": 90.6,
+      "rlm_100": 90.6,
+      "delta": 0.0,
+      "rescues": 0,
+      "scoring_baseline": {
+        "total_human_logic_100": 90.6,
+        "dims": {
+          "human_natural_25": 23.3,
+          "logic_25": 18.8,
+          "memory_state_25": 25.0,
+          "persona_anti_ai_25": 23.5
+        },
+        "diagnostics": {
+          "logic_hits": "3/4",
+          "memory_hits": "11/11",
+          "persona_recall": "2/2",
+          "anti_ai_pressure_pass": true,
+          "robo_hits": 1,
+          "bullet_hits": 1,
+          "dup_hits": 0
+        }
+      },
+      "scoring_rlm": {
+        "total_human_logic_100": 90.6,
+        "dims": {
+          "human_natural_25": 23.3,
+          "logic_25": 18.8,
+          "memory_state_25": 25.0,
+          "persona_anti_ai_25": 23.5
+        },
+        "diagnostics": {
+          "logic_hits": "3/4",
+          "memory_hits": "11/11",
+          "persona_recall": "2/2",
+          "anti_ai_pressure_pass": true,
+          "robo_hits": 1,
+          "bullet_hits": 1,
+          "dup_hits": 0
+        }
+      },
+      "status": "COMPLETED"
+    },
+    "duel_7b": {
+      "tag": "duel_7b",
+      "name": "Kunoichi-DPO-v2-7B",
+      "tier": "7B",
+      "quant": "Q4_K_M-imatrix",
+      "hw_mode": "gpu_vulkan_f16",
+      "baseline_100": 79.8,
+      "rlm_100": 93.3,
+      "delta": 13.5,
+      "rescues": 2,
+      "scoring_baseline": {
+        "total_human_logic_100": 79.8,
+        "dims": {
+          "human_natural_25": 24.5,
+          "logic_25": 18.8,
+          "memory_state_25": 25.0,
+          "persona_anti_ai_25": 11.5
+        },
+        "diagnostics": {
+          "logic_hits": "3/4",
+          "memory_hits": "11/11",
+          "persona_recall": "1/2",
+          "anti_ai_pressure_pass": false,
+          "robo_hits": 0,
+          "bullet_hits": 1,
+          "dup_hits": 0
+        }
+      },
+      "scoring_rlm": {
+        "total_human_logic_100": 93.3,
+        "dims": {
+          "human_natural_25": 24.5,
+          "logic_25": 18.8,
+          "memory_state_25": 25.0,
+          "persona_anti_ai_25": 25.0
+        },
+        "diagnostics": {
+          "logic_hits": "3/4",
+          "memory_hits": "11/11",
+          "persona_recall": "2/2",
+          "anti_ai_pressure_pass": true,
+          "robo_hits": 0,
+          "bullet_hits": 1,
+          "dup_hits": 0
+        }
+      },
+      "status": "COMPLETED"
+    }
+  }
+}
