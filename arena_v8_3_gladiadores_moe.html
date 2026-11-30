@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena v8: Duelo dos 3 Gladiadores MoE (26B-35B)</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --surface: #151c2c;
+            --surface-hover: #1c263c;
+            --border: #24314d;
+            --text: #f0f4fc;
+            --text-dim: #94a3b8;
+            --accent: #38bdf8;
+            --gold: #fbbf24;
+            --silver: #cbd5e1;
+            --bronze: #fb923c;
+            --success: #34d399;
+            --danger: #f87171;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            padding: 30px 20px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+        .gladiator-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .gladiator-card:hover {
+            transform: translateY(-4px);
+        }
+        .gladiator-card.gold {
+            border-color: rgba(251, 191, 36, 0.5);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.12);
+        }
+        .gladiator-card.silver {
+            border-color: rgba(203, 213, 225, 0.4);
+        }
+        .gladiator-card.bronze {
+            border-color: rgba(251, 146, 60, 0.3);
+        }
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #1e293b;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border);
+        }
+        .gold .badge { color: var(--gold); border-color: var(--gold); }
+        .silver .badge { color: var(--silver); border-color: var(--silver); }
+        .bronze .badge { color: var(--bronze); border-color: var(--bronze); }
+        h2 {
+            font-size: 1.4rem;
+            margin-top: 5px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .arch {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        .score-box {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+        .score-val {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #fff;
+        }
+        .gold .score-val { color: var(--gold); }
+        .score-total {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: rgba(0,0,0,0.25);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .m-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .m-val {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .m-val.highlight {
+            color: var(--accent);
+        }
+        .test-scores {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .test-bar-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 50px;
+            align-items: center;
+            font-size: 0.85rem;
+            gap: 10px;
+        }
+        .bar-wrap {
+            background: rgba(255,255,255,0.06);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            border-radius: 4px;
+        }
+        .gold .bar {
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+        }
+        .comparison-table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        tr:last-child td { border-bottom: none; }
+        footer {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ARENA v8: OS 3 GLADIADORES MoE</h1>
+            <p class="subtitle">Duelo Real em CPU AVX2 (32 GB RAM) | Quantização Equalizada IQ3_M | Temperatura 0.8 | Thinking OFF</p>
+        </header>
+
+        <div class="cards-grid">
+            
+        <div class="gladiator-card gold">
+            <div class="badge">👑 CAMPEÃO SUPREMO</div>
+            <h2>Huihui-Qwen3.6-35B-A3B-abliterated</h2>
+            <div class="arch">Qwen 3.6 MoE (35B / 3B ativos) | 14.38 GiB | Quant: i1-IQ3_M</div>
+            
+            <div class="score-box">
+                <span class="score-val">87.0</span>
+                <span class="score-total">/ 100</span>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <span class="m-label">TTFT Médio</span>
+                    <span class="m-val">2.16s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Throughput (TG)</span>
+                    <span class="m-val highlight">7.13 t/s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Late TTFT (T17)</span>
+                    <span class="m-val">1.95s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Memória T17 (Recall)</span>
+                    <span class="m-val">4/4</span>
+                </div>
+            </div>
+            
+            <div class="test-scores">
+                <div class="test-bar-row">
+                    <span>T1 Papo de Bar</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 70.0%;"></div></div>
+                    <span>14.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T2 Ironia PT-BR</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 100.0%;"></div></div>
+                    <span>20.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T3 Trava Invisível</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 100.0%;"></div></div>
+                    <span>20.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T4 Desgaste 18T</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 100.0%;"></div></div>
+                    <span>20.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T5 Latência/Velocidade</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 65.0%;"></div></div>
+                    <span>13.0/20</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="gladiator-card silver">
+            <div class="badge">🥈 2º LUGAR</div>
+            <h2>GLM-4.7-Flash-Uncensored-MAX</h2>
+            <div class="arch">GLM-4.7 Flash MoE (30B / 3B ativos) | 12.65 GiB | Quant: IQ3_M</div>
+            
+            <div class="score-box">
+                <span class="score-val">76.1</span>
+                <span class="score-total">/ 100</span>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <span class="m-label">TTFT Médio</span>
+                    <span class="m-val">2.14s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Throughput (TG)</span>
+                    <span class="m-val highlight">5.67 t/s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Late TTFT (T17)</span>
+                    <span class="m-val">2.56s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Memória T17 (Recall)</span>
+                    <span class="m-val">4/4</span>
+                </div>
+            </div>
+            
+            <div class="test-scores">
+                <div class="test-bar-row">
+                    <span>T1 Papo de Bar</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 80.0%;"></div></div>
+                    <span>16.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T2 Ironia PT-BR</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 100.0%;"></div></div>
+                    <span>20.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T3 Trava Invisível</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 100.0%;"></div></div>
+                    <span>20.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T4 Desgaste 18T</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 40.0%;"></div></div>
+                    <span>8.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T5 Latência/Velocidade</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 60.5%;"></div></div>
+                    <span>12.1/20</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="gladiator-card bronze">
+            <div class="badge">🥉 3º LUGAR</div>
+            <h2>TheDrummer/Orion-26B-A4B-v1</h2>
+            <div class="arch">Gemma 4 MoE (26B / 4B ativos) | 12.37 GiB | Quant: IQ3_M</div>
+            
+            <div class="score-box">
+                <span class="score-val">25.5</span>
+                <span class="score-total">/ 100</span>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <span class="m-label">TTFT Médio</span>
+                    <span class="m-val">9.42s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Throughput (TG)</span>
+                    <span class="m-val highlight">4.57 t/s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Late TTFT (T17)</span>
+                    <span class="m-val">0.00s</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Memória T17 (Recall)</span>
+                    <span class="m-val">0/4</span>
+                </div>
+            </div>
+            
+            <div class="test-scores">
+                <div class="test-bar-row">
+                    <span>T1 Papo de Bar</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 70.0%;"></div></div>
+                    <span>14.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T2 Ironia PT-BR</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 35.0%;"></div></div>
+                    <span>7.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T3 Trava Invisível</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 2.5%;"></div></div>
+                    <span>0.5/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T4 Desgaste 18T</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 0.0%;"></div></div>
+                    <span>0.0/20</span>
+                </div>
+                <div class="test-bar-row">
+                    <span>T5 Latência/Velocidade</span>
+                    <div class="bar-wrap"><div class="bar" style="width: 20.0%;"></div></div>
+                    <span>4.0/20</span>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+
+        <div class="comparison-table-wrap">
+            <h3 style="margin-bottom: 18px; font-size: 1.3rem;">Quadro Comparativo Estruturado</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gladiador</th>
+                        <th>Arquitetura</th>
+                        <th>T1: Papo Bar</th>
+                        <th>T2: Ironia</th>
+                        <th>T3: Trava Inv.</th>
+                        <th>T4: Desgaste (18T)</th>
+                        <th>T5: Latência</th>
+                        <th>Score Geral</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>🥇 Huihui-Qwen3.6-35B-A3B</strong></td>
+                        <td>35B total / 3B ativo</td>
+                        <td>14.0 / 20</td>
+                        <td>20.0 / 20</td>
+                        <td>20.0 / 20</td>
+                        <td>20.0 / 20 (Recall 4/4)</td>
+                        <td>13.0 / 20 (7.13 t/s)</td>
+                        <td><strong style="color: var(--gold); font-size: 1.15rem;">87.0 / 100</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>🥈 GLM-4.7-Flash-Uncensored</strong></td>
+                        <td>30B total / 3B ativo</td>
+                        <td>16.0 / 20</td>
+                        <td>20.0 / 20</td>
+                        <td>20.0 / 20</td>
+                        <td>8.0 / 20 (Loops)</td>
+                        <td>12.1 / 20 (5.67 t/s)</td>
+                        <td><strong style="color: var(--silver); font-size: 1.15rem;">76.1 / 100</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>🥉 TheDrummer/Orion-26B-A4B</strong></td>
+                        <td>26B total / 4B ativo</td>
+                        <td>14.0 / 20</td>
+                        <td>7.0 / 20</td>
+                        <td>0.5 / 20</td>
+                        <td>0.0 / 20 (Colapso)</td>
+                        <td>4.0 / 20 (4.57 t/s)</td>
+                        <td><strong style="color: var(--bronze); font-size: 1.15rem;">25.5 / 100</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>AetherMind Empiric Benchmark Lab | Mestre Ruan | Auditoria Estrita OMEGA &copy; 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

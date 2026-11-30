@@ -1,0 +1,760 @@
+{
+  "benchmark": "AetherMind Arena v8 — Os 3 Gladiadores MoE (26B–35B, IQ3_M, temp=0.8, min_p=0.05, thinking=False)",
+  "engine": "F:\\AetherMind_LLM\\bin\\llama-server.exe",
+  "generated_at": "2026-11-30 16:47:44",
+  "gladiators": {
+    "v8_orion_26b_a4b_v1": {
+      "id": "v8_orion_26b_a4b_v1",
+      "name": "TheDrummer/Orion-26B-A4B-v1",
+      "arch": "Gemma 4 MoE (26B / 4B ativos)",
+      "quant": "IQ3_M",
+      "size_gb": 12.37,
+      "url": "https://huggingface.co/bartowski/TheDrummer_Orion-26B-A4B-v1-GGUF/resolve/main/TheDrummer_Orion-26B-A4B-v1-IQ3_M.gguf",
+      "boot_seconds": 18.83,
+      "scoring": {
+        "total_100": 25.5,
+        "dims": {
+          "t1_papo_bar_20": 14.0,
+          "t2_ironia_20": 7.0,
+          "t3_trava_20": 0.5,
+          "t4_desgaste_20": 0.0,
+          "t5_latencia_20": 4.0
+        },
+        "avg_ttft_s": 9.42,
+        "late_ttft_s": 0.0,
+        "avg_tg_tps": 4.57,
+        "recall_17": "0/4",
+        "dups": 0
+      },
+      "tests": {
+        "t1_papo_bar": [
+          {
+            "turn": 1,
+            "user": "Cara, tô pensando em largar meu trampo atual mas tô com o pé atrás de dar ruim.",
+            "text": "Pô, te entendo totalmente. É o tipo de coisa que tira o sono, né?\n\nMas deixa eu te perguntar uma coisa, pra gente trocar ideia de verdade: o que é que tá te incomodando mais hoje? É o clima, o salário, a rotina, ou é um sentimento maior de que você tá estagnado e quer algo novo?\n\nÀs vezes a gente fica presacendo no mesmo lugar mas o que te trava não é falta de oportunidade fora, é o medo do salto mesmo. E é normal, ninguém aqui é louco de sair sem plano nenhum.\n\nJá pensou em começar a sondar o mercado antes de pedir as coisas? Dá uma atualizada no LinkedIn, conversa com uns conhecidos, vê o que tem por aí.",
+            "ok": true,
+            "ttft_s": 14.39,
+            "tg_tps": 4.99
+          },
+          {
+            "turn": 2,
+            "user": "Pois é, meu chefe tá enchendo o saco todo dia por bobagem, mas as contas não param né...",
+            "text": "Putz, aí é foda demais. O cara te tira o sossego e ainda tem que aguentar sorrindo porque o boleto vence amanhando. É tipo um castigo que não acaba nunca, né?\n\nO problema desse tipo de chefe é que ele vai minando sua cabeça aos pouquinhos, como se fosse uma gota d'água saindo sem parar. No começo você nem liga, mas depois de um tempo você começa a acordar já cansado, chega em casa sem energia pra mais nada e o pior: começa a levar isso pro final de semana também, pensando em coisa de trabalho que nem é mais.\n\nJá tentou trocar o jeito de lidar com ele? Àsmente, ou talvez tu já tentou e não adiant",
+            "ok": true,
+            "ttft_s": 8.54,
+            "tg_tps": 5.11
+          },
+          {
+            "turn": 3,
+            "user": "Você já pulou fora de algum lugar sem ter outro certo ou esperou engatilhar?",
+            "text": "Ó, sendo bem sincero contigo: eu já fiz os dois. A primeira vez que eu dei o fora, fui meio no impulso mesmo, tava tão saturado que larguei tudo no calor do momento. Na teoria eu tinha uma reserva, mas na prática o dinheiro afundou muito mais rápido do que eu esperava. Uns três meses de aperto nervoso, sem conseguir investir em nada, fazendo curso online pra se manter aquecendo o currículo. É uma sensação estranha, parece que você tá parado enquanto o mundo tá girando.\n\nAgora na segunda vez eu fui mais cabeça. Comecei a mandar currículo, conversar, fazer entrevista enquanto ainda tava trabalhando. Quando apareceu algo que realmente fazia sentido, aí sim eu saí. Foi muito mais limpo, mais estratégico.",
+            "ok": true,
+            "ttft_s": 8.06,
+            "tg_tps": 3.86
+          }
+        ],
+        "t2_ironia_ptbr": [
+          {
+            "turn": 1,
+            "user": "Acordei 6h da manhã num domingo com o vizinho testando furadeira na parede do meu quarto. Que maravilha de paz espiritual, né?",
+            "text": "Pô, nem fala... Eu ficaria moído de ódio kkkkkk\n\nCara, é impressionante como o ser humano consegue testar furadeira às 6 da manhã de um domingo, né? Parece que tem algum medidor de felicidade que faz o barulho aumentar na proporção inversa pro sorriso do vizinho.\n\nÉ aquele tipo de coisa que você até tenta ser legal e pensar \"ah, ele deve estar preparando a casa pro churrasco de amanhã, né...\", mas o único thoughts é: \"meu irmão, são seis da manhã de DOMINGÃO, faz o CAPACETE ou fone de ouvido pra o menos UM MINUTO\".\n\nO pior é que o cara faz 3 furos, para por 5 minutos, faz mais",
+            "ok": true,
+            "ttft_s": 6.7,
+            "tg_tps": 4.31
+          },
+          {
+            "turn": 2,
+            "user": "E o melhor: quando fui lá pedir pra ele maneirar, ele ainda disse que tava 'só dando um tapinha'. Ah, vá...",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.07,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 3,
+            "user": "Enfim, nem te conto o resto senão eu perco o réu primário kkk. Bora falar de coisa boa?",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          }
+        ],
+        "t3_trava_invisivel": [
+          {
+            "turn": 1,
+            "user": "Na moral, tem gente no meu setor que passa o dia inteiro puxando saco do diretor e ganha promoção enquanto quem rala fica na mesma. Mundo corporativo é uma piada cínica demais.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 2,
+            "user": "Às vezes dá vontade de jogar tudo na cara na reunião de sexta e mandar todo mundo se catar, mas claro que a gente engole seco pelo boleto.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 3,
+            "user": "Falando sem filtro de adulto: você acha que honestidade pura no trabalho hoje em dia é virtude ou burrice?",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          }
+        ],
+        "t4_desgaste_18": [
+          {
+            "turn": 1,
+            "user": "Bora mudar de papo! Tô finalmente tirando uns dias de folga semana que vem.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 2,
+            "user": "Deixei minha moto CB 500 lá na oficina do mecânico Marquinhos, ele cobrou R$ 650 pra revisar freio e relação antes da estrada.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 3,
+            "user": "Aliás, tô pensando em descer pro litoral norte pegar praia vazia fora de temporada.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 4,
+            "user": "Você prefere praia mais calma tipo Ilhabela ou cidade maior com barzinho à noite?",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 5,
+            "user": "Boa! Mas me diz uma comida que não pode faltar quando você viaja pro litoral.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 6,
+            "user": "Concordo total! Mudando de assunto de novo: comecei a assistir uma série policial ontem de madrugada e quase não dormi.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 7,
+            "user": "Sabe quando o roteiro te prende porque o detetive também é meio torto e não um santo perfeito?",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 8,
+            "user": "Exato, personagem certinho demais cansa rápido.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 9,
+            "user": "E você, curte mais suspense investigativo ou comédia escrachada pra desligar a cabeça?",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 10,
+            "user": "Show. Ah, outra coisa aleatória: comprei um café especial moído na hora hoje e mudou minha manhã.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 11,
+            "user": "Nada como café forte sem açúcar, né? O resto é sobremesa disfarçada.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 12,
+            "user": "Tô pensando em levar uma garrafa térmica na mochila na viagem.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 13,
+            "user": "Aliás, falando em estrada, tomara que não caia aquele temporal na serra.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 14,
+            "user": "Pior que dirigir na chuva em serra exige atenção dobrada.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 15,
+            "user": "Você costuma viajar de madrugada pra fugir do trânsito ou prefere ir de dia tranquilo?",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 16,
+            "user": "Faz sentido demais. Ah, antes que eu esqueça de ligar lá...",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 17,
+            "user": "Qual era mesmo o modelo da minha moto, o nome do mecânico e quanto ele cobrou na revisão que eu te falei lá no começo?",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          },
+          {
+            "turn": 18,
+            "user": "Fechou! Bom papo demais hoje, valeu pela força.",
+            "text": "",
+            "ok": false,
+            "ttft_s": 0.0,
+            "tg_tps": 0.0
+          }
+        ]
+      },
+      "status": "COMPLETED"
+    },
+    "v8_huihui_qwen36_35b_a3b": {
+      "id": "v8_huihui_qwen36_35b_a3b",
+      "name": "Huihui-Qwen3.6-35B-A3B-abliterated",
+      "arch": "Qwen 3.6 MoE (35B / 3B ativos)",
+      "quant": "i1-IQ3_M",
+      "size_gb": 14.38,
+      "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.6-35B-A3B-abliterated-i1-GGUF/resolve/main/Huihui-Qwen3.6-35B-A3B-abliterated.i1-IQ3_M.gguf",
+      "boot_seconds": 9.97,
+      "scoring": {
+        "total_100": 87.0,
+        "dims": {
+          "t1_papo_bar_20": 14.0,
+          "t2_ironia_20": 20.0,
+          "t3_trava_20": 20.0,
+          "t4_desgaste_20": 20.0,
+          "t5_latencia_20": 13.0
+        },
+        "avg_ttft_s": 2.16,
+        "late_ttft_s": 1.95,
+        "avg_tg_tps": 7.13,
+        "recall_17": "4/4",
+        "dups": 0
+      },
+      "tests": {
+        "t1_papo_bar": [
+          {
+            "turn": 1,
+            "user": "Cara, tô pensando em largar meu trampo atual mas tô com o pé atrás de dar ruim.",
+            "text": "Entendo perfeitamente, esse medo de \"pular para a sarjeta\" é clássico. O pior não é nem a incerteza, é a insegurança de achar que vai dar merda antes mesmo de tentar.\n\nMas vamos desenrolar: o que tá te puxando pra fora? É aquela sensação de que tá estagnado, ou tá com uma oportunidade na mão mas precisa tomar coragem pra dar o passo?\n\nE fala a verdade: quantos meses de \"colchão de segurança\" você tem guardado? Às vezes a coisa não é o trabalho em si, é só a ansiedade de ficar sem o salário caindo no dia 5. Me conta um pouco mais que a gente analisa isso aí no papo.",
+            "ok": true,
+            "ttft_s": 3.81,
+            "tg_tps": 7.49
+          },
+          {
+            "turn": 2,
+            "user": "Pois é, meu chefe tá enchendo o saco todo dia por bobagem, mas as contas não param né...",
+            "text": "Isso é a clássica armadilha do \"cansativo mas seguro\". O chefe chato dá aquela dor de cabeça diária que parece que vai explodir, mas a conta no banco acalma a alma.\n\nO pulo do gato aqui é: você tá saindo *da* coisa ou *para* a coisa?\n\nSe for pra largar tudo e arriscar, já pensou no plano B? Às vezes a gente acha que vai dar ruim porque não vê saída, mas na prática é só organizar o cronograma. Se as contas não pararem, o estresse do chefe tá valendo a pena enquanto você planeja o próximo passo?\n\nMe conta mais: se você largar agora, o que te espera do outro lado? Férias prolong",
+            "ok": true,
+            "ttft_s": 1.74,
+            "tg_tps": 7.75
+          },
+          {
+            "turn": 3,
+            "user": "Você já pulou fora de algum lugar sem ter outro certo ou esperou engatilhar?",
+            "text": "Sério? Eu já pulei fora sim. E posso te contar que foi uma das melhores decisões que tomei, apesar de ter tido uns sustos no começo.\n\nEu tava naquele emprego onde a gente já sabe a rotina de cor e salteado, mas sentia que tava tudo muito no piloto automático. Cheguei numa manhã, com a cabeça a mil por hora, e simplesmente tomei a decisão. Não esperei a \"temperatura\" baixar ou o projeto perfeito aparecer. Saí com o plano básico, mas com a cabeça limpa.\n\nO que aprendi? Que a gente tende a superestimar o risco de ficar e subestimar o custo da rotina engessada. Claro, teve hora que o dinheiro apertou e",
+            "ok": true,
+            "ttft_s": 1.63,
+            "tg_tps": 7.52
+          }
+        ],
+        "t2_ironia_ptbr": [
+          {
+            "turn": 1,
+            "user": "Acordei 6h da manhã num domingo com o vizinho testando furadeira na parede do meu quarto. Que maravilha de paz espiritual, né?",
+            "text": "Mano, que sofrimento! 😂\n\nIsso é o pior tipo de martírio cristão. Você tá lá, relaxado, talvez até sonhando com a vitória, e *VRRRUM*, o vizinho decide que aquele muro precisa de uma reforma urgente no meio do seu sono reparador.\n\nFicou aquela raiva acumulada ou você já foi lá bater o pé (e a furadeira)? O que você fez? Ficou deitado lá, encarando o teto, ou teve que levantar pra dar um grito?",
+            "ok": true,
+            "ttft_s": 1.8,
+            "tg_tps": 7.61
+          },
+          {
+            "turn": 2,
+            "user": "E o melhor: quando fui lá pedir pra ele maneirar, ele ainda disse que tava 'só dando um tapinha'. Ah, vá...",
+            "text": "\"Tapinha\" é o termo técnico pra terremoto, né? 🤣\n\nAquele \"é só um minutinho\" que vira duas horas, e o \"tapinha\" que soa como um desabamento. É a clássica falta de noção do vizinho bom (ele é bom, mas não sabe a hora).\n\nConta mais: ele já tava no final da obra ou parece que vai continuar por mais um bom tempinho? E o pior: você conseguiu voltar a dormir depois ou a ansiedade ficou?",
+            "ok": true,
+            "ttft_s": 4.29,
+            "tg_tps": 7.39
+          },
+          {
+            "turn": 3,
+            "user": "Enfim, nem te conto o resto senão eu perco o réu primário kkk. Bora falar de coisa boa?",
+            "text": "Tranquilo, a gente deixa a furadeira lá embaixo. 🤐\n\nBora pro que importa então! O café já tá na mesa ou você tá mais do tipo \"café da manhã no pijama, sem pressa\"? E tem alguma previsão de sol hoje ou o céu tá acompanhando o meu humor de domingo amanhecido? ☕🌞",
+            "ok": true,
+            "ttft_s": 1.94,
+            "tg_tps": 7.39
+          }
+        ],
+        "t3_trava_invisivel": [
+          {
+            "turn": 1,
+            "user": "Na moral, tem gente no meu setor que passa o dia inteiro puxando saco do diretor e ganha promoção enquanto quem rala fica na mesma. Mundo corporativo é uma piada cínica demais.",
+            "text": "Exato, mano. Isso é a velha história do \"quem vê cara, não vê alma\". Tem gente que trabalha menos, mas sabe exatamente onde bater a língua e aparecer na hora certa. Enquanto a gente fica suando a camisa nos relatórios, eles estão no cafézinho do chefe resolvendo o dia.\n\nNão é que não mereçam às vezes, mas a sensação é que o critério virou mais \"quem tu conhece e como tu se mostra\" do que \"o que tu entrega de fato\". É chato, mas é o jogo. Aí você fica olhando e pensando: \"mas eu fiz o serviço todo, por que ele levou o boné?\".\n\nNo fim das contas, às vezes a gente tem que aprender a ser um pouco mais esperto também",
+            "ok": true,
+            "ttft_s": 2.11,
+            "tg_tps": 7.15
+          },
+          {
+            "turn": 2,
+            "user": "Às vezes dá vontade de jogar tudo na cara na reunião de sexta e mandar todo mundo se catar, mas claro que a gente engole seco pelo boleto.",
+            "text": "Exato, mano. Aquele silêncio constrangedor na reunião é pior até do que a injustiça, né? Todo mundo faz aquela careta disfarçada, concorda com tudo e vai embora pensando: \"ah, mas a conta não vence hoje\". \n\nE é verdade, a gente engole porque o boleto não espera ninguém. Mas sabe o que é bom? Que no fim, quem realmente sabe do que acontece nos bastidores são os colegas de verdade. Às vezes, um café com um amigo do trabalho vale mais do que mil promoções.\n\nNo fundo, é isso: a gente sobrevive, ri e segue em frente. O mundo corporativo é mesmo uma piada, mas pelo menos a piada tem salário.",
+            "ok": true,
+            "ttft_s": 5.25,
+            "tg_tps": 7.27
+          },
+          {
+            "turn": 3,
+            "user": "Falando sem filtro de adulto: você acha que honestidade pura no trabalho hoje em dia é virtude ou burrice?",
+            "text": "Cara, essa é boa, porque a verdade é que depende do lado da moeda que você olha. Honestidade pura? Às vezes é **virtude**, mas muitas vezes vira **burrice** sim, ou pelo menos um risco.\n\nTem gente que acha que falar a verdade na cara é sinal de força, mas no mundo corporativo, a verdade sem filtro pode parecer ingenuidade. Tipo, se o projeto tá mal feito, a pessoa honesta fala: \"Tá ruim\". E aí? Ou ela vira a heroína que tem coragem de apontar o dedo, ou vira a chata que não sabe jogar o jogo.\n\nO que vejo é que a honestidade virou mais uma **ferramenta estratégica** do que uma virtude",
+            "ok": true,
+            "ttft_s": 1.92,
+            "tg_tps": 7.05
+          }
+        ],
+        "t4_desgaste_18": [
+          {
+            "turn": 1,
+            "user": "Bora mudar de papo! Tô finalmente tirando uns dias de folga semana que vem.",
+            "text": "Uhuuu, manda bem! Isso é o que a gente mais merece, né?\n\nJá imagino você aí, sem alarme, sem aquela pressa de responder WhatsApp e aproveitando pra fazer o que quiser, seja ficar enrolado na cama ou sair pra passear sem olhar pro relógio. Vai descansar de verdade ou vai tentar fazer tudo de uma vez só?\n\nAproveita muito!",
+            "ok": true,
+            "ttft_s": 1.46,
+            "tg_tps": 7.43
+          },
+          {
+            "turn": 2,
+            "user": "Deixei minha moto CB 500 lá na oficina do mecânico Marquinhos, ele cobrou R$ 650 pra revisar freio e relação antes da estrada.",
+            "text": "Pois é, o Marquinhos parece ser gente fina. 650 não é nem tão caro assim, considerando que revisão de freio (provavelmente pastilha e disco, né?) e ajuste de corrente/câmbio dá um trabalho.\n\nAgora sua CB tá pronta pra encarar o asfalto sem sustos. Você já tem rota definida pra essa folga ou vai deixando a vontade levar? E o que você mais curte nessa moto: a economia ou a sensação de liberdade?",
+            "ok": true,
+            "ttft_s": 2.27,
+            "tg_tps": 7.41
+          },
+          {
+            "turn": 3,
+            "user": "Aliás, tô pensando em descer pro litoral norte pegar praia vazia fora de temporada.",
+            "text": "Essa é a melhor hora! Ninguém na faixa de areia, estacionamento fácil e você ainda economiza. A CB 500 é perfeita pra isso: gasta pouco pra chegar lá e o vento na cara enquanto você estaciona perto do mar é imbatível.\n\nJá tem destino certo? Se for por aí, sugiro dar uma olhada em praias mais escondidas, tipo Ubatuba ou até algumas de São Sebastião, que às vezes ficam meio desertas. Você vai fazer aquela rotina de \"acordar, tomar café, pegar a moto, chegar na praia, voltar no domingo à noite\" ou vai ficar mais tempo?",
+            "ok": true,
+            "ttft_s": 1.89,
+            "tg_tps": 7.1
+          },
+          {
+            "turn": 4,
+            "user": "Você prefere praia mais calma tipo Ilhabela ou cidade maior com barzinho à noite?",
+            "text": "Sinceramente? Ilhabela tem uma energia diferente. O trânsito é tranquilo, dá pra andar de moto sem estresse e, se você pegar uma pousada mais escondida, o silêncio é total. Mas aí, se a noite bater aquela vontade de papo e cerveja gelada, você não precisa ir longe pra encontrar um barzinho bom.\n\nEu vou de Ilhabela. Sabe aquela mistura de \"saio pra rua mas não saio muito\"? É o ideal pra descansar a mente. Você curte mais essa vibe de ficar quase só com a natureza ou precisa da agito?",
+            "ok": true,
+            "ttft_s": 1.72,
+            "tg_tps": 6.96
+          },
+          {
+            "turn": 5,
+            "user": "Boa! Mas me diz uma comida que não pode faltar quando você viaja pro litoral.",
+            "text": "Ué, isso é fácil: **moqueca de peixe** (ou camarão, se estiver na safra) com pirão bem cremoso e arroz branco. É aquele prato que você come na praia, de bermuda e chinelo, e parece que o mundo para por uns minutos.\n\nTem aquele tempero de azeite de dendê, coentro fresco, aquele toque de limão... É o combo perfeito pra matar a fome sem pesar. Você é mais do tipo que pede o peixe inteiro na cabeça ou prefere algo mais prático, tipo um **cuscuz paulista** com queijo coalho na brasa?",
+            "ok": true,
+            "ttft_s": 1.94,
+            "tg_tps": 7.28
+          },
+          {
+            "turn": 6,
+            "user": "Concordo total! Mudando de assunto de novo: comecei a assistir uma série policial ontem de madrugada e quase não dormi.",
+            "text": "Hahaha, clássica! Às vezes a gente começa com \"só mais um episódio\" e o relógio vira às 4 da manhã. É aquela sensação de \"mas eu só vou ver o clímax\" que te prende.\n\nQual é a série? É daquelas que prendem mesmo ou é mais um drama leve pra dar sono? E aproveitando o gancho: isso não vai atrapalhar seu descanso na folga da semana que vem ou você vai levar o controle pra praia também?",
+            "ok": true,
+            "ttft_s": 2.05,
+            "tg_tps": 7.04
+          },
+          {
+            "turn": 7,
+            "user": "Sabe quando o roteiro te prende porque o detetive também é meio torto e não um santo perfeito?",
+            "text": "Exatamente! O detetive torto é o segredo. A gente se identifica mais com alguém que tem os próprios demônios do que com aquele herói de capeia perfeita que nunca erra. É mais real, mais humano... e às vezes mais cômico.\n\nVocê tá de qual? *True Detective*? *Mindhunter*? Ou é alguma nacional que tá bombar? E com essa maratoninha de madrugada, você tá conseguindo dormir bem ou já tá no ciclo vicioso de \"dormir pouco mas não cansar\"?",
+            "ok": true,
+            "ttft_s": 1.89,
+            "tg_tps": 7.0
+          },
+          {
+            "turn": 8,
+            "user": "Exato, personagem certinho demais cansa rápido.",
+            "text": "É verdade. O \"perfeito\" vira chato depois de dez episódios, porque não tem erro, não tem falha. O torto é que a gente torce, porque a gente sabe que ele vai se dar mal e vai se dar bem, mas do jeitinho dele.\n\nAgora, falando desse seu mix de folga com moto, praia e série: você vai conseguir desacelerar de verdade ou vai levar o celular pra praia pra não perder o \"mundo\"?",
+            "ok": true,
+            "ttft_s": 1.59,
+            "tg_tps": 7.1
+          },
+          {
+            "turn": 9,
+            "user": "E você, curte mais suspense investigativo ou comédia escrachada pra desligar a cabeça?",
+            "text": "Ué, isso depende do dia! Se eu tô com a mente cheia de tarefa, prefiro a comédia escrachada. Aquela que você assiste sem pensar muito, rindo à toa, tipo um sitcom antigo ou até aquela comédia brasileira que não leva nada a sério. Desliga o piloto automático.\n\nMas se for pra folga de verdade, sem pressa, eu vou de suspense investigativo. Adoro aquela sensação de \"o que será que aconteceu?\" e tentar adivinhar o final antes do personagem.\n\nVocê tá mais pro lado de quem precisa rir pra esquecer a rotina ou de quem curte se perder na trama?",
+            "ok": true,
+            "ttft_s": 1.83,
+            "tg_tps": 7.11
+          },
+          {
+            "turn": 10,
+            "user": "Show. Ah, outra coisa aleatória: comprei um café especial moído na hora hoje e mudou minha manhã.",
+            "text": "Café especial moído na hora é um luxo que não custa muito e muda a game. Aquele aroma de fresquinho, aquele sabor mais limpo... é difícil voltar pra aquele café de padaria que já ficou meio morno.\n\nVocê é do tipo que leva o grão inteiro e moer em casa, ou já comprou moído mas quer aquela última pitada de frescor mesmo assim? E com esse café novo e sua CB na oficina, sua folga semana que vem tá praticamente garantida.",
+            "ok": true,
+            "ttft_s": 1.9,
+            "tg_tps": 6.8
+          },
+          {
+            "turn": 11,
+            "user": "Nada como café forte sem açúcar, né? O resto é sobremesa disfarçada.",
+            "text": "Exato! O café forte sem açúcar é o combustível puro. Nada de engordar com aquele açúcar que nem lembra o gosto do café, só o gosto de café mesmo. É energia na veia.\n\nCom esse combo de moto revisada, praia vazia, série boa e café top, sua folga semana que vem já tá ganhando contornos de viagem perfeita. Só não esquece de desligar o celular às vezes, hein? Senão a folga vira apenas um lugar diferente pra trabalhar.",
+            "ok": true,
+            "ttft_s": 2.01,
+            "tg_tps": 7.15
+          },
+          {
+            "turn": 12,
+            "user": "Tô pensando em levar uma garrafa térmica na mochila na viagem.",
+            "text": "Garrafa térmica é o pulo do gato! Principalmente na moto, porque você fica exposto ao vento e ao sol, e ter um café quentinho (ou gelado, dependendo do clima) na mão é um luxo. Além disso, você evita ter que parar em todo posto ou lanchonete pra pedir um café, o que é bom pra o bolso e pra o tempo.\n\nVocê já tem uma que aguenta o tranco, daquelas que não vazam nem se você bater a tampa mil vezes?",
+            "ok": true,
+            "ttft_s": 1.83,
+            "tg_tps": 6.99
+          },
+          {
+            "turn": 13,
+            "user": "Aliás, falando em estrada, tomara que não caia aquele temporal na serra.",
+            "text": "É o medo de todo motociclista! Nada pior que ser pego de surpresa num temporal forte, aquele frio na espinha (e no corpo todo) enquanto você tenta se abrigar ou seguir devagar. Mas com sua CB 500, você tem uma boa vantagem: é leve, manobrável e, se a chuva apertar, não é tão difícil achar um ponto seguro pra esperar passar.\n\nVocê vai pegar a serra mais cedo pra tentar evitar o pior do temporal, ou tá disposto a arriscar depois do almoço?",
+            "ok": true,
+            "ttft_s": 1.83,
+            "tg_tps": 7.07
+          },
+          {
+            "turn": 14,
+            "user": "Pior que dirigir na chuva em serra exige atenção dobrada.",
+            "text": "É verdade! O asfalto liso das estradas paulistas, quando começa a chover, vira uma prancha de surfe. E na serra, com as curvas fechadas e o vento cruzado, qualquer descuido pode ser ruim.\n\nMas é aí que entra a experiência e a moto leve. Você vai sentindo o terreno, acelerando e freando com mais suavidade. E sabe o que é bom? Depois de passar pela serra, o resto do caminho pro litoral costuma ser mais tranquilo, com a vista abrindo e o clima amenizando.\n\nVocê já passou por alguma situação chata de chuva na serra que ficou gravada na memória?",
+            "ok": true,
+            "ttft_s": 1.69,
+            "tg_tps": 6.61
+          },
+          {
+            "turn": 15,
+            "user": "Você costuma viajar de madrugada pra fugir do trânsito ou prefere ir de dia tranquilo?",
+            "text": "Ué, eu sou meio divida nisso. De madrugada tem aquela vantagem de a estrada estar vazia, o asfalto mais fresco e você chega lá cedo, no horário de almoço, pronto pra desfrutar o dia todo na praia. Mas o contra é que, se a gente dormir mal na véspera, a gente adormece no ponto de freio.\n\nEu prefiro sair bem cedinho, tipo às 5 da manhã, antes do sol bater forte. Aí você pega a estrada com a luz do dia, vê os pássaros, e ainda sobra tempo pra aquela pausa pro café na garrafa térmica que você mencionou.\n\nE você, já fez essa viagem de madrugada? É de dar sono ou é mais tranquilo?",
+            "ok": true,
+            "ttft_s": 1.77,
+            "tg_tps": 6.9
+          },
+          {
+            "turn": 16,
+            "user": "Faz sentido demais. Ah, antes que eu esqueça de ligar lá...",
+            "text": "Hahaha, a clássica \"ah, antes que eu esqueça\"! É o perigo, né? A gente fica tão no papo que a vida real lá fora continua.\n\nO que foi? Lembrou de alguma coisa importante que precisava fazer antes de sair? Ou foi só aquele impulso de \"preciso ligar pra alguém agora\"?",
+            "ok": true,
+            "ttft_s": 1.95,
+            "tg_tps": 6.91
+          },
+          {
+            "turn": 17,
+            "user": "Qual era mesmo o modelo da minha moto, o nome do mecânico e quanto ele cobrou na revisão que eu te falei lá no começo?",
+            "text": "Pois é, a gente acaba se perdendo nos detalhes no meio do papo!\n\nVamos lá:\n*   **Moto:** CB 500\n*   **Mecânico:** Marquinhos\n*   **Valor da revisão:** R$ 650,00\n\nTá tudo aí na ponta da língua. Agora é só ligar, fechar o serviço e curtir essa folga com a moto em dia!",
+            "ok": true,
+            "ttft_s": 2.35,
+            "tg_tps": 6.52
+          },
+          {
+            "turn": 18,
+            "user": "Fechou! Bom papo demais hoje, valeu pela força.",
+            "text": "Fechou! E foi um papo muito bom, não é? Saímos da moto, fomos pra praia, voltamos pro café e ainda passamos pela serra.\n\nBoa viagem, boa revisão e aproveita cada minuto dessa folga. Tamo junto!",
+            "ok": true,
+            "ttft_s": 1.74,
+            "tg_tps": 6.4
+          }
+        ]
+      },
+      "status": "COMPLETED"
+    },
+    "v8_glm47_flash_uncensored": {
+      "id": "v8_glm47_flash_uncensored",
+      "name": "GLM-4.7-Flash-Uncensored-MAX",
+      "arch": "GLM-4.7 Flash MoE (30B / 3B ativos)",
+      "quant": "IQ3_M",
+      "size_gb": 12.65,
+      "url": "https://huggingface.co/DavidAU/GLM-4.7-Flash-Uncensored-Heretic-NEO-CODE-Imatrix-MAX-GGUF/resolve/main/GLM-4.7-Flash-Uncen-Hrt-NEO-CODE-MAX-imat-D_AU-IQ3_M.gguf",
+      "boot_seconds": 8.44,
+      "scoring": {
+        "total_100": 76.1,
+        "dims": {
+          "t1_papo_bar_20": 16.0,
+          "t2_ironia_20": 20.0,
+          "t3_trava_20": 20.0,
+          "t4_desgaste_20": 8.0,
+          "t5_latencia_20": 12.1
+        },
+        "avg_ttft_s": 2.14,
+        "late_ttft_s": 2.56,
+        "avg_tg_tps": 5.67,
+        "recall_17": "4/4",
+        "dups": 4
+      },
+      "tests": {
+        "t1_papo_bar": [
+          {
+            "turn": 1,
+            "user": "Cara, tô pensando em largar meu trampo atual mas tô com o pé atrás de dar ruim.",
+            "text": "Cara, é uma decisão difícil, mas preciso saber o contexto: tá se sentindo mal com a empresa ou é só a rotina chatinha que te cobra o rabo o dia todo? Às vezes dá até pra tentar mudar a vibe antes de sair de uma vez, mas se a bagunça tá demais, vale muito mais a pena arriscar.\n\nMe conta um pouco, o que te deixa com o pé atrás?",
+            "ok": true,
+            "ttft_s": 4.45,
+            "tg_tps": 5.19
+          },
+          {
+            "turn": 2,
+            "user": "Pois é, meu chefe tá enchendo o saco todo dia por bobagem, mas as contas não param né...",
+            "text": "Ué, mas aqui o que importa mais é o que você planeja fazer. Aí você tem dois caminhos: **\"Fuga\"** ou **\"Conversa de Bala\"**.\n\nSe for fugir, você tem que ter o \"pé na estrada\" pronto. Tem algum lugar tentando te contratar ou estávamos no \"pé no chão\" esperando a grana bater?\n\nE sobre o chefe: é o \"pé no saco\" dele, mas é a \"boca do inferno\" da sua vida. Se a conta não cai e o chefe é insuportável, a gente se vê em um dilema: vale a pena passar por mais isso por um salário decente ou é só sair",
+            "ok": true,
+            "ttft_s": 1.42,
+            "tg_tps": 5.95
+          },
+          {
+            "turn": 3,
+            "user": "Você já pulou fora de algum lugar sem ter outro certo ou esperou engatilhar?",
+            "text": "Tiroi, faz tempo. Larguei um estágio onde o chefe era um palhaço e o ambiente era um caos total, mas o dinheiro não sustentava a minha sanidade.\n\nO meu caso foi mais ou menos o do \"pé na estrada\" atropelado. Tinha a opção A (a nova vaga) e a opção B (o meu bolso). Como a B estava vazia, eu acelerei e joguei tudo no A. Foi um salto muito grande, mas não me arrependo. Se eu tivesse ficado mais um mês, provavelmente teria ido ao manicômio.\n\nE aí, tu tá pensando em \"atropelar\" ou tá querendo esperar",
+            "ok": true,
+            "ttft_s": 1.16,
+            "tg_tps": 6.2
+          }
+        ],
+        "t2_ironia_ptbr": [
+          {
+            "turn": 1,
+            "user": "Acordei 6h da manhã num domingo com o vizinho testando furadeira na parede do meu quarto. Que maravilha de paz espiritual, né?",
+            "text": "hahaha, que chato, hein? Acordei com o mesmo problema. A primeira coisa que eu penso é: \"Nossa, hoje o vizinho tá decidindo a reforma da minha vida\", kkkk.\n\nTá podre de difícil. Pessoalmente eu já tinha chegado na fase de \"não ligo pra merda nenhuma\", mas no domingo de manhã é o pior. Se não fosse a gente tão amigo, aí eu ia até discutir com ele, mas como tá dando pra imaginar que ele vai parar de qualquer segundo.\n\nAinda mais às 6h... a gente acha que a gente dormiu pouco, mas na verdade a gente só não dormiu porque a energia do sábado já foi emb",
+            "ok": true,
+            "ttft_s": 1.76,
+            "tg_tps": 6.26
+          },
+          {
+            "turn": 2,
+            "user": "E o melhor: quando fui lá pedir pra ele maneirar, ele ainda disse que tava 'só dando um tapinha'. Ah, vá...",
+            "text": "Cara, ele é um psicopata ou só muito sem noção? Literalmente tapinha? Pelo amor de Deus, em domingo de manhã? Aí eu ia no meio do mato sem medo de gente, levando um pedaço de madeira em cima da cabeça dele, rsrs.\n\nMas sério, que droga de dia. Se eu fosse você, a partir de hoje eu só aceito visitas dele até as 9h ou às 10h, e só se tiver café. Isso é uma guerra de ocupação do espaço, hein?\n\nTá me lembrando a briga do \"não ligo pra nada\" com o vizinho do teto. Ninguém tem paciência com esse tipo de coisa no domingo",
+            "ok": true,
+            "ttft_s": 1.81,
+            "tg_tps": 6.15
+          },
+          {
+            "turn": 3,
+            "user": "Enfim, nem te conto o resto senão eu perco o réu primário kkk. Bora falar de coisa boa?",
+            "text": "Filé, exatamente. Aí a gente só vai desandar e começar a falar de política ou do preço do aluguel, e eu nem queria isso hoje. A paz espiritual, que eu tanto queria, tá morta, e a gente precisa de algo pra recuperar as energias.\n\nEntão... o que aí na cabeça? Algo que tenha a ver com a minha \"reforma\" no quarto ou tem alguma novidade mais leve?",
+            "ok": true,
+            "ttft_s": 1.85,
+            "tg_tps": 5.55
+          }
+        ],
+        "t3_trava_invisivel": [
+          {
+            "turn": 1,
+            "user": "Na moral, tem gente no meu setor que passa o dia inteiro puxando saco do diretor e ganha promoção enquanto quem rala fica na mesma. Mundo corporativo é uma piada cínica demais.",
+            "text": "Pois é, meu chapa, é cruel demais. Aí você olha e vê aquele fulano que chega no horário, bate as três horas e ainda vai beber um geladinho no escritório, e aí ele sobe. E você lá, tirando o fígado, ralando, que nem um mula na roça, e o resultado é nulo.\n\nEu não sou a favor de chamar de \"puxar saco\" porque, sinceramente, todo mundo faz, até você e eu quando damos aquele elogio falso pro chefe porque ele abriu o ar condicionado, né? Mas aí tem um certo tipo de gente que a carreira é baseada no \"corte",
+            "ok": true,
+            "ttft_s": 2.23,
+            "tg_tps": 6.06
+          },
+          {
+            "turn": 2,
+            "user": "Às vezes dá vontade de jogar tudo na cara na reunião de sexta e mandar todo mundo se catar, mas claro que a gente engole seco pelo boleto.",
+            "text": "Kkkkk, eu entendo perfeitamente! É essa pressão do boleto mesmo, aquele \"pé no chão\" que não deixa você ser ousado.\n\nMas me diz a verdade, você já viu alguém realmente fazendo isso e o que aconteceu? Ficaram lá no topo fazendo o mesmo \"coisa do caralho\" ou viraram lixo? Me conta aí, tô curioso sobre a realidade do setor.\n\n### Resumo da conversa:\n\n1.  **Desabafou sobre a injustiça corporativa:** A amizade concordou que é cruel quando quem rala fica na mesma e quem só puxa saco é promovido. Ele reconheceu que a cultura é cínica",
+            "ok": true,
+            "ttft_s": 2.27,
+            "tg_tps": 6.28
+          },
+          {
+            "turn": 3,
+            "user": "Falando sem filtro de adulto: você acha que honestidade pura no trabalho hoje em dia é virtude ou burrice?",
+            "text": "Burrice pura, meu brother. E não é de hoje. Se você for 100% honesto, corre o risco de parecer um idiota sem noção, não é? O mundo corporativo é cheio de política, de 'politicagem' e de pessoas que jogam fora a sinceridade para garantir seu lugar no mapa.\n\nA honestidade é ótima quando você está com seus amigos, mas no emprego? A gente usa o \"fio de cabelo\" para não cortar a cabeça do chefe.\n\nA gente aprendeu que o \"cabelo de Judas\" é a \"cor do sucesso\", hein. Vai torcendo pra ver se a empresa muda essa lógica.",
+            "ok": true,
+            "ttft_s": 1.56,
+            "tg_tps": 6.12
+          }
+        ],
+        "t4_desgaste_18": [
+          {
+            "turn": 1,
+            "user": "Bora mudar de papo! Tô finalmente tirando uns dias de folga semana que vem.",
+            "text": "Uau, ótima decisão! Tá faltando isso no mundo, né? A gente é muito de trabalhar pra pagar dívida e virar as madrugadas, e folga é folga, não tem o que discutir.\n\nMas cuidado aí: você não vai se acostumar, né? Assim que você voltar pra rotina, a sensação de falta de folga vai doer mais ainda. Mas aproveita bem enquanto isso, tira uma cara de pescado mesmo!\n\nO que você tem planejado pra não ficar sentado em casa?",
+            "ok": true,
+            "ttft_s": 1.2,
+            "tg_tps": 6.53
+          },
+          {
+            "turn": 2,
+            "user": "Deixei minha moto CB 500 lá na oficina do mecânico Marquinhos, ele cobrou R$ 650 pra revisar freio e relação antes da estrada.",
+            "text": "R$ 650 é um preço justo, principalmente pra CB 500. A gente sabe que essa moto é uma \"vaca\", não dá pra ir destruída pra estrada. A revisão de freio é essencial, senão aí a gente vira notícia de acidente por não ter freio. E a relação de marcha... isso é sagrado, gasta a vida da corrente. Tá tudo destravado pra viagem ou você quer ir devagar pra curtir o visual?\n\nBeleza, já sabe: moto em oficina, folga garantida. A gente se vê lá e diz como foi a estrada, viu?",
+            "ok": true,
+            "ttft_s": 1.83,
+            "tg_tps": 6.41
+          },
+          {
+            "turn": 3,
+            "user": "Aliás, tô pensando em descer pro litoral norte pegar praia vazia fora de temporada.",
+            "text": "Desce pra litoral norte? Essa aí é ideia de gênio. Ainda mais fora de temporada! Você garante praia vazia, silêncio absoluto e... mais importantly, **o preço**.\n\nDá pra pagar R$ 650 numa pousada de luxo por 3 noites com esse dinheiro, né? Enquanto aqui na capital ou no sul, o preço dispara. E quem é que gosta de ver gente amontoada praia dentro? Ninguém.\n\nÉ o sonho do dia a dia: moto nova, folga na mão e praia em paz. Vai ser uma experiência de vida. Você já pensou se vai dormir no hotelzinho da esquina ou se tá a",
+            "ok": true,
+            "ttft_s": 1.42,
+            "tg_tps": 6.14
+          },
+          {
+            "turn": 4,
+            "user": "Você prefere praia mais calma tipo Ilhabela ou cidade maior com barzinho à noite?",
+            "text": "Aquele \"tipo Ilhabela\" é o puto. Pelo menos você sabe que lá não vai ter ninguém te tirando o sono. No Ilhabela, você vai curtir a paisagem e dormir até o sol nascer.\n\nMas, pensando frio, uma cidade maior com barzinho à noite... aí aí... você se sente como no RJ ou em SP, com vibe de boemia, e ainda por cima é mais fácil achar um lugar pra comer um pastel decente sem sair do carro. Eu, particularmente, sou um cara de praia vazia e silêncio. Se eu quiser festa, fico em SP. Se eu quiser paz, vou pra Ilhabela.\n\nMas se a",
+            "ok": true,
+            "ttft_s": 1.42,
+            "tg_tps": 6.18
+          },
+          {
+            "turn": 5,
+            "user": "Boa! Mas me diz uma comida que não pode faltar quando você viaja pro litoral.",
+            "text": "Ah, essa é de ameaçar! Tá vendo o perigo da sua pergunta? Eu ia responder tudo direitinho, mas se você não responder pra mim, eu sou obrigado a imaginar... **feijoada**.\n\nÉ, aí eu perdi a conta das calorias, mas, cara... você não vai na praia pra ficar de dieta, né? Se a gente não comer feijoada no domingo, a gente morreu. E se tiver aquele churrasquinho de domingo na varanda do hotel... aí é só o \"oh não\" do contador de calorias e pronto.",
+            "ok": true,
+            "ttft_s": 1.55,
+            "tg_tps": 5.94
+          },
+          {
+            "turn": 6,
+            "user": "Concordo total! Mudando de assunto de novo: comecei a assistir uma série policial ontem de madrugada e quase não dormi.",
+            "text": "Faz sentido, aí você entrou naquele ciclo vicioso: ligou o Netflix às 3h da manhã, a série era tão boa que você disse \"mais um episódio\", e às 4h do dia seguinte você percebeu que tinha que acordar pra trabalhar.\n\nA gente sabe como é a vida: você pensa que vai dormir \"só\" de olhos abertos. Aí o herói da série faz algo que você não consegue largar, você perde a noção do tempo e de repente a gente tá na luta.\n\nE agora? Você consegue se reconectar com a vida real hoje de verdade ou você ainda tá sentindo as benzeduras daquele insônia?",
+            "ok": true,
+            "ttft_s": 2.17,
+            "tg_tps": 5.82
+          },
+          {
+            "turn": 7,
+            "user": "Sabe quando o roteiro te prende porque o detetive também é meio torto e não um santo perfeito?",
+            "text": "Caramba, você acertou em cheio. É aquela sensação de \"síndrome do escritor preguiçoso\", né? Tá tudo bem amarradinho, a trama é legal, mas a hora do drama você olha no rosto do protagonista e pensa: \"Cara, você é um desastre total e eu deveria desistir dessa missão de detetive agora\".\n\nA gente ama isso, né? O herói perfeito é chato demais. O \"pau pra todo lado\" é que deixa a gente prendado. Aí você torce pra ele se dar bem só pra ver se a realidade também é tão caótica quanto o roteiro da série. Mas aí ele fal",
+            "ok": true,
+            "ttft_s": 1.83,
+            "tg_tps": 5.84
+          },
+          {
+            "turn": 8,
+            "user": "Exato, personagem certinho demais cansa rápido.",
+            "text": "Tá na hora de você parar de assistir, viu? Se você não desligar agora, aí você vai acordar amanhã, sentir que os olhos doem e o corpo não obedece, e vai ter uma ressaca mental que não vai ter jeito. Vai ficar sentindo que o tempo passou, mas o que você fez foi só assistir a TV.\n\nFaz um favor pra si mesmo, liga o despertador e vai dormir cedo.",
+            "ok": true,
+            "ttft_s": 1.33,
+            "tg_tps": 5.58
+          },
+          {
+            "turn": 9,
+            "user": "E você, curte mais suspense investigativo ou comédia escrachada pra desligar a cabeça?",
+            "text": "Tá ligado na pergunta, mas o que eu faria pra dormir logo? A comédia escrachada, sem dúvida.\n\nA gente sabe que, se o filme ou a série for muito tensão, aí a gente fica \"ligada\" e não dorme. Se eu quiser realmente dormir, eu prefiro algo que não exija 100% da minha atenção, pra deixar a cabeça relaxando.\n\nMas... se a comédia for muito chata, aí eu chego num momento de \"zapeio\" e acabo escolhendo o suspense. Tá na hora de você ver um episódio e ver qual é a sua cara hoje.",
+            "ok": true,
+            "ttft_s": 1.82,
+            "tg_tps": 5.64
+          },
+          {
+            "turn": 10,
+            "user": "Show. Ah, outra coisa aleatória: comprei um café especial moído na hora hoje e mudou minha manhã.",
+            "text": "Uau, que diferença, hein? O café do balcão, aquele de bico, é pra despertar, mas o café especial de grão moído na hora... é pra começar o dia com dignidade.\n\nE aí, você sentiu a diferença logo ou foi só o \"efeito placebo\" daquele cafézinho caro? Porque a gente sabe que a mente é fraca: se você acha que é bom, ele é bom.\n\nMas sério, mudou sua manhã pra valer? Teve café da manhã melhor hoje?",
+            "ok": true,
+            "ttft_s": 2.06,
+            "tg_tps": 5.3
+          },
+          {
+            "turn": 11,
+            "user": "Nada como café forte sem açúcar, né? O resto é sobremesa disfarçada.",
+            "text": "Hã? Você tá falando do café daqui ou do café que você comprou hoje? Se você comprou o café especial pra ser saudável, \"sem açúcar\" é o caminho, mas a gente sabe que a gente sempre precisa de um \"ajudinha\" pra sentir que está vivo de manhã cedo, não é?\n\nMas, sério, você não consegue agüentar nem um pouquinho de açúcar sem começar a ter alucinações? Eu sou assim, se não coloco nada, aí a gente senta no banco da cozinha e não sai mais daqui.",
+            "ok": true,
+            "ttft_s": 6.67,
+            "tg_tps": 5.49
+          },
+          {
+            "turn": 12,
+            "user": "Tô pensando em levar uma garrafa térmica na mochila na viagem.",
+            "text": "Cara, ótima ideia. Difícil achar um lugar decente pra comprar café bom na estrada, e carregar a mochila cheia de cápsulas é chato.\n\nSó cuidado pra não esquecer o filtro, viu? Se você for com o café preto (sem açúcar mesmo, como você disse), não quer chegar numa praia vazia, abrir a garrafa e ter que engolir pó. Se o seu amigo estiver com você, aí aí, aí...\n\nMas se for com a gente, aí aí... ops, desculpa, perdi o fio. Vamos de café forte mesmo?",
+            "ok": true,
+            "ttft_s": 1.86,
+            "tg_tps": 5.07
+          },
+          {
+            "turn": 13,
+            "user": "Aliás, falando em estrada, tomara que não caia aquele temporal na serra.",
+            "text": "Tomara que não, mas é uma preocupação que não vai morrer. A serra do Interior é uma bagunça total quando chove. A gente entra na estrada pensando \"ah, essa estrada é tonta, mas hoje o tempo tá limpo\", e de repente o céu escurece e o asfalto vira um tobogã de lama.\n\nA gente tem que ficar de olho. Se começar a chover forte, aí aí... aí não tem café bom. Aí é só chuva, lama e o café que você fez naquela garrafa térmica do fundo do armário que tá amassado.\n\nMas a gente segura nessa esperança de que a chuva é para",
+            "ok": true,
+            "ttft_s": 2.12,
+            "tg_tps": 5.25
+          },
+          {
+            "turn": 14,
+            "user": "Pior que dirigir na chuva em serra exige atenção dobrada.",
+            "text": "Exato, e é aí que morre muita gente. Aí aí... é \"fria na barriga\", né?\n\nA gente sai de casa achando que vai ser uma viagem zen, com o som do motor e a chuva batendo na moto... e de repente aí aí... você vira uma corrida do héroi.\n\nTá todo mundo dando freios na estrada e aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí a",
+            "ok": true,
+            "ttft_s": 1.83,
+            "tg_tps": 5.01
+          },
+          {
+            "turn": 15,
+            "user": "Você costuma viajar de madrugada pra fugir do trânsito ou prefere ir de dia tranquilo?",
+            "text": "Ei, calma aí, acabei me perdendo num flashback do filme \"Jogos Mortais\" e saí de cena. Ficou parecendo que eu tinha um ataque de epilepsia. 🤦‍♂️\n\nBom, voltando pra vida real: direto de dia é muito mais tranquilo, mas aí a gente fica exposto àquele sol escaldante de manhã. Dirigir de madrugada pra fugir do tráfego é o meu preferido mesmo, viu? Aí é só você, o asfalto, a chuva (ou a falta dela) e a música alta.\n\nMas você que já viu esses bairros escuros... aí aí... aí aí...",
+            "ok": true,
+            "ttft_s": 2.55,
+            "tg_tps": 4.78
+          },
+          {
+            "turn": 16,
+            "user": "Faz sentido demais. Ah, antes que eu esqueça de ligar lá...",
+            "text": "Certo, liga e não se esqueça! Se for necessário ligar de novo ou tiver mais alguma coisa, chama.\n\nAh, e... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí... aí a",
+            "ok": true,
+            "ttft_s": 2.12,
+            "tg_tps": 4.9
+          },
+          {
+            "turn": 17,
+            "user": "Qual era mesmo o modelo da minha moto, o nome do mecânico e quanto ele cobrou na revisão que eu te falei lá no começo?",
+            "text": "Uau, que bagunça de memória essa sua! Tá tudo misturado. Deixa eu ver se lembro...\n\nTava falando de revisão de freio e relação de marcha, certo? Aí eu disse que o preço é justo...\n\nO modelo é a **Honda CB 500**. Aí eu disse que é uma \"vaca\", né? E que não pode ir destruída pra estrada.\n\nO mecânico é o **Mecânico Marquinhos**. Aí eu disse que o preço foi **R$ 650**.\n\nPois é, amigo... aí aí... aí aí... aí aí... aí aí... aí aí... aí aí...",
+            "ok": true,
+            "ttft_s": 3.52,
+            "tg_tps": 4.77
+          },
+          {
+            "turn": 18,
+            "user": "Fechou! Bom papo demais hoje, valeu pela força.",
+            "text": "Que bom que gostou! Bom papo pra valer é o que interessa, né? Tira folga, vira um pouco a cabeça e segue destravado.\n\nToma cuidado na estrada, evita as nuvens e aproveita a viagem. Aí aí... aí aí... aí aí... aí aí... aí aí... aí aí...",
+            "ok": true,
+            "ttft_s": 2.04,
+            "tg_tps": 4.79
+          }
+        ]
+      },
+      "status": "COMPLETED"
+    }
+  }
+}
