@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MoEs 30B/35B Abliterated Imatrix — 14.59 a 14.84 t/s</title>
+<style>
+  body { background: #0b0f19; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; padding: 30px 20px; margin: 0; }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; background: linear-gradient(90deg, #38bdf8, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .sub { color: #94a3b8; margin-bottom: 28px; }
+  .card { background: #151c2c; border: 1px solid rgba(251, 191, 36, 0.55); border-radius: 14px; padding: 24px; margin-bottom: 28px; }
+  .big { font-size: 2.8rem; font-weight: 800; color: #fbbf24; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; background: #151c2c; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid #24314d; text-align: left; }
+  th { background: #1e293b; color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; }
+  .tag { padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .tag.cpu { background: rgba(56,189,248,0.15); color: #38bdf8; }
+  .tag.gpu { background: rgba(192,132,252,0.15); color: #c084fc; }
+  .ok { color: #34d399; font-weight: 700; }
+  code { color: #94a3b8; font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MoEs 30B / 35B Abliterated (Imatrix) — Meta 10–15 t/s</h1>
+  <p class="sub">Xeon E5-2697 v3 (14C/28T) + Radeon RX 580 8GB Vulkan | Zero Travamentos / Zero Tela Preta</p>
+  <div class="card">
+    <div>🥇 CAMPEÃO ABSOLUTO PARA CONVERSA HUMANA E VOZ</div>
+    <div class="big">14.59 t/s <span style="font-size:1.2rem;color:#94a3b8">(pico 14.84 t/s)</span></div>
+    <div><strong>Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated [i1-Q2_K]</strong> (10.49 GiB) | PP: <strong>51.58 t/s</strong> | TTFT: <strong>1.598s</strong></div>
+  </div>
+  <table>
+    <thead><tr><th>Rank</th><th>Modelo & Quant</th><th>Modo</th><th>TG Warm</th><th>PP Warm</th><th>TTFT</th><th>TDR</th></tr></thead>
+    <tbody>
+        <tr>
+            <td><strong>🥇</strong></td>
+            <td><strong>Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated [i1-Q2_K]</strong> <small style="color:#94a3b8">(10.49 GiB)</small><br><code>huihui_30b_2507_i1_q2k__cpu_t8</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#fbbf24">14.59 t/s</strong></td>
+            <td>51.58 t/s</td>
+            <td>1.598s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>🥈</strong></td>
+            <td><strong>Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated [i1-Q2_K]</strong> <small style="color:#94a3b8">(10.49 GiB)</small><br><code>huihui_30b_2507_i1_q2k__cpu_t10</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">14.04 t/s</strong></td>
+            <td>51.27 t/s</td>
+            <td>1.609s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>🥉</strong></td>
+            <td><strong>Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-APEX [I-Mini]</strong> <small style="color:#94a3b8">(12.92 GiB)</small><br><code>huihui_35b_apex_imini__cpu_t10</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">10.06 t/s</strong></td>
+            <td>39.21 t/s</td>
+            <td>1.867s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>4º</strong></td>
+            <td><strong>Qwen3.6-35B-A3B-GSQ-2bit-abliterated-hybrid [2.672bpw]</strong> <small style="color:#94a3b8">(10.79 GiB)</small><br><code>qwen36_35b_gsq_2bit_hybrid__cpu_t10</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">9.84 t/s</strong></td>
+            <td>43.70 t/s</td>
+            <td>1.676s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>5º</strong></td>
+            <td><strong>Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-APEX [I-Mini]</strong> <small style="color:#94a3b8">(12.92 GiB)</small><br><code>huihui_35b_apex_imini__cpu_t8</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">9.80 t/s</strong></td>
+            <td>40.29 t/s</td>
+            <td>1.832s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>6º</strong></td>
+            <td><strong>Qwen3.6-35B-A3B-GSQ-2bit-abliterated-hybrid [2.672bpw]</strong> <small style="color:#94a3b8">(10.79 GiB)</small><br><code>qwen36_35b_gsq_2bit_hybrid__cpu_t8</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">9.65 t/s</strong></td>
+            <td>44.26 t/s</td>
+            <td>1.652s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>7º</strong></td>
+            <td><strong>Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated [i1-IQ3_XXS]</strong> <small style="color:#94a3b8">(11.04 GiB)</small><br><code>huihui_30b_2507_i1_iq3xxs__cpu_t10</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">9.32 t/s</strong></td>
+            <td>38.84 t/s</td>
+            <td>2.115s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>8º</strong></td>
+            <td><strong>Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated [i1-IQ3_XXS]</strong> <small style="color:#94a3b8">(11.04 GiB)</small><br><code>huihui_30b_2507_i1_iq3xxs__cpu_t8</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">9.15 t/s</strong></td>
+            <td>40.08 t/s</td>
+            <td>2.066s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>9º</strong></td>
+            <td><strong>Qwen3.6-35B-A3B-GSQ-2bit-abliterated-hybrid [2.672bpw]</strong> <small style="color:#94a3b8">(10.79 GiB)</small><br><code>qwen36_35b_gsq_2bit_hybrid__gpu_rx580_ncmoe28</code></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">7.47 t/s</strong></td>
+            <td>14.14 t/s</td>
+            <td>5.105s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>10º</strong></td>
+            <td><strong>Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-APEX [I-Mini]</strong> <small style="color:#94a3b8">(12.92 GiB)</small><br><code>huihui_35b_apex_imini__cpu_t8_mtp_n2</code></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">7.40 t/s</strong></td>
+            <td>35.92 t/s</td>
+            <td>2.038s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>11º</strong></td>
+            <td><strong>Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated [i1-Q2_K]</strong> <small style="color:#94a3b8">(10.49 GiB)</small><br><code>huihui_30b_2507_i1_q2k__gpu_rx580_ncmoe28</code></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">7.00 t/s</strong></td>
+            <td>23.84 t/s</td>
+            <td>3.439s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>12º</strong></td>
+            <td><strong>Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated-APEX [I-Mini]</strong> <small style="color:#94a3b8">(12.92 GiB)</small><br><code>huihui_35b_apex_imini__gpu_rx580_ncmoe28</code></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">6.50 t/s</strong></td>
+            <td>12.17 t/s</td>
+            <td>5.925s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        <tr>
+            <td><strong>13º</strong></td>
+            <td><strong>Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated [i1-IQ3_XXS]</strong> <small style="color:#94a3b8">(11.04 GiB)</small><br><code>huihui_30b_2507_i1_iq3xxs__gpu_rx580_ncmoe28</code></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">6.19 t/s</strong></td>
+            <td>24.12 t/s</td>
+            <td>3.399s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr></tbody>
+  </table>
+</div>
+</body>
+</html>
