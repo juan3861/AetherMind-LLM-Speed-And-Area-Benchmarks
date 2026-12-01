@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Huihui-Qwen3.6-35B-A3B — Velocidade Máxima CPU & GPU</title>
+<style>
+  body { background: #0b0f19; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; padding: 30px 20px; margin: 0; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; background: linear-gradient(90deg, #38bdf8, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .sub { color: #94a3b8; margin-bottom: 30px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-bottom: 32px; }
+  .card { background: #151c2c; border: 1px solid #24314d; border-radius: 14px; padding: 22px; }
+  .card.best { border-color: rgba(251, 191, 36, 0.55); }
+  .big { font-size: 2.6rem; font-weight: 800; color: #fbbf24; margin: 10px 0; }
+  .card.gpu .big { color: #38bdf8; }
+  table { width: 100%; border-collapse: collapse; background: #151c2c; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid #24314d; text-align: left; }
+  th { background: #1e293b; color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; }
+  .tag { padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .tag.cpu { background: rgba(56,189,248,0.15); color: #38bdf8; }
+  .tag.gpu { background: rgba(192,132,252,0.15); color: #c084fc; }
+  .ok { color: #34d399; font-weight: 700; }
+  code { color: #e2e8f0; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Huihui-Qwen3.6-35B-A3B-abliterated (i1-IQ3_M)</h1>
+  <p class="sub">Tuning Empírico Máximo — Xeon E5-2697 v3 (14C/28T) + Radeon RX 580 8GB Vulkan | Zero TDR / Zero Tela Preta</p>
+
+  <div class="cards">
+    <div class="card best">
+      <div>🥇 CAMPEÃO ABSOLUTO (CPU AVX2)</div>
+      <div class="big">6.99 t/s</div>
+      <div>PP: <strong>25.60 t/s</strong> | TTFT: <strong>2.832s</strong></div>
+      <p style="color:#94a3b8;font-size:0.88rem;margin-top:10px;"><code>cpu_r2_t8_asym</code> — -t 8 -tb 14 -C 0x5555550 -fa 1 -ctk q8_0 -ctv f16 --no-repack (+68% vs baseline)</p>
+    </div>
+    <div class="card gpu">
+      <div>🥈 MELHOR MODO GPU (RX 580 VULKAN)</div>
+      <div class="big">5.10 t/s</div>
+      <div>PP: <strong>9.91 t/s</strong> | TTFT: <strong>7.266s</strong></div>
+      <p style="color:#94a3b8;font-size:0.88rem;margin-top:10px;"><code>gpu_r2_moe_split_t7</code> — -ngl 99 -ot .ffn_.*_exps.=CPU -t 7 -ctk q8_0 -ctv f16 (Zero TDR)</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Perfil & Flags</th>
+        <th>Modo</th>
+        <th>TG Warm</th>
+        <th>PP Warm</th>
+        <th>TTFT</th>
+        <th>Boot</th>
+        <th>TDR</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+            <td><strong>🥇</strong></td>
+            <td><code>cpu_r2_t8_asym</code><br><small style="color:#94a3b8">8 Threads (-t 8 -tb 14 -C 0x5555550 -fa 1 -ctk q8_0 -ctv f16 --no-repack)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#fbbf24">6.99 t/s</strong></td>
+            <td>25.60 t/s</td>
+            <td>2.832s</td>
+            <td>7.61s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>🥈</strong></td>
+            <td><code>cpu_r2_t7_q8_q8</code><br><small style="color:#94a3b8">7 Threads + KV q8_0/q8_0 (-t 7 -tb 14 -C 0x5555550 -fa 1 -ctk q8_0 -ctv q8_0 --no-repack)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">6.62 t/s</strong></td>
+            <td>25.60 t/s</td>
+            <td>2.830s</td>
+            <td>4.58s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>🥉</strong></td>
+            <td><code>cpu_r2_t7_mask5555555</code><br><small style="color:#94a3b8">7 Threads + 14 Fisicos (-t 7 -tb 14 -C 0x5555555 -fa 1 -ctk q8_0 -ctv f16 --no-repack)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">6.57 t/s</strong></td>
+            <td>27.60 t/s</td>
+            <td>2.630s</td>
+            <td>4.07s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>4º</strong></td>
+            <td><code>cpu_r2_t6_asym</code><br><small style="color:#94a3b8">6 Threads (-t 6 -tb 14 -C 0x5555550 -fa 1 -ctk q8_0 -ctv f16 --no-repack)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">5.50 t/s</strong></td>
+            <td>20.03 t/s</td>
+            <td>3.673s</td>
+            <td>18.85s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>5º</strong></td>
+            <td><code>cpu_4_t7_low_contention</code><br><small style="color:#94a3b8">7 Threads Baixa Contenção DDR4 (-t 7 -tb 14 -C 0x5555550 -fa 1 -ctk q8_0 -ctv f16)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">5.16 t/s</strong></td>
+            <td>18.84 t/s</td>
+            <td>3.929s</td>
+            <td>10.70s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>6º</strong></td>
+            <td><code>gpu_r2_moe_split_t7</code><br><small style="color:#94a3b8">RX 580 Atenção/KV + Experts CPU com -t 7 (-ngl 99 -ot .ffn_.*_exps.=CPU -t 7 -fa 1 -ctk q8_0 -ctv f16)</small></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">5.10 t/s</strong></td>
+            <td>9.91 t/s</td>
+            <td>7.266s</td>
+            <td>6.62s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>7º</strong></td>
+            <td><code>cpu_3_t10_ub64_q8</code><br><small style="color:#94a3b8">10 Threads + L2 Micro-Batch (-t 10 -tb 20 -b 512 -ub 64 -ctk q8_0 -ctv f16)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">5.08 t/s</strong></td>
+            <td>9.84 t/s</td>
+            <td>7.399s</td>
+            <td>10.15s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>8º</strong></td>
+            <td><code>cpu_2_haswell_asym_kv</code><br><small style="color:#94a3b8">Assimetria Haswell MoE (-t 12 -tb 20 -C 0x5555550 -fa 1 -ctk q8_0 -ctv f16)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">4.96 t/s</strong></td>
+            <td>9.86 t/s</td>
+            <td>7.986s</td>
+            <td>13.13s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>9º</strong></td>
+            <td><code>gpu_1_moe_attn_only</code><br><small style="color:#94a3b8">RX 580 Atenção/KV + Experts na CPU (-ngl 99 -ot .ffn_.*_exps.=CPU -fa 1 -ctk f16 -ctv f16)</small></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">4.53 t/s</strong></td>
+            <td>8.59 t/s</td>
+            <td>8.624s</td>
+            <td>25.45s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>10º</strong></td>
+            <td><code>gpu_2_hybrid_ngl12</code><br><small style="color:#94a3b8">RX 580 12 Camadas Completas + CPU (-ngl 12 -fa 1 -ctk q8_0 -ctv f16 -t 10)</small></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">4.43 t/s</strong></td>
+            <td>9.06 t/s</td>
+            <td>8.080s</td>
+            <td>32.59s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>11º</strong></td>
+            <td><code>cpu_1_arena_v8_base</code><br><small style="color:#94a3b8">Baseline Arena v8 (-t 12 -tb 14 -C 0x5555550 -fa 1 -ctk f16 -ctv f16 --no-repack)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">4.16 t/s</strong></td>
+            <td>15.73 t/s</td>
+            <td>4.948s</td>
+            <td>16.16s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>12º</strong></td>
+            <td><code>gpu_r2_ngl8_t7</code><br><small style="color:#94a3b8">RX 580 8 Camadas + CPU -t 7 (-ngl 8 -t 7 -fa 1 -ctk q8_0 -ctv f16)</small></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">4.06 t/s</strong></td>
+            <td>9.49 t/s</td>
+            <td>7.575s</td>
+            <td>10.09s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>13º</strong></td>
+            <td><code>gpu_3_hybrid_ngl16</code><br><small style="color:#94a3b8">RX 580 16 Camadas Completas + CPU (-ngl 16 -fa 1 -ctk q8_0 -ctv f16 -t 10)</small></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">4.03 t/s</strong></td>
+            <td>7.98 t/s</td>
+            <td>9.840s</td>
+            <td>32.86s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>14º</strong></td>
+            <td><code>cpu_7_mtp_head_q4</code><br><small style="color:#94a3b8">MTP Head Dedicado (-md mtp-Q4_K_M.gguf --spec-type draft-mtp --spec-draft-n-max 2 -ctk f16 -ctv f16)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">3.80 t/s</strong></td>
+            <td>19.14 t/s</td>
+            <td>3.836s</td>
+            <td>18.53s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>15º</strong></td>
+            <td><code>gpu_4_moe_attn_fa0</code><br><small style="color:#94a3b8">RX 580 Atenção/KV sem FlashAttn (-ngl 99 -ot .ffn_.*_exps.=CPU -fa 0 -ctk f16 -ctv f16)</small></td>
+            <td><span class="tag gpu">GPU+CPU</span></td>
+            <td><strong style="color:#38bdf8">3.78 t/s</strong></td>
+            <td>8.76 t/s</td>
+            <td>8.423s</td>
+            <td>21.36s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+        <tr>
+            <td><strong>16º</strong></td>
+            <td><code>cpu_6_ngram_cache</code><br><small style="color:#94a3b8">Speculative Ngram-Cache (-t 12 -tb 20 -C 0x5555550 -fa 1 -ctk q8_0 -ctv f16 --spec-type ngram-cache)</small></td>
+            <td><span class="tag cpu">CPU AVX2</span></td>
+            <td><strong style="color:#38bdf8">3.56 t/s</strong></td>
+            <td>13.47 t/s</td>
+            <td>5.995s</td>
+            <td>11.26s</td>
+            <td><span class="ok">0 / 0</span></td>
+        </tr>
+        
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
