@@ -1,0 +1,360 @@
+{
+  "benchmark": "GLM-4.7 IQ2_M + Orion v1.1 IQ4_XS",
+  "generated_at": "2026-12-03 15:39:24",
+  "models": [
+    {
+      "id": "glm47_flash_uncensored_iq2m",
+      "name": "GLM-4.7-Flash-Uncensored-MAX [IQ2_M]",
+      "size_gib": 9.61,
+      "url": "https://huggingface.co/DavidAU/GLM-4.7-Flash-Uncensored-Heretic-NEO-CODE-Imatrix-MAX-GGUF/resolve/main/GLM-4.7-Flash-Uncen-Hrt-NEO-CODE-MAX-imat-D_AU-IQ2_M.gguf",
+      "kv_args": [
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16"
+      ],
+      "status": "COMPLETED",
+      "profiles": [
+        {
+          "id": "glm47_flash_uncensored_iq2m__cpu_t8",
+          "mode": "CPU 8T",
+          "desc": "CPU 8T 0x5555550 -fa 1 -ctk f16 -ctv f16 --no-repack",
+          "is_gpu": false,
+          "args": [
+            "--device",
+            "none",
+            "-ngl",
+            "0",
+            "--fit",
+            "off",
+            "-c",
+            "4096",
+            "-cb",
+            "-np",
+            "1",
+            "-t",
+            "8",
+            "-tb",
+            "14",
+            "-C",
+            "0x5555550",
+            "-fa",
+            "1",
+            "-ctk",
+            "f16",
+            "-ctv",
+            "f16",
+            "--no-repack",
+            "--cache-reuse",
+            "256",
+            "--prio",
+            "1",
+            "--poll",
+            "100"
+          ],
+          "status": "COMPLETED",
+          "boot_s": 26.43,
+          "rss_mb": 2487.0,
+          "vram_free_after_mb": null,
+          "warm_avg_tg_tps": 6.08,
+          "warm_avg_pp_tps": 22.11,
+          "warm_avg_ttft_s": 4.877,
+          "tdr_events": {
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          },
+          "runs": [
+            {
+              "ok": true,
+              "ttft_s": 9.679,
+              "total_s": 15.654,
+              "prompt_tokens": 85,
+              "completion_tokens": 31,
+              "pp_tps": 8.81,
+              "tg_tps": 5.02,
+              "text_preview": "E aí cara, tranquilo. Sinceramente, essa moto é uma mão na roda, viu? Vale a pena fazer."
+            },
+            {
+              "ok": true,
+              "ttft_s": 7.157,
+              "total_s": 21.557,
+              "prompt_tokens": 79,
+              "completion_tokens": 85,
+              "pp_tps": 11.06,
+              "tg_tps": 5.83,
+              "text_preview": "Parece ser, né? Canta mais lento que eu cheiro. Só três coisas: cheiro de queimado é impossível (se for cheiro de óleo, é normal, cuidado com o motor quente), o"
+            },
+            {
+              "ok": true,
+              "ttft_s": 2.596,
+              "total_s": 9.847,
+              "prompt_tokens": 85,
+              "completion_tokens": 47,
+              "pp_tps": 33.16,
+              "tg_tps": 6.34,
+              "text_preview": "Fala! Cara, fala direto: o motor dessa moto é pra quebrar? É muito bom. Vale a pena sim, já que eu soube, tem muita gente no mercado com essa potência e custo."
+            }
+          ]
+        },
+        {
+          "id": "glm47_flash_uncensored_iq2m__gpu_rx580_ncmoe28",
+          "mode": "GPU RX580 (--n-cpu-moe 28)",
+          "desc": "RX 580 -ngl 99 --n-cpu-moe 28 -t 8 -fa 1 -ctk f16 -ctv f16",
+          "is_gpu": true,
+          "args": [
+            "-ngl",
+            "99",
+            "--n-cpu-moe",
+            "28",
+            "--fit",
+            "off",
+            "-c",
+            "4096",
+            "-cb",
+            "-np",
+            "1",
+            "-t",
+            "8",
+            "-tb",
+            "14",
+            "-C",
+            "0x5555550",
+            "-fa",
+            "1",
+            "-ctk",
+            "f16",
+            "-ctv",
+            "f16",
+            "--no-repack",
+            "--cache-reuse",
+            "256",
+            "--prio",
+            "1",
+            "--poll",
+            "100"
+          ],
+          "status": "COMPLETED",
+          "boot_s": 23.3,
+          "rss_mb": 6030.0,
+          "vram_free_after_mb": 7367,
+          "warm_avg_tg_tps": 3.21,
+          "warm_avg_pp_tps": 21.31,
+          "warm_avg_ttft_s": 3.869,
+          "tdr_events": {
+            "wer_141_count": 0,
+            "display_4101_count": 0
+          },
+          "runs": [
+            {
+              "ok": true,
+              "ttft_s": 12.908,
+              "total_s": 30.254,
+              "prompt_tokens": 85,
+              "completion_tokens": 38,
+              "pp_tps": 6.59,
+              "tg_tps": 2.13,
+              "text_preview": "Cara, quebra essa!  \nQualquer moto 500 já é uma parada e, pensando em viajar, essa é perfeita.  \nValeu, cara."
+            },
+            {
+              "ok": true,
+              "ttft_s": 3.995,
+              "total_s": 15.16,
+              "prompt_tokens": 79,
+              "completion_tokens": 40,
+              "pp_tps": 19.83,
+              "tg_tps": 3.49,
+              "text_preview": "Saiu o calou? Cara, o principal é checar o motor e a rodagem, e se tiver uma manchinha de óleo na gomera, fica fora."
+            },
+            {
+              "ok": true,
+              "ttft_s": 3.743,
+              "total_s": 12.631,
+              "prompt_tokens": 85,
+              "completion_tokens": 27,
+              "pp_tps": 22.8,
+              "tg_tps": 2.93,
+              "text_preview": "Cara, vai aí, essa moto é bem tranquila e super prática pra viagem. Vale a pena, né?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orion_26b_a4b_v1_1_iq4xs",
+      "name": "TheDrummer/Orion-26B-A4B-v1.1 [IQ4_XS]",
+      "size_gib": 13.3,
+      "url": "https://huggingface.co/bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF/resolve/main/TheDrummer_Orion-26B-A4B-v1.1-IQ4_XS.gguf",
+      "kv_args": [
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "f16"
+      ],
+      "status": "COMPLETED",
+      "profiles": [
+        {
+          "id": "orion_26b_a4b_v1_1_iq4xs__cpu_t8",
+          "mode": "CPU 8T",
+          "desc": "CPU 8T 0x5555550 -fa 1 -ctk q8_0 -ctv f16 --no-repack",
+          "is_gpu": false,
+          "args": [
+            "--device",
+            "none",
+            "-ngl",
+            "0",
+            "--fit",
+            "off",
+            "-c",
+            "4096",
+            "-cb",
+            "-np",
+            "1",
+            "-t",
+            "8",
+            "-tb",
+            "14",
+            "-C",
+            "0x5555550",
+            "-fa",
+            "1",
+            "-ctk",
+            "q8_0",
+            "-ctv",
+            "f16",
+            "--no-repack",
+            "--cache-reuse",
+            "256",
+            "--prio",
+            "1",
+            "--poll",
+            "100"
+          ],
+          "status": "COMPLETED",
+          "boot_s": 30.04,
+          "rss_mb": 4109.5,
+          "vram_free_after_mb": null,
+          "warm_avg_tg_tps": 8.07,
+          "warm_avg_pp_tps": 24.48,
+          "warm_avg_ttft_s": 3.479,
+          "tdr_events": {
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          },
+          "runs": [
+            {
+              "ok": true,
+              "ttft_s": 12.085,
+              "total_s": 29.417,
+              "prompt_tokens": 86,
+              "completion_tokens": 97,
+              "pp_tps": 7.17,
+              "tg_tps": 5.52,
+              "text_preview": "Tudo certo e você? Cara, a CB 500 é massa demais. É uma moto muito equilibrada — não é nem pesada demais, nem fraca, e o consumo é top pra uma 500. Pra viajar n"
+            },
+            {
+              "ok": true,
+              "ttft_s": 3.861,
+              "total_s": 19.316,
+              "prompt_tokens": 80,
+              "completion_tokens": 114,
+              "pp_tps": 20.85,
+              "tg_tps": 7.31,
+              "text_preview": "Cara, o básico é: dá uma geral no motor, vê se não tem vazamento, confere se os pneus tão bons e se o painel bate com a quilometragem. Dá uma olhada no quadro p"
+            },
+            {
+              "ok": true,
+              "ttft_s": 3.098,
+              "total_s": 11.922,
+              "prompt_tokens": 86,
+              "completion_tokens": 79,
+              "pp_tps": 28.12,
+              "tg_tps": 8.84,
+              "text_preview": "Beleza demais! Cara, a CB 500 é excelente pra isso. É uma moto muito equilibrada, econômica e não dá dor de cabeça. O motor é bem esperto pra estrada e a posiçã"
+            }
+          ]
+        },
+        {
+          "id": "orion_26b_a4b_v1_1_iq4xs__gpu_rx580_ncmoe28",
+          "mode": "GPU RX580 (--n-cpu-moe 28)",
+          "desc": "RX 580 -ngl 99 --n-cpu-moe 28 -t 8 -fa 1 -ctk q8_0 -ctv f16",
+          "is_gpu": true,
+          "args": [
+            "-ngl",
+            "99",
+            "--n-cpu-moe",
+            "28",
+            "--fit",
+            "off",
+            "-c",
+            "4096",
+            "-cb",
+            "-np",
+            "1",
+            "-t",
+            "8",
+            "-tb",
+            "14",
+            "-C",
+            "0x5555550",
+            "-fa",
+            "1",
+            "-ctk",
+            "q8_0",
+            "-ctv",
+            "f16",
+            "--no-repack",
+            "--cache-reuse",
+            "256",
+            "--prio",
+            "1",
+            "--poll",
+            "100"
+          ],
+          "status": "COMPLETED",
+          "boot_s": 31.58,
+          "rss_mb": 5109.9,
+          "vram_free_after_mb": 7367,
+          "warm_avg_tg_tps": 4.3,
+          "warm_avg_pp_tps": 12.85,
+          "warm_avg_ttft_s": 6.551,
+          "tdr_events": {
+            "wer_141_count": 0,
+            "display_4101_count": 0
+          },
+          "runs": [
+            {
+              "ok": true,
+              "ttft_s": 59.883,
+              "total_s": 74.037,
+              "prompt_tokens": 86,
+              "completion_tokens": 59,
+              "pp_tps": 1.44,
+              "tg_tps": 4.1,
+              "text_preview": "A CB 500 é massa demais, cara. Super econômica, confiável e o motor é bem elástico pra estrada. Só fica esperto com a quilometragem e faz aquela revisão complet"
+            },
+            {
+              "ok": true,
+              "ttft_s": 7.069,
+              "total_s": 24.549,
+              "prompt_tokens": 80,
+              "completion_tokens": 88,
+              "pp_tps": 11.36,
+              "tg_tps": 4.98,
+              "text_preview": "Dá uma geral no motor vendo se não tá vazando óleo, escuta se o barulho tá estranho mesmo. Confere o documento pra ver se não tem multa pendente ou restrição. O"
+            },
+            {
+              "ok": true,
+              "ttft_s": 6.033,
+              "total_s": 41.095,
+              "prompt_tokens": 86,
+              "completion_tokens": 128,
+              "pp_tps": 14.34,
+              "tg_tps": 3.62,
+              "text_preview": "Beleza! Cara, a CB 500 é muito boa. É o equilíbrio perfeito: não é uma moto pesada pra carregar, não gasta uma fortuna de gasolina e é bem confiável pra pegar e"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

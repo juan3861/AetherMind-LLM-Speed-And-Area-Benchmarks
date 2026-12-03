@@ -1,0 +1,234 @@
+{
+  "benchmark": "Llama Uncensored + GLM-4.7 IQ2_M + Orion v1.1 IQ4_XS",
+  "generated_at": "2026-12-03 15:17:20",
+  "models": [
+    {
+      "id": "dolphin3_llama31_8b_abliterated",
+      "name": "Dolphin3.0-Llama3.1-8B-abliterated [Q4_K_M]",
+      "size_gib": 4.58,
+      "url": "https://huggingface.co/mradermacher/Dolphin3.0-Llama3.1-8B-abliterated-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-abliterated.Q4_K_M.gguf",
+      "test_gpu_full": true,
+      "status": "COMPLETED",
+      "profiles": [
+        {
+          "id": "dolphin3_llama31_8b_abliterated__gpu_rx580_full",
+          "mode": "GPU RX580 Full (-ngl 99)",
+          "desc": "RX 580 Offload Total (-ngl 99 -fa 1 -t 7 -tb 14 -C 0x5555550)",
+          "is_gpu": true,
+          "args": [
+            "-ngl",
+            "99",
+            "--fit",
+            "off",
+            "-c",
+            "4096",
+            "-cb",
+            "-np",
+            "1",
+            "-t",
+            "7",
+            "-tb",
+            "14",
+            "-C",
+            "0x5555550",
+            "-fa",
+            "1",
+            "-ctk",
+            "f16",
+            "-ctv",
+            "f16",
+            "--no-repack",
+            "--cache-reuse",
+            "256",
+            "--prio",
+            "1",
+            "--poll",
+            "100"
+          ],
+          "status": "COMPLETED",
+          "boot_s": 23.88,
+          "rss_mb": 4974.3,
+          "vram_free_after_mb": 7367,
+          "warm_avg_tg_tps": 3.44,
+          "warm_avg_pp_tps": 0.0,
+          "warm_avg_ttft_s": 1.097,
+          "tdr_events": {
+            "wer_141_count": 0,
+            "display_4101_count": 0
+          },
+          "runs": [
+            {
+              "ok": true,
+              "ttft_s": 1.109,
+              "total_s": 5.155,
+              "prompt_tokens": 95,
+              "completion_tokens": 90,
+              "pp_tps": 86.79,
+              "tg_tps": 21.99,
+              "text_preview": "Olha, a CB 500 é uma moto legal pra viajar. É robusta, com um bom desempenho e tem bastante praticidade. Se você está pensando em algo simples e confiável pra d"
+            },
+            {
+              "ok": true,
+              "ttft_s": 1.097,
+              "total_s": 10.096,
+              "prompt_tokens": 0,
+              "completion_tokens": 31,
+              "pp_tps": 0.0,
+              "tg_tps": 3.44,
+              "text_preview": "Fica atento ao estado geral, verifique se tem rachaduras, revérseas, e se o motor e os freios funcionam bem. Olhe para o pneuu"
+            },
+            {
+              "ok": false,
+              "error": "[WinError 10054] Foi forçado o cancelamento de uma conexão existente pelo host remoto",
+              "ttft_s": 0.0,
+              "pp_tps": 0.0,
+              "tg_tps": 0.0,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "dolphin3_llama31_8b_abliterated__cpu_t8",
+          "mode": "CPU 8T",
+          "desc": "CPU 8T 0x5555550 -fa 1 -ctk q8_0 -ctv f16 --no-repack",
+          "is_gpu": false,
+          "args": [
+            "--device",
+            "none",
+            "-ngl",
+            "0",
+            "--fit",
+            "off",
+            "-c",
+            "4096",
+            "-cb",
+            "-np",
+            "1",
+            "-t",
+            "8",
+            "-tb",
+            "14",
+            "-C",
+            "0x5555550",
+            "-fa",
+            "1",
+            "-ctk",
+            "q8_0",
+            "-ctv",
+            "f16",
+            "--no-repack",
+            "--cache-reuse",
+            "256",
+            "--prio",
+            "1",
+            "--poll",
+            "100"
+          ],
+          "status": "COMPLETED",
+          "boot_s": 5.55,
+          "rss_mb": 4911.9,
+          "vram_free_after_mb": null,
+          "warm_avg_tg_tps": 7.08,
+          "warm_avg_pp_tps": 31.33,
+          "warm_avg_ttft_s": 3.032,
+          "tdr_events": {
+            "display_4101_count": 0,
+            "wer_141_count": 0
+          },
+          "runs": [
+            {
+              "ok": true,
+              "ttft_s": 3.282,
+              "total_s": 22.657,
+              "prompt_tokens": 95,
+              "completion_tokens": 126,
+              "pp_tps": 29.09,
+              "tg_tps": 6.45,
+              "text_preview": "A CB 500 é um bom modelo pra viajar, é fácil de conduzir e tem bastante desempenho pra estradas. Além disso, é uma moto clássica, com boa reputação. Mas, antes "
+            },
+            {
+              "ok": true,
+              "ttft_s": 3.202,
+              "total_s": 21.605,
+              "prompt_tokens": 92,
+              "completion_tokens": 128,
+              "pp_tps": 28.87,
+              "tg_tps": 6.9,
+              "text_preview": "Olha, o mais importante é verificar:\n\n- Estado do pneu e da rodagem\n- Funcionamento do freio e do farol\n- Se existe algum sinal de vazamento de combustível ou ó"
+            },
+            {
+              "ok": true,
+              "ttft_s": 2.863,
+              "total_s": 10.012,
+              "prompt_tokens": 95,
+              "completion_tokens": 53,
+              "pp_tps": 33.78,
+              "tg_tps": 7.27,
+              "text_preview": "A CB 500 é uma boa escolha pra viajar, é fácil de lidar e tem um bom desempenho. Você vai ter que verificar o estado do veículo, mas se tudo estiver ok, pode se"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glm47_flash_uncensored_iq2m",
+      "name": "GLM-4.7-Flash-Uncensored-MAX [IQ2_M]",
+      "size_gib": 9.61,
+      "url": "https://huggingface.co/DavidAU/GLM-4.7-Flash-Uncensored-Heretic-NEO-CODE-Imatrix-MAX-GGUF/resolve/main/GLM-4.7-Flash-Uncen-Hrt-NEO-CODE-MAX-imat-D_AU-IQ2_M.gguf",
+      "test_gpu_full": false,
+      "status": "COMPLETED",
+      "profiles": [
+        {
+          "id": "glm47_flash_uncensored_iq2m__cpu_t8",
+          "mode": "CPU 8T",
+          "desc": "CPU 8T 0x5555550 -fa 1 -ctk q8_0 -ctv f16 --no-repack",
+          "is_gpu": false,
+          "args": [
+            "--device",
+            "none",
+            "-ngl",
+            "0",
+            "--fit",
+            "off",
+            "-c",
+            "4096",
+            "-cb",
+            "-np",
+            "1",
+            "-t",
+            "8",
+            "-tb",
+            "14",
+            "-C",
+            "0x5555550",
+            "-fa",
+            "1",
+            "-ctk",
+            "q8_0",
+            "-ctv",
+            "f16",
+            "--no-repack",
+            "--cache-reuse",
+            "256",
+            "--prio",
+            "1",
+            "--poll",
+            "100"
+          ],
+          "status": "BOOT_FAILED",
+          "reason": "PROCESS_EXITED_1",
+          "boot_s": 26.02,
+          "log_tail": "49.784 E llama_init_from_model: model does not support different K (q8_0) and V (f16) cache types\n0.20.249.798 E cmn  common_init_: failed to create context with model 'C:\\AetherMind_Staging_C\\_active_conv_bench.gguf'\n0.20.249.799 E cmn  common_init_: failed to create context with model 'C:\\AetherMind_Staging_C\\_active_conv_bench.gguf'\n0.20.249.808 E srv    load_model: failed to create_context with model 'C:\\AetherMind_Staging_C\\_active_conv_bench.gguf'\n0.20.250.285 I srv    operator(): operator(): cleaning up before exit...\n0.20.254.019 E srv  server_run_i: exiting due to model loading error\n"
+        }
+      ]
+    },
+    {
+      "id": "orion_26b_a4b_v1_1_iq4xs",
+      "name": "TheDrummer/Orion-26B-A4B-v1.1 [IQ4_XS]",
+      "size_gib": 13.3,
+      "url": "https://huggingface.co/bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF/resolve/main/TheDrummer_Orion-26B-A4B-v1.1-IQ4_XS.gguf",
+      "test_gpu_full": false,
+      "status": "DOWNLOAD_FAILED"
+    }
+  ]
+}
