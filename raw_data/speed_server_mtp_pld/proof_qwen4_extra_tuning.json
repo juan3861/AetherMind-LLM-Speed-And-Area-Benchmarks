@@ -1,0 +1,161 @@
+{
+  "benchmark": "Qwen4-35B Extra Tuning",
+  "results": [
+    {
+      "id": "qwen4_35b_cpu_t10_q4kv",
+      "mode": "CPU 10T (-t 10 -ctk q4_0 -ctv q4_0)",
+      "status": "COMPLETED",
+      "boot_s": 46.93,
+      "rss_mb": 2673.7,
+      "warm_avg_tg_tps": 5.36,
+      "warm_avg_pp_tps": 16.79,
+      "warm_avg_ttft_s": 4.721,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 7.465,
+          "pp_tps": 10.59,
+          "tg_tps": 5.81,
+          "has_loop": false,
+          "text": "Cara, honestamente? Depende do que tá te incomodando. Se é salário, ambiente, falta de perspectiva — cada coisa pede uma resposta diferente.\n\nO que eu faria no seu lugar: não largaria sem nada garantido. O mercado tá instável e o risco de ficar 6 meses parado com a corda no pescoço é real. Então começaria por fora — atualizar LinkedIn, dar uma boa circulada em entrevistas, ver o que o mercado paga. Isso não te compromete com ninguém e te dá informação concreta.\n\nSe aí aparecer algo melhor ou"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 4.09,
+          "pp_tps": 19.53,
+          "tg_tps": 7.02,
+          "has_loop": false,
+          "text": "Domingo é sagrado pra caramba, mesmo. Se for algo pontual, vai na porta dele e fala direto, sem drama. Se virar rotina, aí sim vale chamar a administração ou registrar o barulho — porque o direito de repouso não é pedido, é conquista."
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 4.658,
+          "pp_tps": 16.05,
+          "tg_tps": 4.18,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 5.416,
+          "pp_tps": 14.78,
+          "tg_tps": 4.87,
+          "has_loop": false,
+          "text": "```python\nimport unicodedata\n\ndef is_pal(s):\n    t = ''.join(c for c in unicodedata.normalize('NFD', s) if c.isalpha()).lower()\n    return t == t[::-1]\n```\n\nNormaliza acentos (ex.: `ç` → `c` + combining cedilla), descarta tudo que não for letra, converte para minúsculas e compara com a versão invertida."
+        }
+      ]
+    },
+    {
+      "id": "qwen4_35b_gpu_rx580_cmoe_only",
+      "mode": "GPU RX580 (--cpu-moe sem DFlash2)",
+      "status": "COMPLETED",
+      "boot_s": 31.61,
+      "rss_mb": 2949.6,
+      "warm_avg_tg_tps": 2.4,
+      "warm_avg_pp_tps": 6.54,
+      "warm_avg_ttft_s": 12.573,
+      "tdr_events": {
+        "wer_141_count": 0,
+        "display_4101_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 37.664,
+          "pp_tps": 2.1,
+          "tg_tps": 3.28,
+          "has_loop": false,
+          "text": "Primeiro: qual é a real? Tá insatisfeito com o quê — salário, chefe, crescimento, ou só tá num momento ruim e tudo parece mais feio?\n\nPorque a resposta muda muito. Se é algo estrutural e você já tem noção do que quer, dá pra planejar a saída sem se jogar de precipício. Se é burnout e cansaço, trocar de trampo pode até não resolver — às vezes o que precisa ser resolvido antes é outra coisa.\n\nO que eu faria no seu lugar: garantir que tenho pelo menos 6 meses"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 12.744,
+          "pp_tps": 6.23,
+          "tg_tps": 3.45,
+          "has_loop": false,
+          "text": "Sei, domingo às 6h com furadeira é tipo meditação forçada. Não tem nada que te desperte mais rápido que a broca passando pela parede enquanto você tenta dormir.\n\nTem como conversar com o vizinho ou procurar a administração do prédio? Se não resolver, dá pra registrar na delegacia mesmo por perturbação do sossego — domingo às 6h é dentro do que a lei protege."
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 8.805,
+          "pp_tps": 8.45,
+          "tg_tps": 2.1,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 16.17,
+          "pp_tps": 4.95,
+          "tg_tps": 1.65,
+          "has_loop": false,
+          "text": "```python\nimport unicodedata\n\ndef is_pal(s):\n    t = ''.join(c.lower() for c in unicodedata.normalize('NFC', s) if c.isalnum())\n    return t == t[::-1]\n```\n\nNormaliza a string (junta acentos separados), mantém só letras e dígitos em minúsculas, e compara com a versão invertida."
+        }
+      ]
+    },
+    {
+      "id": "qwen4_35b_gpu_rx580_ngl8",
+      "mode": "GPU RX580 Híbrido (-ngl 8 sem DFlash2)",
+      "status": "COMPLETED",
+      "boot_s": 23.53,
+      "rss_mb": 4497.8,
+      "warm_avg_tg_tps": 3.31,
+      "warm_avg_pp_tps": 8.12,
+      "warm_avg_ttft_s": 10.139,
+      "tdr_events": {
+        "wer_141_count": 0,
+        "display_4101_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 13.114,
+          "pp_tps": 6.03,
+          "tg_tps": 4.49,
+          "has_loop": false,
+          "text": "Olha, a resposta honesta depende de *o que* exatamente tá te incomodando — salário baixo, chefe insuportável, falta de crescimento, ou só tédio mesmo?\n\nMas o caminho prático que eu seguiria:\n\n**Não pede demissão antes de ter um plano mínimo.** Isso não significa ter oferta na mão (nem sempre dá), mas significa ter clareza do que você vai fazer depois e quanto tempo consegue ficar sem renda. Se tem reserva pra uns 3-4 meses, dá pra dar o salto com mais calma e menos desespero — e"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 9.734,
+          "pp_tps": 8.15,
+          "tg_tps": 4.31,
+          "has_loop": false,
+          "text": "Sei, domingo às 6h é sagrado pra qualquer pessoa que dormiu até essa hora. Furadeira nessa faixa de horário deveria ser crime, não só falta de noção.\n\nVocê conseguiu dormir mais depois disso ou ficou naquele estado de alerta onde cada barulho te acorda?"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 7.295,
+          "pp_tps": 10.22,
+          "tg_tps": 3.32,
+          "has_loop": false,
+          "text": "42,86."
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 13.388,
+          "pp_tps": 5.98,
+          "tg_tps": 2.3,
+          "has_loop": false,
+          "text": "```python\nimport unicodedata\n\ndef is_pal(s):\n    s = unicodedata.normalize(\"NFD\", s)\n    s = \"\".join(c for c in s if c.isalnum())\n    s = s.lower()\n    return s == s[::-1]\n```\n\nNormaliza acentos via NFD (decomposição), descarta tudo que não é letra ou dígito, converte para minúsculas e compara com a string invertida. Exemplo: `is_pal(\"Aviva\")` → `True`, `is_pal(\"Amém\")` → `True`."
+        }
+      ]
+    }
+  ]
+}

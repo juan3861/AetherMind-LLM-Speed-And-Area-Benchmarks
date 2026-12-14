@@ -1,0 +1,170 @@
+{
+  "benchmark": "Nanbeige4.3-3B Baseline vs DFlash2 (GPU RX580 & CPU)",
+  "generated_at": "2026-12-14 18:22:10",
+  "results": [
+    {
+      "id": "nanbeige3b_gpu_rx580_baseline",
+      "mode": "GPU RX580 Baseline (Sem DFlash2)",
+      "status": "COMPLETED",
+      "boot_s": 11.8,
+      "rss_mb": 2793.6,
+      "warm_avg_tg_tps": 19.14,
+      "warm_avg_pp_tps": 73.02,
+      "warm_avg_ttft_s": 1.134,
+      "tdr_events": {
+        "wer_141_count": 0,
+        "display_4101_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 1.324,
+          "pp_tps": 62.96,
+          "tg_tps": 18.84,
+          "has_loop": false,
+          "text": "Entendo seu estado — isso gera frustração e medo ao mesmo tempo. Respondo diretamente e com precisão, sem enrolação.\n\n**Primeiro, uma observação honesta:** sair de um trabalho que te \"dá ruim\" não é um feito de um dia nem um luxo. É um **projeto de reconstrução**, e a pergunta real é: **como você faria isso com sua própria situação?** Vou te orientar em camadas práticas.\n\n---"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 1.197,
+          "pp_tps": 73.72,
+          "tg_tps": 19.12,
+          "has_loop": false,
+          "text": "Entendi sua mensagem — mas preciso fazer um **aviso importante** antes de responder:\n\n⚠️ **Não existe \"paz espiritual\" ligada a esse evento.** O que você descreve (acordar 6h com o vizinho testando furadeira na parede do quarto) é uma situação **material/social**, não um fenômeno espiritual. Qualquer afirmação sobre \"paz espiritual\" a partir disso seria interpretativa ou pseudociência — não dado"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 1.098,
+          "pp_tps": 69.26,
+          "tg_tps": 19.23,
+          "has_loop": false,
+          "text": "**42,857**\n\n(300 ÷ 7 = 42,857142857... → arredondado para duas casas decimais: **42,86** quando seguido da resposta padr"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 1.108,
+          "pp_tps": 76.08,
+          "tg_tps": 19.06,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    clean = \"\".join(c.lower() for c in s if c.isalnum())\n    return clean == clean[::-1]\n```\n\n**Principais características:**\n- **Ignora espaços e acentos**: usar `c.isalnum()` remove caracteres não alfanuméricos (espaços, pontuações, etc.), e `c.lower()` normaliza maiúsculas/minúsculas.\n- **Validação do palíndromo**: compara o string limpa com sua inversa (`clean[::-1]`).\n- Retorna `True"
+        }
+      ]
+    },
+    {
+      "id": "nanbeige3b_gpu_rx580_dflash2",
+      "mode": "GPU RX580 + DFlash2 (draft-dflash2)",
+      "status": "BOOT_FAILED",
+      "reason": "EXITED_3221226505",
+      "boot_s": 13.68,
+      "log_tail": " clamping to 7\nggml_vulkan: Device memory allocation of size 125829120 failed.\nggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory\n0.09.354.979 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 125829120\n0.09.355.000 W layer_inp_dev_alloc: failed to allocate the layer input device buffer, using host copies\n0.09.355.017 I init: DFlash target features via host copies\n0.09.362.785 W ggml_vulkan: Failed to allocate pinned memory\nggml_vulkan: Device memory allocation of size 1024 failed.\nggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory\n"
+    },
+    {
+      "id": "nanbeige3b_cpu_baseline",
+      "mode": "CPU 8T Baseline (Sem DFlash2)",
+      "status": "COMPLETED",
+      "boot_s": 5.55,
+      "rss_mb": 3044.1,
+      "warm_avg_tg_tps": 3.2,
+      "warm_avg_pp_tps": 19.89,
+      "warm_avg_ttft_s": 4.125,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 4.951,
+          "pp_tps": 16.78,
+          "tg_tps": 3.57,
+          "has_loop": false,
+          "text": "Entendido. Vou te ajudar diretamente e sem rodeir. Primeiro, respira: **tocar em uma mudança de carreira não é fracasso — é um dado de decisão.** Vamos dar um caminho prático para você avaliar o que fazer agora.\n\n---\n\n### 🔍 Fase 1 — Descubra o \"porquê\" (diagnóstico rápido)\nAntes de executar qualquer mudança, precisa-se clarificar o que te fez querer"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 4.234,
+          "pp_tps": 20.49,
+          "tg_tps": 3.82,
+          "has_loop": false,
+          "text": "Entendo o contexto — mas preciso alinhar algo importante antes de responder: **não há base em dados objetivos nem interpretação universal sobre fenômenos \"espirituais\" ligados a atividades como furadeira em parede** (e não vou inventar mitologia ou emoções sobanais). Vou te respondendo com **clareza, bom humor brasileiro e sem sermonas**, respeitando seu tom:\n\n---\n\n🔍 **Primeiro — o que aconteceu na prática?**"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 4.579,
+          "pp_tps": 16.28,
+          "tg_tps": 1.65,
+          "has_loop": false,
+          "text": "**42,857** (com duas casas decimais).\n\n*Observação:* 300 ÷ 7 = 42,857142... → arredondado para **42,857**."
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 3.563,
+          "pp_tps": 22.89,
+          "tg_tps": 4.12,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    clean = \"\".join(ch.lower() for ch in s if ch.isalnum())\n    return clean == clean[::-1]\n```\n\n**Explicação rápida:**\n- `ch.isalnum()` remove espaços, pontuações e caracteres não alfanuméricos.\n- `ch.lower()` converte para minúsculas para ignorar diferenças de maiúsculas/minúsculas.\n- Juntamos os caracteres válidos em uma string `clean` e comparamos com sua inversa (`clean[::-1]`): se coincidem,"
+        }
+      ]
+    },
+    {
+      "id": "nanbeige3b_cpu_dflash2",
+      "mode": "CPU 8T + DFlash2 (draft-dflash2)",
+      "status": "COMPLETED",
+      "boot_s": 5.55,
+      "rss_mb": 3597.3,
+      "warm_avg_tg_tps": 1.66,
+      "warm_avg_pp_tps": 19.25,
+      "warm_avg_ttft_s": 4.436,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 4.358,
+          "pp_tps": 19.07,
+          "tg_tps": 1.34,
+          "has_loop": false,
+          "text": "Entendo a situação — alguém se sentindo precário e sem rumos claros. Como assistente brasileiro direto e humano, vou te dar um caminho **prático, sem enrolação**. Vou te orientar em passos concretos, dividindo o que **você deve fazer agora** vs. o que **priorizar para o futuro**.\n\n---\n\n### 🔍 Primeiro: Diagnóstico rápido (antes de decidir)\nAntes de largar o trabalho, valide em um"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 5.136,
+          "pp_tps": 16.9,
+          "tg_tps": 1.46,
+          "has_loop": false,
+          "text": "Entendido — aqui estão as análises diretas, sem enrolação:\n\n**Paz espiritual?** Sim, em um sentido **simbólico e sensorial**, mas com nuances pra você combinar com o contexto real. Vou separar por parte:\n\n---\n\n🔹 **A \"paz\" que a experiência te leva:**\n- A furadeira no quarto + teste do vizinho pode gerar **conexão, curiosidade e movimento vital**. O ambiente"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 5.028,
+          "pp_tps": 14.89,
+          "tg_tps": 1.72,
+          "has_loop": false,
+          "text": "300 ÷ 7 ≈ **42,857** (com duas casas decimais).\n\nResultado exato em forma de arredondamento: **42,86**."
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 3.145,
+          "pp_tps": 25.96,
+          "tg_tps": 1.8,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    clean = ''.join(c.lower() for c in s if not c.isspace() and not c.isalnum())\n    # Ajuste: para ignorar só espaços/acentos, mantemos apenas letras/números e convertemos para minúsculas.\n    # Se você quer ignorar também símbolos, mantenha o filtro acima; caso contrário, remova `not c.isalnum()`.\n    return clean == clean[::-1]\n```\n\n**Observação sobre a definição de \"ignorar espaços/acentos"
+        }
+      ]
+    }
+  ]
+}
