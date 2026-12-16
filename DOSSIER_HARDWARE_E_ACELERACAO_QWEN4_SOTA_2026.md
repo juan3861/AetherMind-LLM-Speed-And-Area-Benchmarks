@@ -192,3 +192,30 @@ Bateria empírica extra auditando todas as técnicas bare-metal adicionais (`pro
 1. **`T02` (`14.38 t/s`, `8/8` experts completos) permanece o campeão absoluto imbatível em software no `i1-Q2_K`.**
 2. **Cirurgia de Tensores `-ot` na RX 580 (`R5_B5 = 4.48 t/s`) está definitivamente encerrada:** mesmo com 100% da Atenção/SSM/Roteador/SharedExp/Output/KV na VRAM GDDR5 (`256 GB/s`) e `_exps` no Xeon com `--repack`, a ausência de `FP16/BF16/IntDot` no silício Polaris `gfx803` + barreiras WDDM faz o híbrido perder de `3.2x` para o `ik_llama.cpp` em CPU pura (`14.38 t/s`).
 3. **Efeito PL1/Térmico observado em carga contínua longa (`R5_C0`):** rajadas curtas continuaram batendo `16.31 t/s` (`logica_math`), mas gerações longas após >40 min de AVX2 contínuo caíram para `~9–10.5 t/s` — confirmando que o próximo salto real vem de **OS/BIOS (`VBS/HVCI OFF` + `Large Pages` + Undervolt `-50mV`/TBU X99)** ou testar o quant menor **`Huihui i1-IQ2_XXS` (`21.18 GiB`, kernel `IQ2_XXS_R4`)** assim que houver 22 GiB livres no SSD `F:\`.
+
+
+---
+
+## 8. Round 5C — Duelo Direto `i1-IQ2_XXS (IQ2_XXS_R4)` vs `i1-Q2_K (Q2_K_R4)` + Correções Aplicadas no Windows & Launcher (`PROVADO`)
+
+### 8.1 Comparativo Direto (`AboveNormal` + Amostragem PT-BR Limpa `--temp 0.6 --top-p 0.85 --min-p 0.08 --presence-penalty 0.6`)
+
+| Perfil | Quantização & Kernel | TG Warm | Chat PT-BR | Live-Chat | PP Warm | TTFT | Pico TG | Vazamento CJK | Qualidade (`42,86`/Py/0-Loop) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`R5C_4_q2k_12t_ctrl_clean` (Vencedor)** | `i1-Q2_K` (`Q2_K_R4` linear) `12T`, `8/8` experts | **`10.33`** *(14.38 frio)* | `8.73` *(14.00 frio)* | **`8.85`** *(13.51 frio)* | **`77.55`** | **`1.060s`** | **`15.81`** | **`0`** | ✅/✅/✅ |
+| `R5C_2_iq2_xxs_10t_full8` | `i1-IQ2_XXS` (`IQ2_XXS_R4` lookup) `10T`, `8/8` experts | `9.09` | `9.55` | `6.98` | `65.24` | `1.252s` | `10.23` | `0` | ✅/✅/✅ |
+| `R5C_3_iq2_xxs_12t_ser6` | `i1-IQ2_XXS` (`IQ2_XXS_R4`) `12T` + `-ser 6,1` (`6/8`) | `9.00` | `6.95` | `6.39` | `63.94` | `1.373s` | `11.92` | `0` | ✅/✅/✅ |
+| `R5C_1_iq2_xxs_12t_full8` | `i1-IQ2_XXS` (`IQ2_XXS_R4`) `12T`, `8/8` experts | `7.77` | `8.41` | `6.59` | `42.94` | `7.202s` | `9.18` | **`2 ('某些')`** | ✅/✅/✅ |
+
+- **Por que o `i1-Q2_K` derrotou o `i1-IQ2_XXS` mesmo sendo maior:** no Xeon Haswell-EP (sem AVX-512 nem AVX-VNNI), a tabela de lookup não-linear do `IQ2_XXS` consome ciclos extras de ALU AVX2, enquanto o **`Q2_K_R4` linear** desquantiza por bit-shift + FMA saturando a DDR4 com **`+33%` mais TG**, **`+27% a +34%` mais Live-Chat**, **`+81%` mais Prefill** e **zero caracteres chineses**. O `i1-IQ2_XXS` reprovado foi removido, devolvendo **`35.84 GiB` livres** no SSD `F:\`.
+
+### 8.2 Correções Definitivas Aplicadas no Sistema e no Launcher (`PROVADO`)
+1. **Windows OS Turbo Aplicado via UAC (`APLICAR_TURBO_WINDOWS_VBS_OFF_LARGEPAGES.ps1` — entra em vigor no próximo reinício do PC):**
+   - `EnableVirtualizationBasedSecurity = 0` (`PROVADO`)
+   - `HypervisorEnforcedCodeIntegrity Enabled = 0` (`PROVADO`)
+   - `bcdedit /set hypervisorlaunchtype off` (`PROVADO`, exit `0`)
+   - `SeLockMemoryPrivilege = juanp` (`PROVADO` em `secpol_verify.inf` — Large Pages 2MB habilitadas)
+   - Rollback 1-clique preservado em `REVERTER_VBS_HVCI_WINDOWS.ps1`.
+2. **Launcher Definitivo Blindado (`INICIAR_HUIHUI_QWEN4_IK_CLANG_14TPS.cmd`):**
+   - `start "" /abovenormal /b /wait` (elimina a queda para `BelowNormal` que derrubava de `13.11` para `8.53 t/s`!).
+   - `--temp 0.6 --top-p 0.85 --min-p 0.08 --presence-penalty 0.6` (sobrescreve o `temp=1.0` de fábrica do GGUF, eliminando vazamentos de chinês/typos e identidade trocada na WebUI).
