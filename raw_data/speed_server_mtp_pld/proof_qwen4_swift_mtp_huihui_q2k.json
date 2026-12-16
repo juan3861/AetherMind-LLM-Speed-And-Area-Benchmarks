@@ -1,0 +1,169 @@
+{
+  "benchmark": "Qwen4 Swift APEX + Huihui i1-Q2_K",
+  "results": [
+    {
+      "id": "swift_apex_v3_cpu_t10_q4kv",
+      "mode": "Swift APEX V3 CPU 10T (Sem MTP)",
+      "status": "COMPLETED",
+      "boot_s": 40.28,
+      "rss_mb": 2811.9,
+      "warm_avg_tg_tps": 4.76,
+      "warm_avg_pp_tps": 13.11,
+      "warm_avg_ttft_s": 5.973,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 19.954,
+          "pp_tps": 3.97,
+          "tg_tps": 4.82,
+          "has_loop": false,
+          "text": "Primeiro, depende do que tá te fazendo querer sair. É tédio? Falta de crescimento? Chefia insuportável? Remuneração ruim? Porque a resposta muda bastante conforme o motivo.\n\nSe eu estivesse no seu lugar, faria basicamente isso: **não pede demissão antes de ter um plano B ou um caminho minimamente claro.** Hoje dá pra conseguir entrevista fácil remoto pra vagas em qualquer lugar do Brasil, então não precisa largar tudo pra procurar. Manda currículo, faz processo, vê se aparece algo melhor — e aí você decide se vale a"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 5.841,
+          "pp_tps": 13.61,
+          "tg_tps": 6.21,
+          "has_loop": false,
+          "text": "6h de domingo é quase jejum pra furadeira, hein. O cara tem pressa ou é só satisfação mesmo?\n\nSe aguentou mais de 5 minutos de silêncio antes de acordar, o mérito é seu. De resto, é reclamam ou se acostumam — e no seu caso, apparently os dois."
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 5.477,
+          "pp_tps": 13.59,
+          "tg_tps": 3.86,
+          "has_loop": false,
+          "text": "**42,86**"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 6.602,
+          "pp_tps": 12.13,
+          "tg_tps": 4.21,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    s = ''.join(c.lower() for c in s if c.isalnum())\n    return s == s[::-1]\n```\n\nRemove tudo que não é letra/número, normaliza para minúsculas e compara com a string invertida."
+        }
+      ]
+    },
+    {
+      "id": "swift_apex_v3_cpu_t10_mtp_n2",
+      "mode": "Swift APEX V3 CPU 10T + Strata MTP (n=2)",
+      "status": "BOOT_FAILED",
+      "reason": "EXITED_1",
+      "boot_s": 25.87,
+      "log_tail": "3B-Q4_0.gguf'\n0.21.783.684 E llama_model_load: error loading model: check_tensor_dims: tensor 'token_embd.weight' not found\n0.21.783.769 E llama_model_load_from_file_impl: failed to load model\n0.21.783.774 E common_speculative_init_result: failed to load draft model, 'F:\\data\\models\\qwen4\\Strata_mtp-Swift-Qwen4-35B-A3B-Q4_0.gguf'\n0.21.783.778 E srv    load_model: failed to load draft model, 'F:\\data\\models\\qwen4\\Strata_mtp-Swift-Qwen4-35B-A3B-Q4_0.gguf'\n0.21.784.924 I srv    operator(): operator(): cleaning up before exit...\n0.21.789.125 E srv  server_run_i: exiting due to model loading error\n"
+    },
+    {
+      "id": "huihui_qwen4_i1_q2k_cpu_t8",
+      "mode": "Huihui Qwen4 i1-Q2_K CPU 8T",
+      "status": "COMPLETED",
+      "boot_s": 18.97,
+      "rss_mb": 2997.7,
+      "warm_avg_tg_tps": 6.28,
+      "warm_avg_pp_tps": 19.29,
+      "warm_avg_ttft_s": 4.12,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 3.863,
+          "pp_tps": 20.53,
+          "tg_tps": 6.57,
+          "has_loop": false,
+          "text": "Cara, essa sensação de \"pé atrás\" quase sempre tem um motivo concreto por trás. A pergunta que eu me faria antes de qualquer coisa: o que exatamente te assusta? É medo de perder dinheiro? Medro de não conseguir outro trampo? Ou é algo mais intuitivo, tipo \"não tô crescendo aí\"?\n\nSe for dinheiro, vale fazer a conta fria: quanto tá custando o aluguel, quanto você consegue bancar sem entrar no vermelho por 3 meses, 6 meses. Se tem reserva e a rede não é uma rede furada, aí já é"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 3.475,
+          "pp_tps": 23.02,
+          "tg_tps": 7.11,
+          "has_loop": false,
+          "text": "Haha, 6h num domingo é o horário sagrado pra isso — todo mundo dormindo e o vizinho decidindo se fura ou parafusa. Aquela paz espiritual que só a furadeira consegue providing. Se ele não parar em 10 minutos, já vale usar o silêncio como meditação e respirar fundo."
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 4.211,
+          "pp_tps": 17.71,
+          "tg_tps": 5.52,
+          "has_loop": false,
+          "text": "428,57"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 4.674,
+          "pp_tps": 17.13,
+          "tg_tps": 6.22,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    s = ''.join(c for c in s if c.isalnum()).lower()\n    return s == s[::-1]\n```\n\nA função remove tudo que não é alfanumérico, normaliza para minúsculas e verifica se a string é igual ao reverso. Simples e direta."
+        }
+      ]
+    },
+    {
+      "id": "huihui_qwen4_i1_q2k_cpu_t10_q4kv",
+      "mode": "Huihui Qwen4 i1-Q2_K CPU 10T (KV q4_0)",
+      "status": "COMPLETED",
+      "boot_s": 13.26,
+      "rss_mb": 2997.0,
+      "warm_avg_tg_tps": 7.19,
+      "warm_avg_pp_tps": 31.47,
+      "warm_avg_ttft_s": 2.502,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 3.622,
+          "pp_tps": 21.84,
+          "tg_tps": 7.17,
+          "has_loop": false,
+          "text": "Depende muito do que tá te fazendo querer sair — e é isso que eu preciso entender melhor pra te ajudar de verdade.\n\nSe a questão é o ambiente, o chefão ou o clima lá, sair pode ser tranquilo porque é coisa que você controla em qualquer lugar. Agora se é grana apertada ou teu medo é de \"e se eu não consigo?\", aí vale ter mais cautela e planejar melhor a saída.\n\nO que tá te incomodando exatamente? Porque a resposta muda bastante conforme o motivo."
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 2.493,
+          "pp_tps": 32.24,
+          "tg_tps": 6.97,
+          "has_loop": false,
+          "text": "Haha, \"paz espiritual\" é o que não falta. Domingo às 6h com furadeira no ouvido é tipo meditação forçada — só que com raiva. pelo menos você acordou inspirado, né? Kkkk"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 2.445,
+          "pp_tps": 30.94,
+          "tg_tps": 7.47,
+          "has_loop": false,
+          "text": "428,57"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 2.568,
+          "pp_tps": 31.22,
+          "tg_tps": 7.13,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    t = \"\"\n    for c in s:\n        if c.isalpha():\n            t += c.lower()\n    return t == t[::-1]\n```\n\nEssa função remove tudo que não é letra, normaliza para minúsculas e verifica se a string resultante é palíndromo."
+        }
+      ]
+    }
+  ]
+}
