@@ -165,3 +165,30 @@ set PATH=F:\tools\ik_llama_clang_build\bin;F:\tools\llvm-mingw-20260922-ucrt-x86
   -dple -rtr -mqkv -muge -rcache ^
   -fa on -ctk q4_0 -ctv q4_0 -ictk q8_0
 ```
+
+
+---
+
+## 7. Round 5 — "Teto do Silício" (`-gr`, `-ser 6/5/4`, `ngram-simple` e Cirurgia de Tensores `-ot` na RX 580) (`PROVADO`)
+
+Bateria empírica extra auditando todas as técnicas bare-metal adicionais (`proof_qwen4_round5_consolidated.json`):
+
+| Perfil Round 5 | Motor & Configuração | TG Warm | Chat PT-BR | Live-Chat | PP Warm | TTFT | Pico TG | Qualidade (`42,86`/Py/0-Loop) | TDR |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`T02` (Campeão Invicto)** | `ik_llama.cpp` Clang 23 `12T 0x5555550`, `8/8` experts, sem `-gr` | **`14.38`** | **`13.82`** *(14.00)* | **`13.51`** | **`82.49`** | **`0.991s`** | `16.30` | ✅/✅/✅ | `0` |
+| `R5_A2_12t_gr_ser6` | `ik_llama.cpp` Clang 23 `12T + -gr + -ser 6,1` (`6/8` experts) | `13.84` | `13.46` | `13.19` | `79.88` | `1.029s` | **`16.36`** | ✅/✅/✅ | `0` |
+| `R5_A3_12t_gr_ser5` | `ik_llama.cpp` Clang 23 `12T + -gr + -ser 5,1` (`5/8` experts) | `13.82` | `13.08` | `13.05` | `78.16` | `1.047s` | `16.13` | ✅/✅/✅ | `0` |
+| `R5_A4_12t_gr_ngram` | `ik_llama.cpp` Clang 23 `12T + -gr + --spec-type ngram-simple` (`0%` acc) | `13.72` | `13.00` | `13.14` | `81.06` | `1.007s` | `15.72` | ✅/✅/✅ | `0` |
+| `R5_A1_12t_gr_full8` | `ik_llama.cpp` Clang 23 `12T + -gr` (`8/8` experts) | `13.27` | `12.92` | `12.96` | `74.92` | `1.101s` | `13.95` | ✅/✅/✅ | `0` |
+| `R5_C0a_q2k_12t_ser6_nogr` | `ik_llama.cpp` Clang 23 `12T` sem `-gr` + `-ser 6,1` *(sob aquecimento prolongado)* | `10.63` | `8.48` | `9.05` | `79.77` | `1.027s` | `16.31` | ✅/✅/✅ | `0` |
+| `R5_C0c_q2k_12t_ser4_nogr` | `ik_llama.cpp` Clang 23 `12T` sem `-gr` + `-ser 4,1` (`4/8` experts) | `10.52` | `10.05` | `10.59` | `77.44` | `1.057s` | `11.41` | ✅/✅/✅ | `0` |
+| `R5_C0b_q2k_12t_ser5_nogr` | `ik_llama.cpp` Clang 23 `12T` sem `-gr` + `-ser 5,1` (`5/8` experts) | `9.95` | `8.41` | `8.39` | `77.03` | `1.316s` | `15.04` | ✅/✅/✅ | `0` |
+| `R5_B5_b13132_ot_asi_attn_gpu_exps_cpu` | `b13132 + RX 580` **Cirurgia ASI `-ot`** (Atenção/SSM/Roteador/SharedExp/Output/KV=`Vulkan0`, `_exps`/PLE=`CPU --repack`) | `4.48` | `4.45` | `4.41` | `10.91` | `7.413s` | `4.59` | ✅/✅/✅ | `0` |
+| `R5_B6_b13132_ot_asi_nkvo` | `b13132 + RX 580` Cirurgia ASI + `-nkvo` (KV em CPU) | `2.69` | `2.69` | — | `8.46` | `9.371s` | `2.69` | Early-stop | `0` |
+| `R5_B4_b13132_ot_output_only` | `b13132 + RX 580` 1-Hop isolado `output.weight=Vulkan0`, resto CPU | `2.57` | `2.57` | — | `6.30` | `12.578s` | `2.57` | Early-stop | `0` |
+| `R5_B1` / `R5_B2` / `R5_B3` | `ik_llama.cpp` Clang 23 + Vulkan (`-ot`) | `0.0` / `BOOT_FAILED` | — | — | — | — | — | Bloqueado no backend Vulkan do `ik_llama.cpp` (`ggml-vulkan.cpp:7060` e `ggml-backend.cpp:1723` — ops Qwen4 não suportadas em Vulkan) | `0` |
+
+**Conclusão Definitiva do Round 5:**
+1. **`T02` (`14.38 t/s`, `8/8` experts completos) permanece o campeão absoluto imbatível em software no `i1-Q2_K`.**
+2. **Cirurgia de Tensores `-ot` na RX 580 (`R5_B5 = 4.48 t/s`) está definitivamente encerrada:** mesmo com 100% da Atenção/SSM/Roteador/SharedExp/Output/KV na VRAM GDDR5 (`256 GB/s`) e `_exps` no Xeon com `--repack`, a ausência de `FP16/BF16/IntDot` no silício Polaris `gfx803` + barreiras WDDM faz o híbrido perder de `3.2x` para o `ik_llama.cpp` em CPU pura (`14.38 t/s`).
+3. **Efeito PL1/Térmico observado em carga contínua longa (`R5_C0`):** rajadas curtas continuaram batendo `16.31 t/s` (`logica_math`), mas gerações longas após >40 min de AVX2 contínuo caíram para `~9–10.5 t/s` — confirmando que o próximo salto real vem de **OS/BIOS (`VBS/HVCI OFF` + `Large Pages` + Undervolt `-50mV`/TBU X99)** ou testar o quant menor **`Huihui i1-IQ2_XXS` (`21.18 GiB`, kernel `IQ2_XXS_R4`)** assim que houver 22 GiB livres no SSD `F:\`.
