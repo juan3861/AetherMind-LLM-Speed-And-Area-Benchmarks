@@ -15,6 +15,6 @@ set PATH=F:\tools\ik_llama_clang_build\bin;F:\tools\llvm-mingw-20260922-ucrt-x86
   --host 127.0.0.1 --port 5001 ^
   -t 12 -tb 20 -cm 0x5555550 ^
   -c 4096 -cb -np 1 -b 512 -ub 256 --cache-ram 0 ^
-  --jinja --reasoning off --reasoning-effort none --reasoning-budget 0 ^
+  --jinja --reasoning off --reasoning-budget 0 ^
   -dple -rtr -mqkv -muge -rcache ^
   -fa on -ctk q4_0 -ctv q4_0 -ictk q8_0
