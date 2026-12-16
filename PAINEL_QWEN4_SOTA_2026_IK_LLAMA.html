@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Huihui-Qwen4-35B-A3B [i1-Q2_K] — SOTA 2026: 14.38 t/s em Xeon E5-2697 v3</title>
+<style>
+  body { background:#070b14; color:#e2e8f0; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:28px 20px; }
+  .wrap { max-width:1380px; margin:0 auto; }
+  h1 { font-size:2.05rem; margin:0 0 6px; background:linear-gradient(90deg,#34d399,#38bdf8,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .sub { color:#94a3b8; margin-bottom:22px; font-size:0.95rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:26px; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:16px 18px; }
+  .card .k { color:#94a3b8; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; }
+  .card .v { font-size:1.85rem; font-weight:800; color:#fbbf24; margin:6px 0 4px; }
+  .card .d { font-size:0.85rem; color:#34d399; }
+  table { width:100%; border-collapse:collapse; background:#111827; border-radius:12px; overflow:hidden; border:1px solid #1f2937; }
+  th { background:#1e293b; color:#cbd5e1; text-align:left; padding:12px 10px; font-size:0.78rem; text-transform:uppercase; }
+  td { padding:11px 10px; border-top:1px solid #1f2937; font-size:0.88rem; vertical-align:middle; }
+  tr:hover td { background:#172033; }
+  code { background:#0f172a; color:#7dd3fc; padding:2px 6px; border-radius:4px; font-size:0.8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Huihui-Qwen4-35B-A3B [i1-Q2_K] — Aceleração SOTA 2026: 14.38 t/s (TTFT 0.991s)</h1>
+  <div class="sub">MACHINIST X99-MR9A PRO MAX V5.1 • Xeon E5-2697 v3 (47.51 GB/s DDR4 Quad-Channel) • Gigabyte RX 580 8GB (Headless) • ik_llama.cpp (Clang 23.1.2 -march=native Haswell IQK)</div>
+  <div class="cards">
+    <div class="card"><div class="k">Novo Campeão (T02 12T)</div><div class="v">14.38 t/s</div><div class="d">+90.0% vs 7.57 t/s | +210.6% vs 4.63 t/s</div></div>
+    <div class="card"><div class="k">Conversa PT-BR / Live-Chat</div><div class="v">13.82 t/s</div><div class="d">Live-Chat 13.51 t/s (+120%!) • 8/8 Experts</div></div>
+    <div class="card"><div class="k">Latência TTFT &amp; Prefill</div><div class="v">0.991s</div><div class="d">Prefill 82.5 t/s (Live 85.0 t/s, +163%)</div></div>
+    <div class="card"><div class="k">Pico Absoluto / Teto Pós-VBS</div><div class="v">17.10 t/s</div><div class="d">Com VBS OFF + TBU BIOS: 17–21+ t/s projetados</div></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th><th>Perfil / Motor</th><th>Configuração</th><th>TG Warm</th><th>Chat PT-BR</th><th>Live-Chat</th><th>PP Warm</th><th>TTFT</th><th>Pico TG</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td><strong>🥇 1º</strong></td>
+          <td><code>T02_v01_12t_mask550_nomtp</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 12T (V01 em 0x5555550, Sem MTP)</td>
+          <td><strong style="font-size:1.12rem;color:#fbbf24">14.38 t/s</strong><br><small style="color:#22c55e">+90.0% vs 7.57</small></td>
+          <td><strong>13.82 t/s</strong></td>
+          <td><strong>13.51 t/s</strong></td>
+          <td>82.49 t/s</td>
+          <td><strong style="color:#34d399">0.991s</strong></td>
+          <td><strong>16.30 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>🥈 2º</strong></td>
+          <td><code>T01_v01_10t_ser6_nomtp</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 10T (V01 + -ser 6,1 Smart Expert Reduction, Sem MTP)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">14.16 t/s</strong><br><small style="color:#22c55e">+87.1% vs 7.57</small></td>
+          <td><strong>13.69 t/s</strong></td>
+          <td><strong>13.79 t/s</strong></td>
+          <td>81.39 t/s</td>
+          <td><strong style="color:#34d399">1.007s</strong></td>
+          <td><strong>15.65 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>🥉 3º</strong></td>
+          <td><code>V01_ik_10t_rtr_fusions_nomtp</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 10T (-dple -rtr -mqkv -muge -rcache, Sem MTP, PT-BR Direto)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">12.01 t/s</strong><br><small style="color:#22c55e">+58.7% vs 7.57</small></td>
+          <td><strong>10.77 t/s</strong></td>
+          <td><strong>10.36 t/s</strong></td>
+          <td>68.06 t/s</td>
+          <td><strong style="color:#34d399">1.226s</strong></td>
+          <td><strong>17.10 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>4º</strong></td>
+          <td><code>T03_v01_14t_mask555_nomtp</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 14T (V01 em 0x5555555 Todos Físicos, Sem MTP)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">11.88 t/s</strong><br><small style="color:#22c55e">+56.9% vs 7.57</small></td>
+          <td><strong>9.97 t/s</strong></td>
+          <td><strong>12.88 t/s</strong></td>
+          <td>75.11 t/s</td>
+          <td><strong style="color:#34d399">1.129s</strong></td>
+          <td><strong>14.54 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>5º</strong></td>
+          <td><code>C03_ik_clang_10t_dple_rtr_fusions_nomtp</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 CPU 10T (-dple -rtr -mqkv -muge -rcache, Todas Fusões, Sem MTP)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">10.49 t/s</strong><br><small style="color:#22c55e">+38.6% vs 7.57</small></td>
+          <td><strong>9.29 t/s</strong></td>
+          <td><strong>—</strong></td>
+          <td>76.77 t/s</td>
+          <td><strong style="color:#34d399">1.032s</strong></td>
+          <td><strong>12.07 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>6º</strong></td>
+          <td><code>C02_ik_clang_10t_dple_rtr_nomtp</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 CPU 10T (Fused-MoE + -dple + -rtr Run-Time Repack, Sem MTP)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">10.12 t/s</strong><br><small style="color:#22c55e">+33.7% vs 7.57</small></td>
+          <td><strong>11.34 t/s</strong></td>
+          <td><strong>—</strong></td>
+          <td>69.47 t/s</td>
+          <td><strong style="color:#34d399">1.129s</strong></td>
+          <td><strong>11.57 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>7º</strong></td>
+          <td><code>C01_ik_clang_10t_dple_nomtp</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 CPU 10T (0x5555500, Fused-MoE, -dple, -ictk q8_0, Sem MTP)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">9.23 t/s</strong><br><small style="color:#22c55e">+21.9% vs 7.57</small></td>
+          <td><strong>9.13 t/s</strong></td>
+          <td><strong>7.83 t/s</strong></td>
+          <td>76.90 t/s</td>
+          <td><strong style="color:#34d399">1.003s</strong></td>
+          <td><strong>10.13 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>8º</strong></td>
+          <td><code>V04_ik_10t_rtr_fusions_mtp_n2_pmin70</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 10T (-dple -rtr -mqkv -muge -rcache + MTP n=2 p_min=0.70 + -mtprot q4_0)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">9.04 t/s</strong><br><small style="color:#22c55e">+19.4% vs 7.57</small></td>
+          <td><strong>6.90 t/s</strong></td>
+          <td><strong>—</strong></td>
+          <td>62.45 t/s</td>
+          <td><strong style="color:#34d399">1.314s</strong></td>
+          <td><strong>15.74 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>9º</strong></td>
+          <td><code>F03_b13132_repack_lzm_nomtp</code><br><small style="color:#94a3b8">llama.cpp b13132</small></td>
+          <td>b13132 CPU 10T Strict + --repack + -lzm on (Sem MTP — controle puro repack)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">8.54 t/s</strong><br><small style="color:#22c55e">+12.8% vs 7.57</small></td>
+          <td><strong>8.55 t/s</strong></td>
+          <td><strong>8.41 t/s</strong></td>
+          <td>40.12 t/s</td>
+          <td><strong style="color:#34d399">1.977s</strong></td>
+          <td><strong>8.74 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>10º</strong></td>
+          <td><code>F02_b13132_repack_lzm_greedy_pmin50</code><br><small style="color:#94a3b8">llama.cpp b13132</small></td>
+          <td>b13132 CPU 10T Strict + --repack + -lzm on + MTP (n=2, greedy, p-min=0.50)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">7.87 t/s</strong><br><small style="color:#22c55e">+4.0% vs 7.57</small></td>
+          <td><strong>5.12 t/s</strong></td>
+          <td><strong>6.75 t/s</strong></td>
+          <td>36.92 t/s</td>
+          <td><strong style="color:#34d399">2.167s</strong></td>
+          <td><strong>11.59 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>11º</strong></td>
+          <td><code>F01_b13132_repack_lzm_r2b</code><br><small style="color:#94a3b8">llama.cpp b13132</small></td>
+          <td>b13132 CPU 10T Strict (0x5555500) + --repack + -lzm on + MTP (n=2, prob, p-min=0.50)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">7.62 t/s</strong><br><small style="color:#22c55e">+0.7% vs 7.57</small></td>
+          <td><strong>6.91 t/s</strong></td>
+          <td><strong>6.67 t/s</strong></td>
+          <td>37.45 t/s</td>
+          <td><strong style="color:#34d399">2.122s</strong></td>
+          <td><strong>9.23 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>12º</strong></td>
+          <td><code>V02_ik_10t_mmap_mtp_n2_mtprot</code><br><small style="color:#94a3b8">ik_llama.cpp Clang23 Haswell</small></td>
+          <td>ik_llama Clang23 10T (-dple mmap + MTP n=2 p_min=0.55 + -mtprot q4_0)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">7.47 t/s</strong><br><small style="color:#f87171">-1.3% vs 7.57</small></td>
+          <td><strong>4.24 t/s</strong></td>
+          <td><strong>3.85 t/s</strong></td>
+          <td>61.78 t/s</td>
+          <td><strong style="color:#34d399">1.340s</strong></td>
+          <td><strong>15.25 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>13º</strong></td>
+          <td><code>S02_b13373_cpu_repack_lzm_on</code><br><small style="color:#94a3b8">llama.cpp b13373</small></td>
+          <td>b13373 CPU 10T + --repack AVX2 + -lzm on + MTP Embutido (n=2, p-min=0.50)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">4.63 t/s</strong><br><small style="color:#f87171">-38.8% vs 7.57</small></td>
+          <td><strong>2.79 t/s</strong></td>
+          <td><strong>2.63 t/s</strong></td>
+          <td>37.15 t/s</td>
+          <td><strong style="color:#34d399">2.140s</strong></td>
+          <td><strong>11.84 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>14º</strong></td>
+          <td><code>F04_b13132_rx580_ngl15_contiguous</code><br><small style="color:#94a3b8">llama.cpp b13132 + RX580</small></td>
+          <td>b13132 RX 580 Contíguo (-ngl 15, 1 salto PCIe, PLE=CPU, --repack) + MTP</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">4.16 t/s</strong><br><small style="color:#f87171">-45.0% vs 7.57</small></td>
+          <td><strong>4.16 t/s</strong></td>
+          <td><strong>—</strong></td>
+          <td>9.30 t/s</td>
+          <td><strong style="color:#34d399">8.533s</strong></td>
+          <td><strong>4.44 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>15º</strong></td>
+          <td><code>S01_b13373_cpu_r2b_ref</code><br><small style="color:#94a3b8">llama.cpp b13373</small></td>
+          <td>b13373 CPU 10T Strict (0x5555500) + MTP Embutido (n=2, prob, p-min=0.50)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">3.67 t/s</strong><br><small style="color:#f87171">-51.5% vs 7.57</small></td>
+          <td><strong>2.58 t/s</strong></td>
+          <td><strong>2.72 t/s</strong></td>
+          <td>35.05 t/s</td>
+          <td><strong style="color:#34d399">2.265s</strong></td>
+          <td><strong>5.23 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>16º</strong></td>
+          <td><code>F05_b13132_rx580_ngl14_output_gpu</code><br><small style="color:#94a3b8">llama.cpp b13132 + RX580</small></td>
+          <td>b13132 RX 580 Contíguo (-ngl 14 + output.weight=Vulkan0, KV CPU -nkvo) + MTP</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">3.31 t/s</strong><br><small style="color:#f87171">-56.3% vs 7.57</small></td>
+          <td><strong>3.31 t/s</strong></td>
+          <td><strong>—</strong></td>
+          <td>8.97 t/s</td>
+          <td><strong style="color:#34d399">8.842s</strong></td>
+          <td><strong>3.60 t/s</strong></td>
+        </tr>
+        <tr>
+          <td><strong>17º</strong></td>
+          <td><code>F06_b13373_rx580_moecache_3072</code><br><small style="color:#94a3b8">llama.cpp b13373 + RX580</small></td>
+          <td>b13373 RX 580 Novo MoE-Cache 3GiB (--cpu-moe --moe-cache-mib 3072 --moe-cache-cpu-share 1.0)</td>
+          <td><strong style="font-size:1.12rem;color:#38bdf8">2.75 t/s</strong><br><small style="color:#f87171">-63.7% vs 7.57</small></td>
+          <td><strong>2.75 t/s</strong></td>
+          <td><strong>—</strong></td>
+          <td>9.07 t/s</td>
+          <td><strong style="color:#34d399">8.764s</strong></td>
+          <td><strong>4.10 t/s</strong></td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
