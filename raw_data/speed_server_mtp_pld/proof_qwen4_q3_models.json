@@ -1,0 +1,213 @@
+{
+  "benchmark": "Qwen4-35B-A3B Q3 / IQ3",
+  "results": [
+    {
+      "id": "huihui_qwen4_q3_k_s__cpu_t10_q4kv",
+      "mode": "Huihui-Qwen4-35B-A3B-abliterated [Q3_K_S] CPU 10T (KV q4_0)",
+      "status": "COMPLETED",
+      "boot_s": 41.96,
+      "rss_mb": 3077.7,
+      "warm_avg_tg_tps": 5.07,
+      "warm_avg_pp_tps": 13.03,
+      "warm_avg_ttft_s": 6.098,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 47.86,
+          "pp_tps": 1.77,
+          "tg_tps": 3.52,
+          "has_loop": false,
+          "text": "Depende muito do que tá te incomodando aí. Se for algo específico — tipo salário, chefia, falta de propósito — vale tentar resolver isso antes de cortar o cordão. Mas se já é algo enraizado e a ideia nova tá madura (oferta concreta, projeto, plano), aí segurar demais pode só ser medo mesmo.\n\nA pergunta que eu me faria: tem algo na tua situação atual que muda em 3-6 meses? Se a resposta é não, fica difícil enxergar motivo pra esperar.\n\nMe conta mais sobre o que tá ro"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 5.223,
+          "pp_tps": 15.25,
+          "tg_tps": 6.71,
+          "has_loop": false,
+          "text": "Hah, paz espiritual é uma palavra... o vizinho apparently não dormiu nenhuma semana passada e agora quer compensar em cima de você. Se ele furou a parede, o mérito é dele; se furou sua paciência, o BO é outro."
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 5.796,
+          "pp_tps": 12.85,
+          "tg_tps": 3.85,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 7.276,
+          "pp_tps": 11.0,
+          "tg_tps": 4.65,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    t = ''.join(c.lower() for c in s if c.isalnum())\n    return t == t[::-1]\n```\n\nUso rápido:\n\n```python\nprint(is_pal(\"Arara\"))        # True\nprint(is_pal(\"A base do teto ou da base a\"))  # True\nprint(is_pal(\"Python\"))       # False\n```"
+        }
+      ]
+    },
+    {
+      "id": "huihui_qwen4_q3_k_s__cpu_t8_asym",
+      "mode": "Huihui-Qwen4-35B-A3B-abliterated [Q3_K_S] CPU 8T (KV q8/f16)",
+      "status": "COMPLETED",
+      "boot_s": 31.01,
+      "rss_mb": 3123.3,
+      "warm_avg_tg_tps": 4.59,
+      "warm_avg_pp_tps": 13.22,
+      "warm_avg_ttft_s": 5.966,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 23.271,
+          "pp_tps": 3.4,
+          "tg_tps": 4.53,
+          "has_loop": false,
+          "text": "Cara, depende muito do que tá te incomodando. Se é a empresa, o clima, a galera — às vezes vale conversar com teu gestor antes de pular. Se é falta de crescimento ou salário baixo, aí você já sabe que a saída não muda sozinho.\n\nAntes de qualquer coisa: tem quanto tempo de essa insatisfação? Se é algo pontual (tá passando por algo específico agora), espera. Se é algo que te incomoda há meses e você já tentou resolver internamente, aí talvez esteja na hora.\n\nE o mais importante: tem"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 6.014,
+          "pp_tps": 13.38,
+          "tg_tps": 5.84,
+          "has_loop": false,
+          "text": "Rindo de verdade aqui. Nada como domingo de manhã pra meditar o som de uma gurgulheta elétrica atravessando a parede kkkk. A \"paz espiritual\" justo às 6h da manhã do domingo é ironia pura.\n\nForam poucos minutos ou virou um evento de todo o dia?"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 5.226,
+          "pp_tps": 14.27,
+          "tg_tps": 3.68,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 6.659,
+          "pp_tps": 12.02,
+          "tg_tps": 4.26,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalpha())\n    return cleaned == cleaned[::-1]\n```"
+        }
+      ]
+    },
+    {
+      "id": "qwen4_qat_i1_iq3xxs__cpu_t10_q4kv",
+      "mode": "Qwen4-35B-A3B-Q4_0-QAT [i1-IQ3_XXS] CPU 10T (KV q4_0)",
+      "status": "COMPLETED",
+      "boot_s": 50.2,
+      "rss_mb": 2944.8,
+      "warm_avg_tg_tps": 4.56,
+      "warm_avg_pp_tps": 18.13,
+      "warm_avg_ttft_s": 4.32,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 6.593,
+          "pp_tps": 12.03,
+          "tg_tps": 3.44,
+          "has_loop": false,
+          "text": "Cara, depende muito de pra onde você tá querendo ir. Se já tem outra coisa confirmada — proposta aceita, algo concreto — aí é tranquilo, só organiza a saída com calma.\n\nSe é só insatisfação mesmo, sem nada pronto... eu pensaria bem antes. Mercado tá tricky pra quem quer trocar sem ter outro lugar pra cair. Dar um jeito de garantir o próximo antes de soltar o atual é o caminho mais seguro, mesmo que seja ficando mais um tempinho sofrendo ali.\n\nO que te faz querer sair? Se compartilha, talvez dê pra pensar"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 4.22,
+          "pp_tps": 18.92,
+          "tg_tps": 4.87,
+          "has_loop": false,
+          "text": "Pois é, domingo às 6h com furadeira é praticamente uma tortura medieval disfarçada de \"obrinha rápida só um buraco aqui ó\". Se ele já começou, provavelmente vai furar até a alma e parar só quando o vizinho de baixo reclamar.\n\nSe ainda tá acontecendo, vale dar uma passada lá e pedir pra ele pelo menos esperar as 9h — ou perguntar com gentileza se dá pra trocar em outro horário. Às vezes a pessoa nem sabe que tá te acordando. E se nada resolver, sirene de emergência"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 4.209,
+          "pp_tps": 17.81,
+          "tg_tps": 4.88,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 4.532,
+          "pp_tps": 17.67,
+          "tg_tps": 3.94,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalpha())\n    return cleaned == cleaned[::-1]\n```\n\nRemove tudo que não é letra, normaliza para minúsculas e compara com a inversa. Acentos como \"á\" e \"ã\" já são tratados pelo `lower()` — se quiser ignorá-los também (ex: \"São\" vs \"sao\"), adicione `import unicodedata` e filtre com `unicodedata.normalize('NFD', c)` removendo a combinação `'Combining'`. Mas para a maioria dos casos, a versão acima já resolve."
+        }
+      ]
+    },
+    {
+      "id": "qwen4_qat_i1_iq3xxs__cpu_t8_asym",
+      "mode": "Qwen4-35B-A3B-Q4_0-QAT [i1-IQ3_XXS] CPU 8T (KV q8/f16)",
+      "status": "COMPLETED",
+      "boot_s": 6.04,
+      "rss_mb": 2940.0,
+      "warm_avg_tg_tps": 4.55,
+      "warm_avg_pp_tps": 21.07,
+      "warm_avg_ttft_s": 3.738,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 4.399,
+          "pp_tps": 17.98,
+          "tg_tps": 4.79,
+          "has_loop": false,
+          "text": "Depende muito do que tá te fazendo querer sair. Se for só insatisfação com o ambiente ou chefia, dá pra resolver por dentro antes de dar um passo arriscado. Agora se for falta de perspectiva real — salário que não fecha, sem crescimento, área que não te completa — aí tem motivo pra sair.\n\nO que eu faria no seu lugar: antes de pedir demissão, já ia sondando o mercado discretamente. Atualizando LinkedIn, falando com gente da área, vendo o que existe lá fora. Assim você sai de fininho se der certo,"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 3.624,
+          "pp_tps": 22.03,
+          "tg_tps": 4.7,
+          "has_loop": false,
+          "text": "Sei como é... esse tal de \"domínio do horário comercial\" que o pessoal tem quando a gente menos precisa dele. Às vezes nem é maldade, é só o vizinho achando que \"até as 7h tá liberado\". Só que 6h num domingo não é dia útil pra ninguém, amigo.\n\nDá pra falar com ele ou prefere deixar quieto?"
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 3.45,
+          "pp_tps": 21.83,
+          "tg_tps": 5.56,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 4.139,
+          "pp_tps": 19.35,
+          "tg_tps": 3.38,
+          "has_loop": false,
+          "text": "```python\ndef is_pal(s):\n    import unicodedata\n    cleaned = ''.join(c.lower() for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')\n    cleaned = ''.join(c for c in cleaned if c.isalnum())\n    return cleaned == cleaned[::-1]\n```\n\nA função remove acentos via decomposição NFD (descartando os marcadores combinantes), mantém só caracteres alfanuméricos e compara com a versão invertida."
+        }
+      ]
+    }
+  ]
+}
