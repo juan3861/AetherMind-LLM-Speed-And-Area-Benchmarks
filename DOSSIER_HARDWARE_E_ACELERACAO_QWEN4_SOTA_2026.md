@@ -219,3 +219,26 @@ Bateria empírica extra auditando todas as técnicas bare-metal adicionais (`pro
 2. **Launcher Definitivo Blindado (`INICIAR_HUIHUI_QWEN4_IK_CLANG_14TPS.cmd`):**
    - `start "" /abovenormal /b /wait` (elimina a queda para `BelowNormal` que derrubava de `13.11` para `8.53 t/s`!).
    - `--temp 0.6 --top-p 0.85 --min-p 0.08 --presence-penalty 0.6` (sobrescreve o `temp=1.0` de fábrica do GGUF, eliminando vazamentos de chinês/typos e identidade trocada na WebUI).
+
+
+---
+
+## 9. Round 6 — "Cirurgia Nuclear de Silício": `BF16 -> Q6_0_R4` + `ik_llama.cpp 7b101f5` Clang 23 `ThinLTO` + Patch Nativo Windows Large Pages (`PROVADO`)
+
+### 9.1 Descobertas Forenses Aplicadas no Código-Fonte e no GGUF
+1. **`685,56 MiB / token` (`31,9%` de TODO o tráfego DDR4) estavam em `BF16` cru não-quantizado e não-repacotado:** no `Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf`, `166` tensores de *Hyper-Connections* (`hc_attn_down_inject`, `hc_ffn_down_inject`, `hc_attn_up`, `hc_ffn_up`) + `indexer` eram lidos inteiros a cada token em `BF16` 16-bit (sem aceleração de hardware no Haswell). Criamos o hook cirúrgico `IK_ONLY_QUANTIZE_FLOAT=1` em `src/llama-quantize.cpp` e convertemos **somente esses `BF16`** direto para **`Q6_0_R4`** (`6,50 bpw`, 4-row AVX2 interleaved, preservando `ssm_beta_alpha` em `BF16` e todos os `Q2_K`/`Q3_K`/`Q4_K`/`Q6_K`/`PLE` 100% bit-idênticos), economizando **`-418,4 MiB / token`** (`-19,5%` do tráfego DDR4) e **`-405 MB` de RAM**.
+2. **Patch Nativo de Hardware Large Pages (`2 MiB`) no Windows (`ggml/src/ggml-backend.cpp`):** o `ik_llama.cpp` upstream chamava apenas `malloc()` (4 KB) no Windows e ignorava `SeLockMemoryPrivilege`. Injetamos `VirtualAlloc(..., MEM_LARGE_PAGES)` com fallback automático seguro para `malloc()` para buffers `>= 64 MiB` — pronto para ativar automaticamente assim que o PC for reiniciado.
+3. **Atualização `ik_llama.cpp 7b101f5` + Compilação Clang 23 `ThinLTO (-flto=thin -march=haswell -fomit-frame-pointer)`:** reduziu o tempo de boot em `-46%` (`73s -> 31–39s`) e elevou o pico com `-ger + -ctk q8_0 -ctv q8_0` para **`17,37 t/s`**.
+
+### 9.2 Comparativo Direto Round 6 (Mesmo Motor `7b101f5 ThinLTO`, `AboveNormal`, Amostragem PT-BR Limpa `temp=0.6`, Pausa Térmica de 20s)
+
+| Perfil Round 6 | Modelo & Configuração | TG Warm | Chat PT-BR | Live-Chat | PP Warm | TTFT | Pico TG | RAM (RSS) | CJK | Qualidade (`42,86`/Py/0-Loop) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`R6_5_surgical_HC_Q6_0_R4` (🏆 NOVO CAMPEÃO)** | **Cirurgia `BF16 -> Q6_0_R4` (`-418.4 MiB/tok` + 4-row AVX2) + `7b101f5 ThinLTO` + `-ger` + KV `q8_0`** | **`13.10`** | **`14.04`** *(+15.7%!)* | `10.94` | `73.02` *(85.06!)* | `1.146s` *(0.936s!)* | `15.57` | **`12.945 MB`** | **`0`** | ✅/✅/✅ |
+| `R6_CTRL_orig_q2k_ger_kvq8` | Controle Fresco `i1-Q2_K` Original (`685 MiB BF16`) + `7b101f5 ThinLTO` + `-ger` + KV `q8_0` | `12.54` | `12.14` | `11.26` | **`82.77`** | **`0.992s`** | `16.18` | `13.350 MB` | `0` | ✅/✅/✅ |
+| `R6_6_surgical_HC_Q5_0_R4` | Cirurgia `BF16 -> Q5_0_R4` (`-460 MiB/tok`) + `7b101f5 ThinLTO` + `-ger` + KV `q8_0` | `12.17` | `10.55` | `8.07` | `64.87` *(91.17 Live!)* | `1.296s` | **`17.56`** | `12.928 MB` | `0` | ✅/✅/✅ |
+| `R6_1_lto_orig_12t` | `7b101f5 ThinLTO` `12T` Original + KV `q4_0` (boot `39.37s`) | `11.82` | `8.98` | `9.63` | `69.62` | `1.327s` | `16.26` | `13.404 MB` | `0` | ✅/✅/✅ |
+| `R6_3_lto_orig_ger_kvq8` | `7b101f5 ThinLTO` `12T` Original + `-ger` + KV `q8_0` | `11.69` | `10.02` | `9.78` | `82.23` | `0.996s` | `17.37` | `13.343 MB` | `0` | ✅/✅/✅ |
+| `R6_2_lto_orig_mlock_kvq8f16_ub64` | `7b101f5 ThinLTO` + `--mlock` | `BOOT_FAILED` | — | — | — | — | — | Recusado antes do reboot (`SeLockMemoryPrivilege` ativa pós-reboot) | — | — |
+
+- **Projeção Pós-Reboot (`INFERIDO`):** ao reiniciar o PC, ativam simultaneamente **VBS/HVCI OFF (`+10–18%`)** + **nosso patch nativo de Hardware Large Pages `2 MiB` (`+3–7%`)** sobre o campeão **`R6_5` (`HC_Q6_0_R4` + `7b101f5 ThinLTO` + `-ger` + KV `q8_0`)**, levando a conversa real em PT-BR para **`~16,5 a 18+ t/s`** com **`0` CJK** e `8/8` experts completos!
