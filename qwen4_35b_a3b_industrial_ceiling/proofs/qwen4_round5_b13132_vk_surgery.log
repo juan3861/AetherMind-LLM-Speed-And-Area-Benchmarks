@@ -1,0 +1,38 @@
+[2026-12-16 15:44:48] 
+==============================================================================================
+[2026-12-16 15:44:48] [SOTA] R5_B4_b13132_ot_output_only | llama.cpp b13132 + RX580 VK | b13132 Cirurgico 1-Hop: APENAS output.weight (398MB Q6_K)=Vulkan0, resto CPU (--repack)
+[2026-12-16 15:44:48]   RAM Livre: 16.92 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 15:45:18]   [+] Online em 30.11s | RSS inicial=3384.7 MB
+[2026-12-16 15:45:18]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:46:38]     [P1:conv_ptbr] ok=True TTFT=17.487s | PP=4.54 t/s | TG=1.92 t/s | loop=False
+[2026-12-16 15:47:31]     [P1:ironia_ptbr] ok=True TTFT=12.578s | PP=6.3 t/s | TG=2.57 t/s | loop=False
+[2026-12-16 15:47:31]     [EARLY-STOP GPU] max TG=2.57 < 4.5 t/s nos 2 primeiros prompts; avançando.
+[2026-12-16 15:47:32]   [=] RESULTADO R5_B4_b13132_ot_output_only: Warm TG=2.57 t/s (Conv=2.57 / Tech=2.57) | Pico=2.57 t/s | PP=6.3 t/s | TTFT=12.578s | LiveChat=N/A t/s | Acc=0.0% | RSS=9439.7 MB | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+[2026-12-16 15:47:36] 
+==============================================================================================
+[2026-12-16 15:47:36] [SOTA] R5_B5_b13132_ot_asi_attn_gpu_exps_cpu | llama.cpp b13132 + RX580 VK | b13132 Cirurgia ASI: Atencao/SSM/Roteador/SharedExp/Output/KV=Vulkan0, _exps/PLE=CPU (--repack)
+[2026-12-16 15:47:36]   RAM Livre: 16.63 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 15:47:47]   [+] Online em 10.87s | RSS inicial=3272.5 MB
+[2026-12-16 15:47:47]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:48:28]     [P1:conv_ptbr] ok=True TTFT=14.083s | PP=5.61 t/s | TG=4.44 t/s | loop=False
+[2026-12-16 15:48:49]     [P1:ironia_ptbr] ok=True TTFT=8.662s | PP=9.16 t/s | TG=4.54 t/s | loop=False
+[2026-12-16 15:48:57]     [P1:logica_math] ok=True TTFT=6.348s | PP=11.74 t/s | TG=3.9 t/s | loop=False
+[2026-12-16 15:49:29]     [P1:codigo_py] ok=True TTFT=10.727s | PP=7.46 t/s | TG=4.11 t/s | loop=False
+[2026-12-16 15:49:29]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 15:50:03]     [P2:conv_ptbr] ok=True TTFT=7.854s | PP=10.14 t/s | TG=4.54 t/s | loop=False
+[2026-12-16 15:50:38]     [P2:ironia_ptbr] ok=True TTFT=8.126s | PP=9.8 t/s | TG=4.36 t/s | loop=False
+[2026-12-16 15:50:45]     [P2:logica_math] ok=True TTFT=5.258s | PP=14.18 t/s | TG=4.44 t/s | loop=False
+[2026-12-16 15:51:08]     [P2:codigo_py] ok=True TTFT=8.414s | PP=9.51 t/s | TG=4.59 t/s | loop=False
+[2026-12-16 15:51:52]     [live_chat (KV Quente)] ok=True TTFT=8.436s | PP=13.05 t/s | TG=4.41 t/s
+[2026-12-16 15:51:53]   [=] RESULTADO R5_B5_b13132_ot_asi_attn_gpu_exps_cpu: Warm TG=4.48 t/s (Conv=4.45 / Tech=4.52) | Pico=4.59 t/s | PP=10.91 t/s | TTFT=7.413s | LiveChat=4.41 t/s | Acc=0.0% | RSS=12168.2 MB | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+[2026-12-16 15:51:58] 
+==============================================================================================
+[2026-12-16 15:51:58] [SOTA] R5_B6_b13132_ot_asi_nkvo | llama.cpp b13132 + RX580 VK | b13132 Cirurgia ASI (-nkvo KV em CPU): Atencao/SSM/Output=Vulkan0, _exps/PLE=CPU
+[2026-12-16 15:51:58]   RAM Livre: 16.94 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 15:52:09]   [+] Online em 10.82s | RSS inicial=3378.4 MB
+[2026-12-16 15:52:09]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:53:08]     [P1:conv_ptbr] ok=True TTFT=14.096s | PP=5.61 t/s | TG=2.68 t/s | loop=False
+[2026-12-16 15:53:46]     [P1:ironia_ptbr] ok=True TTFT=9.371s | PP=8.46 t/s | TG=2.69 t/s | loop=False
+[2026-12-16 15:53:46]     [EARLY-STOP GPU] max TG=2.69 < 4.5 t/s nos 2 primeiros prompts; avançando.
+[2026-12-16 15:53:47]   [=] RESULTADO R5_B6_b13132_ot_asi_nkvo: Warm TG=2.69 t/s (Conv=2.69 / Tech=2.69) | Pico=2.69 t/s | PP=8.46 t/s | TTFT=9.371s | LiveChat=N/A t/s | Acc=0.0% | RSS=9379.0 MB | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+[2026-12-16 15:53:51] [DONE] Round 5B-2 RX 580 Surgical -ot concluido!

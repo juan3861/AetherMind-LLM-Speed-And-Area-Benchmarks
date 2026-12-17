@@ -1,0 +1,97 @@
+[2026-12-16 12:44:04] BIN_B13132=True | BIN_B13373=True | BIN_IK_CPU=True
+[2026-12-16 12:44:04] 
+==============================================================================================
+[2026-12-16 12:44:04] [SOTA] F01_b13132_repack_lzm_r2b | llama.cpp b13132 | b13132 CPU 10T Strict (0x5555500) + --repack + -lzm on + MTP (n=2, prob, p-min=0.50)
+[2026-12-16 12:44:04]   RAM Livre: 16.04 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 12:44:39]   [+] Online em 34.85s | RSS inicial=3125.0 MB
+[2026-12-16 12:44:39]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:45:02]     [P1:conv_ptbr] ok=True TTFT=3.455s | PP=23.18 t/s | TG=6.18 t/s | loop=False | draft=39/124 (31.5%)
+[2026-12-16 12:45:21]     [P1:ironia_ptbr] ok=True TTFT=2.335s | PP=34.4 t/s | TG=5.66 t/s | loop=False | draft=23/107 (21.5%)
+[2026-12-16 12:45:24]     [P1:logica_math] ok=True TTFT=2.173s | PP=34.84 t/s | TG=6.86 t/s | loop=False | draft=4/6 (66.7%)
+[2026-12-16 12:45:34]     [P1:codigo_py] ok=True TTFT=2.378s | PP=33.71 t/s | TG=8.99 t/s | loop=False | draft=37/59 (62.7%)
+[2026-12-16 12:45:34]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 12:45:54]     [P2:conv_ptbr] ok=True TTFT=2.185s | PP=37.17 t/s | TG=6.78 t/s | loop=False | draft=36/114 (31.6%)
+[2026-12-16 12:46:05]     [P2:ironia_ptbr] ok=True TTFT=2.145s | PP=37.76 t/s | TG=7.03 t/s | loop=False | draft=23/63 (36.5%)
+[2026-12-16 12:46:08]     [P2:logica_math] ok=True TTFT=2.07s | PP=36.46 t/s | TG=7.44 t/s | loop=False | draft=4/6 (66.7%)
+[2026-12-16 12:46:22]     [P2:codigo_py] ok=True TTFT=2.087s | PP=38.41 t/s | TG=9.23 t/s | loop=False | draft=62/93 (66.7%)
+[2026-12-16 12:46:48]     [live_chat (KV Quente)] ok=True TTFT=2.891s | PP=38.82 t/s | TG=6.67 t/s | draft=33/118 (28.0%)
+[2026-12-16 12:46:48]   [=] RESULTADO F01_b13132_repack_lzm_r2b: Warm TG=7.62 t/s (Conv=6.91 / Tech=8.34) | Pico=9.23 t/s | PP=37.45 t/s | TTFT=2.122s | LiveChat=6.67 t/s | Acc=45.3% | RSS=13263.1 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 12:46:54] 
+==============================================================================================
+[2026-12-16 12:46:54] [SOTA] F02_b13132_repack_lzm_greedy_pmin50 | llama.cpp b13132 | b13132 CPU 10T Strict + --repack + -lzm on + MTP (n=2, greedy, p-min=0.50)
+[2026-12-16 12:46:54]   RAM Livre: 16.27 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 12:46:58]   [+] Online em 4.61s | RSS inicial=3124.9 MB
+[2026-12-16 12:46:58]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:47:44]     [P1:conv_ptbr] ok=True TTFT=3.312s | PP=23.88 t/s | TG=2.8 t/s | loop=False | draft=39/99 (39.4%)
+[2026-12-16 12:48:20]     [P1:ironia_ptbr] ok=True TTFT=2.218s | PP=36.21 t/s | TG=2.47 t/s | loop=False | draft=20/70 (28.6%)
+[2026-12-16 12:48:23]     [P1:logica_math] ok=True TTFT=2.134s | PP=35.29 t/s | TG=7.16 t/s | loop=False | draft=2/6 (33.3%)
+[2026-12-16 12:48:43]     [P1:codigo_py] ok=True TTFT=2.265s | PP=35.39 t/s | TG=7.12 t/s | loop=False | draft=69/93 (74.2%)
+[2026-12-16 12:48:43]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 12:49:20]     [P2:conv_ptbr] ok=True TTFT=2.125s | PP=38.23 t/s | TG=3.4 t/s | loop=False | draft=42/92 (45.7%)
+[2026-12-16 12:49:33]     [P2:ironia_ptbr] ok=True TTFT=2.275s | PP=35.58 t/s | TG=6.84 t/s | loop=False | draft=20/57 (35.1%)
+[2026-12-16 12:49:36]     [P2:logica_math] ok=True TTFT=2.042s | PP=37.04 t/s | TG=11.59 t/s | loop=False | draft=10/10 (100.0%)
+[2026-12-16 12:49:52]     [P2:codigo_py] ok=True TTFT=2.226s | PP=36.82 t/s | TG=9.65 t/s | loop=False | draft=68/105 (64.8%)
+[2026-12-16 12:50:18]     [live_chat (KV Quente)] ok=True TTFT=2.982s | PP=36.79 t/s | TG=6.75 t/s | draft=34/89 (38.2%)
+[2026-12-16 12:50:18]   [=] RESULTADO F02_b13132_repack_lzm_greedy_pmin50: Warm TG=7.87 t/s (Conv=5.12 / Tech=10.62) | Pico=11.59 t/s | PP=36.92 t/s | TTFT=2.167s | LiveChat=6.75 t/s | Acc=53.0% | RSS=13412.5 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 12:50:23] 
+==============================================================================================
+[2026-12-16 12:50:23] [SOTA] F03_b13132_repack_lzm_nomtp | llama.cpp b13132 | b13132 CPU 10T Strict + --repack + -lzm on (Sem MTP — controle puro repack)
+[2026-12-16 12:50:23]   RAM Livre: 16.46 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 12:50:28]   [+] Online em 4.64s | RSS inicial=3361.2 MB
+[2026-12-16 12:50:28]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:50:45]     [P1:conv_ptbr] ok=True TTFT=2.994s | PP=26.43 t/s | TG=8.41 t/s | loop=False
+[2026-12-16 12:50:56]     [P1:ironia_ptbr] ok=True TTFT=2.072s | PP=38.73 t/s | TG=8.5 t/s | loop=False
+[2026-12-16 12:50:58]     [P1:logica_math] ok=True TTFT=1.963s | PP=38.3 t/s | TG=7.89 t/s | loop=False
+[2026-12-16 12:51:12]     [P1:codigo_py] ok=True TTFT=2.174s | PP=36.87 t/s | TG=8.4 t/s | loop=False
+[2026-12-16 12:51:12]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 12:51:28]     [P2:conv_ptbr] ok=True TTFT=2.018s | PP=40.05 t/s | TG=8.42 t/s | loop=False
+[2026-12-16 12:51:34]     [P2:ironia_ptbr] ok=True TTFT=2.015s | PP=40.13 t/s | TG=8.68 t/s | loop=False
+[2026-12-16 12:51:36]     [P2:logica_math] ok=True TTFT=1.873s | PP=40.22 t/s | TG=8.34 t/s | loop=False
+[2026-12-16 12:51:48]     [P2:codigo_py] ok=True TTFT=2.001s | PP=40.06 t/s | TG=8.74 t/s | loop=False
+[2026-12-16 12:52:07]     [live_chat (KV Quente)] ok=True TTFT=2.68s | PP=41.11 t/s | TG=8.41 t/s
+[2026-12-16 12:52:07]   [=] RESULTADO F03_b13132_repack_lzm_nomtp: Warm TG=8.54 t/s (Conv=8.55 / Tech=8.54) | Pico=8.74 t/s | PP=40.12 t/s | TTFT=1.977s | LiveChat=8.41 t/s | Acc=0.0% | RSS=12336.8 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 12:52:12] 
+==============================================================================================
+[2026-12-16 12:52:12] [SOTA] F04_b13132_rx580_ngl15_contiguous | llama.cpp b13132 + RX580 | b13132 RX 580 Contíguo (-ngl 15, 1 salto PCIe, PLE=CPU, --repack) + MTP
+[2026-12-16 12:52:12]   RAM Livre: 16.42 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 12:52:24]   [+] Online em 12.96s | RSS inicial=6847.6 MB
+[2026-12-16 12:52:24]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:53:04]     [P1:conv_ptbr] ok=True TTFT=12.486s | PP=6.33 t/s | TG=4.44 t/s | loop=False | draft=43/92 (46.7%)
+[2026-12-16 12:53:32]     [P1:ironia_ptbr] ok=True TTFT=8.533s | PP=9.3 t/s | TG=4.16 t/s | loop=False | draft=24/59 (40.7%)
+[2026-12-16 12:53:32]     [EARLY-STOP GPU] max TG=4.44 < 4.5 t/s nos 2 primeiros prompts; avançando.
+[2026-12-16 12:53:33]   [=] RESULTADO F04_b13132_rx580_ngl15_contiguous: Warm TG=4.16 t/s (Conv=4.16 / Tech=4.16) | Pico=4.44 t/s | PP=9.3 t/s | TTFT=8.533s | LiveChat=N/A t/s | Acc=40.7% | RSS=11436.8 MB | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+[2026-12-16 12:53:38] 
+==============================================================================================
+[2026-12-16 12:53:38] [SOTA] F05_b13132_rx580_ngl14_output_gpu | llama.cpp b13132 + RX580 | b13132 RX 580 Contíguo (-ngl 14 + output.weight=Vulkan0, KV CPU -nkvo) + MTP
+[2026-12-16 12:53:38]   RAM Livre: 16.44 GiB | BIN=F:\tools\lc_latest\llama-server.exe
+[2026-12-16 12:53:50]   [+] Online em 11.68s | RSS inicial=6615.4 MB
+[2026-12-16 12:53:50]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:54:35]     [P1:conv_ptbr] ok=True TTFT=12.541s | PP=6.3 t/s | TG=3.6 t/s | loop=False | draft=37/93 (39.8%)
+[2026-12-16 12:55:14]     [P1:ironia_ptbr] ok=True TTFT=8.842s | PP=8.97 t/s | TG=3.31 t/s | loop=False | draft=26/74 (35.1%)
+[2026-12-16 12:55:14]     [EARLY-STOP GPU] max TG=3.6 < 4.5 t/s nos 2 primeiros prompts; avançando.
+[2026-12-16 12:55:15]   [=] RESULTADO F05_b13132_rx580_ngl14_output_gpu: Warm TG=3.31 t/s (Conv=3.31 / Tech=3.31) | Pico=3.6 t/s | PP=8.97 t/s | TTFT=8.842s | LiveChat=N/A t/s | Acc=35.1% | RSS=11359.8 MB | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+[2026-12-16 12:55:20] 
+==============================================================================================
+[2026-12-16 12:55:20] [SOTA] F06_b13373_rx580_moecache_3072 | llama.cpp b13373 + RX580 | b13373 RX 580 Novo MoE-Cache 3GiB (--cpu-moe --moe-cache-mib 3072 --moe-cache-cpu-share 1.0)
+[2026-12-16 12:55:20]   RAM Livre: 16.39 GiB | BIN=F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:55:41]   [+] Online em 20.62s | RSS inicial=3126.6 MB
+[2026-12-16 12:55:41]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:56:31]     [P1:conv_ptbr] ok=True TTFT=20.731s | PP=3.81 t/s | TG=4.1 t/s | loop=False | draft=48/97 (49.5%)
+[2026-12-16 12:57:15]     [P1:ironia_ptbr] ok=True TTFT=8.764s | PP=9.07 t/s | TG=2.75 t/s | loop=False | draft=27/83 (32.5%)
+[2026-12-16 12:57:15]     [EARLY-STOP GPU] max TG=4.1 < 4.5 t/s nos 2 primeiros prompts; avançando.
+[2026-12-16 12:57:16]   [=] RESULTADO F06_b13373_rx580_moecache_3072: Warm TG=2.75 t/s (Conv=2.75 / Tech=2.75) | Pico=4.1 t/s | PP=9.07 t/s | TTFT=8.764s | LiveChat=N/A t/s | Acc=32.5% | RSS=9976.5 MB | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+[2026-12-16 12:57:21] 
+==============================================================================================
+[2026-12-16 12:57:21] [SOTA] F07_ik_cpu_10t_dple_nomtp | ik_llama.cpp (Haswell CPU) | ik_llama CPU 10T (Fused-MoE + -dple + -ictk q8_0, Sem MTP — IQK/QSA-FA puro)
+[2026-12-16 12:57:21]   RAM Livre: 16.34 GiB | BIN=F:\tools\ik_llama_cpu_build\bin\llama-server.exe
+[2026-12-16 12:57:30]   [+] Online em 8.4s | RSS inicial=13120.3 MB
+[2026-12-16 12:57:30]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:57:30]     [P1:conv_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 12:57:32]     [P1:ironia_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 12:57:34]     [P1:logica_math] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 12:57:36]     [P1:codigo_py] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 12:57:36]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 12:57:38]     [P2:conv_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 12:57:40]     [P2:ironia_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 12:57:42]     [P2:logica_math] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 12:57:44]     [P2:codigo_py] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False

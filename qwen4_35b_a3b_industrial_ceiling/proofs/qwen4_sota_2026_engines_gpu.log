@@ -1,0 +1,218 @@
+[2026-12-16 12:23:25] Motor A (llama.cpp b13373): F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:23:25] Motor B (ik_llama.cpp):     F:\tools\ik_llama_build\bin\llama-server.exe
+[2026-12-16 12:23:27] 
+==============================================================================================
+[2026-12-16 12:23:27] [SOTA] S01_b13373_cpu_r2b_ref | llama.cpp b13373 | b13373 CPU 10T Strict (0x5555500) + MTP Embutido (n=2, prob, p-min=0.50)
+[2026-12-16 12:23:27]   RAM Livre: 17.72 GiB | BIN=F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:23:57]   [+] Online em 29.98s | RSS inicial=2766.7 MB
+[2026-12-16 12:23:57]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:24:52]     [P1:conv_ptbr] ok=True TTFT=5.417s | PP=16.72 t/s | TG=2.41 t/s | loop=False | draft=42/120 (35.0%)
+[2026-12-16 12:25:18]     [P1:ironia_ptbr] ok=True TTFT=3.086s | PP=25.9 t/s | TG=2.62 t/s | loop=False | draft=24/55 (43.6%)
+[2026-12-16 12:25:21]     [P1:logica_math] ok=True TTFT=2.489s | PP=30.25 t/s | TG=3.73 t/s | loop=False | draft=4/4 (100.0%)
+[2026-12-16 12:25:51]     [P1:codigo_py] ok=True TTFT=2.784s | PP=28.79 t/s | TG=3.06 t/s | loop=False | draft=41/70 (58.6%)
+[2026-12-16 12:25:51]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 12:26:36]     [P2:conv_ptbr] ok=True TTFT=2.249s | PP=35.9 t/s | TG=2.77 t/s | loop=False | draft=44/123 (35.8%)
+[2026-12-16 12:27:18]     [P2:ironia_ptbr] ok=True TTFT=2.322s | PP=34.99 t/s | TG=2.4 t/s | loop=False | draft=30/84 (35.7%)
+[2026-12-16 12:27:22]     [P2:logica_math] ok=True TTFT=2.239s | PP=33.73 t/s | TG=5.23 t/s | loop=False | draft=4/4 (100.0%)
+[2026-12-16 12:27:45]     [P2:codigo_py] ok=True TTFT=2.252s | PP=35.6 t/s | TG=4.27 t/s | loop=False | draft=45/80 (56.2%)
+[2026-12-16 12:28:42]     [live_chat (KV Quente)] ok=True TTFT=3.758s | PP=27.54 t/s | TG=2.72 t/s | draft=36/102 (35.3%)
+[2026-12-16 12:28:43]   [=] RESULTADO S01_b13373_cpu_r2b_ref: Warm TG=3.67 t/s (Conv=2.58 / Tech=4.75) | Pico=5.23 t/s | PP=35.05 t/s | TTFT=2.265s | LiveChat=2.72 t/s | Acc=42.3% | RSS=12821.3 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 12:28:48] 
+==============================================================================================
+[2026-12-16 12:28:48] [SOTA] S02_b13373_cpu_repack_lzm_on | llama.cpp b13373 | b13373 CPU 10T + --repack AVX2 + -lzm on + MTP Embutido (n=2, p-min=0.50)
+[2026-12-16 12:28:48]   RAM Livre: 18.00 GiB | BIN=F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:28:53]   [+] Online em 5.48s | RSS inicial=3174.8 MB
+[2026-12-16 12:28:53]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 12:29:36]     [P1:conv_ptbr] ok=True TTFT=3.263s | PP=24.33 t/s | TG=3.02 t/s | loop=False | draft=45/112 (40.2%)
+[2026-12-16 12:30:19]     [P1:ironia_ptbr] ok=True TTFT=2.214s | PP=36.31 t/s | TG=2.53 t/s | loop=False | draft=32/97 (33.0%)
+[2026-12-16 12:30:22]     [P1:logica_math] ok=True TTFT=2.313s | PP=32.5 t/s | TG=11.84 t/s | loop=False | draft=4/4 (100.0%)
+[2026-12-16 12:30:55]     [P1:codigo_py] ok=True TTFT=2.295s | PP=34.95 t/s | TG=4.11 t/s | loop=False | draft=68/107 (63.6%)
+[2026-12-16 12:30:55]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 12:31:38]     [P2:conv_ptbr] ok=True TTFT=2.148s | PP=37.74 t/s | TG=2.91 t/s | loop=False | draft=43/116 (37.1%)
+[2026-12-16 12:32:23]     [P2:ironia_ptbr] ok=True TTFT=2.229s | PP=36.38 t/s | TG=2.67 t/s | loop=False | draft=37/113 (32.7%)
+[2026-12-16 12:32:25]     [P2:logica_math] ok=True TTFT=2.035s | PP=37.15 t/s | TG=8.54 t/s | loop=False | draft=4/4 (100.0%)
+[2026-12-16 12:32:54]     [P2:codigo_py] ok=True TTFT=2.148s | PP=37.33 t/s | TG=4.41 t/s | loop=False | draft=57/101 (56.4%)
+[2026-12-16 12:33:48]     [live_chat (KV Quente)] ok=True TTFT=3.552s | PP=28.77 t/s | TG=2.63 t/s | draft=41/108 (38.0%)
+[2026-12-16 12:33:48]   [=] RESULTADO S02_b13373_cpu_repack_lzm_on: Warm TG=4.63 t/s (Conv=2.79 / Tech=6.47) | Pico=11.84 t/s | PP=37.15 t/s | TTFT=2.14s | LiveChat=2.63 t/s | Acc=42.2% | RSS=13428.2 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 12:33:56] 
+==============================================================================================
+[2026-12-16 12:33:56] [SOTA] S03_b13373_rx580_ngl18_contiguous | llama.cpp b13373 + RX580 | b13373 RX 580 Contíguo (-ngl 18, 1 salto PCIe, PLE=CPU) + MTP Embutido
+[2026-12-16 12:33:56]   RAM Livre: 19.13 GiB | BIN=F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:34:15]   [BOOT FAILED] EXITED_1 em 17.09s | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+l_vulkan: Device memory allocation of size 2359296 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.14.319.609 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 2359296
+0.14.329.791 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache
+0.14.329.816 E cmn  common_init_: failed to create context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.14.329.818 E cmn  common_init_: failed to create context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.14.329.820 E srv    load_model: failed to create_context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.14.329.858 I srv    operator(): operator(): cleaning up before exit...
+0.14.333.022 E srv  server_run_i: exiting due to model loading error
+
+[2026-12-16 12:34:17] 
+==============================================================================================
+[2026-12-16 12:34:17] [SOTA] S04_b13373_rx580_ngl20_output_gpu | llama.cpp b13373 + RX580 | b13373 RX 580 Max Contíguo (-ngl 20 + output.weight=Vulkan0, 50% na GDDR5) + MTP
+[2026-12-16 12:34:17]   RAM Livre: 16.24 GiB | BIN=F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:34:22]   [BOOT FAILED] EXITED_1 em 4.21s | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.240.522 I srv    load_model: loading model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+ggml_vulkan: Memory allocation of size 32768 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.03.910.120 E llama_model_load: error loading model: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.03.910.157 E llama_model_load_from_file_impl: failed to load model
+0.03.910.161 E cmn  common_init_: failed to load model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.03.910.163 E srv    load_model: failed to load model, 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.03.910.273 I srv    operator(): operator(): cleaning up before exit...
+0.03.912.910 E srv  server_run_i: exiting due to model loading error
+
+[2026-12-16 12:34:25] 
+==============================================================================================
+[2026-12-16 12:34:25] [SOTA] S05_b13373_rx580_surgical_ot | llama.cpp b13373 + RX580 | b13373 RX 580 Cirúrgico -ot (Todos Attn/SSM/Output + 16 camadas Experts na VRAM) + MTP
+[2026-12-16 12:34:25]   RAM Livre: 16.19 GiB | BIN=F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:34:30]   [BOOT FAILED] EXITED_1 em 3.85s | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+oader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+ggml_vulkan: Device memory allocation of size 754969344 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.03.057.960 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 754969344
+0.03.342.915 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.03.342.964 E llama_model_load_from_file_impl: failed to load model
+0.03.342.968 E cmn  common_init_: failed to load model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.03.342.970 E srv    load_model: failed to load model, 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.03.343.009 I srv    operator(): operator(): cleaning up before exit...
+0.03.345.854 E srv  server_run_i: exiting due to model loading error
+
+[2026-12-16 12:34:33] 
+==============================================================================================
+[2026-12-16 12:34:33] [SOTA] S06_b13373_rx580_new_moecache_4gb | llama.cpp b13373 + RX580 | b13373 RX 580 Novo MoE-Cache 4GiB (--cpu-moe --moe-cache-mib 4096 --moe-cache-cpu-share 1.0) + MTP
+[2026-12-16 12:34:33]   RAM Livre: 16.27 GiB | BIN=F:\tools\lc_b13373\llama-server.exe
+[2026-12-16 12:34:54]   [BOOT FAILED] EXITED_1 em 20.09s | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+iled.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.17.060.974 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 210325528
+0.17.060.989 E graph_reserve: failed to allocate compute buffers
+0.17.410.548 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.17.410.576 E cmn  common_init_: failed to create context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.17.410.583 E cmn  common_init_: failed to create context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.17.410.586 E srv    load_model: failed to create_context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+0.17.410.629 I srv    operator(): operator(): cleaning up before exit...
+0.17.413.379 E srv  server_run_i: exiting due to model loading error
+
+[2026-12-16 12:34:57] 
+==============================================================================================
+[2026-12-16 12:34:57] [SOTA] S07_ik_cpu_10t_fmoe_dple_nomtp | ik_llama.cpp (Haswell IQK) | ik_llama CPU 10T (Fused-MoE + -dple + -ictk q8_0, Sem MTP — ganho puro IQK/QSA-FA/PLE)
+[2026-12-16 12:34:57]   RAM Livre: 15.31 GiB | BIN=F:\tools\ik_llama_build\bin\llama-server.exe
+[2026-12-16 12:34:59]   [BOOT FAILED] EXITED_3221225477 em 1.81s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+= 1
+llama_init_from_model: grouped er    = 0
+llama_init_from_model: fused_up_gate = 1
+llama_init_from_model: fused_mmad    = 1
+llama_init_from_model: rope_cache    = 0
+llama_init_from_model: graph_reuse   = 1
+llama_init_from_model: feod          = 0
+llama_init_from_model: k_cache_hadam = 0
+llama_init_from_model: v_cache_hadam = 0
+llama_init_from_model: split_mode_graph_scheduling = 0
+llama_init_from_model: reduce_type   = f16
+llama_init_from_model: sched_async   = 0
+llama_init_from_model: ser           = -1, 0
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =    94.06 MiB
+llama_init_from_model: KV self size  =   23.91 MiB, K (q4_0):   11.95 MiB, V (q4_0):   11.95 MiB
+llama_init_from_model: KV self indexer size =    7.06 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.95 MiB
+
+[2026-12-16 12:35:02] 
+==============================================================================================
+[2026-12-16 12:35:02] [SOTA] S08_ik_cpu_10t_fmoe_dple_rtr | ik_llama.cpp (Haswell IQK) | ik_llama CPU 10T (Fused-MoE + -dple + -rtr Run-Time Repack Haswell AVX2, Sem MTP)
+[2026-12-16 12:35:02]   RAM Livre: 15.42 GiB | BIN=F:\tools\ik_llama_build\bin\llama-server.exe
+[2026-12-16 12:36:08]   [BOOT FAILED] EXITED_3221225477 em 66.72s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+= 1
+llama_init_from_model: grouped er    = 0
+llama_init_from_model: fused_up_gate = 1
+llama_init_from_model: fused_mmad    = 1
+llama_init_from_model: rope_cache    = 0
+llama_init_from_model: graph_reuse   = 1
+llama_init_from_model: feod          = 0
+llama_init_from_model: k_cache_hadam = 0
+llama_init_from_model: v_cache_hadam = 0
+llama_init_from_model: split_mode_graph_scheduling = 0
+llama_init_from_model: reduce_type   = f16
+llama_init_from_model: sched_async   = 0
+llama_init_from_model: ser           = -1, 0
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =    94.06 MiB
+llama_init_from_model: KV self size  =   23.91 MiB, K (q4_0):   11.95 MiB, V (q4_0):   11.95 MiB
+llama_init_from_model: KV self indexer size =    7.06 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.95 MiB
+
+[2026-12-16 12:36:11] 
+==============================================================================================
+[2026-12-16 12:36:11] [SOTA] S09_ik_cpu_10t_fmoe_dple_mtp_mtprot | ik_llama.cpp (Haswell IQK) | ik_llama CPU 10T (Fused-MoE + -dple + MTP n=2 p_min=0.50 + -mtprot q4_0)
+[2026-12-16 12:36:11]   RAM Livre: 15.21 GiB | BIN=F:\tools\ik_llama_build\bin\llama-server.exe
+[2026-12-16 12:37:42]   [BOOT FAILED] EXITED_3221225477 em 91.06s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+= 1
+llama_init_from_model: grouped er    = 0
+llama_init_from_model: fused_up_gate = 1
+llama_init_from_model: fused_mmad    = 1
+llama_init_from_model: rope_cache    = 0
+llama_init_from_model: graph_reuse   = 1
+llama_init_from_model: feod          = 0
+llama_init_from_model: k_cache_hadam = 0
+llama_init_from_model: v_cache_hadam = 0
+llama_init_from_model: split_mode_graph_scheduling = 0
+llama_init_from_model: reduce_type   = f16
+llama_init_from_model: sched_async   = 0
+llama_init_from_model: ser           = -1, 0
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =     3.10 MiB
+llama_init_from_model: KV self size  =    2.39 MiB, K (q4_0):    1.20 MiB, V (q4_0):    1.20 MiB
+llama_init_from_model: KV self indexer size =    0.71 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.98 MiB
+
+[2026-12-16 12:37:45] 
+==============================================================================================
+[2026-12-16 12:37:45] [SOTA] S10_ik_cpu_10t_fmoe_dple_rtr_mtp_mtprot | ik_llama.cpp (Haswell IQK) | ik_llama CPU 10T (Fused-MoE + -dple + -rtr + MTP n=2 p_min=0.50 + -mtprot q4_0)
+[2026-12-16 12:37:45]   RAM Livre: 16.05 GiB | BIN=F:\tools\ik_llama_build\bin\llama-server.exe
+[2026-12-16 12:38:39]   [BOOT FAILED] EXITED_1 em 53.11s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+model: KV self indexer size =    7.76 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.98 MiB
+ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 534404864
+ggml_gallocr_reserve_n: failed to allocate Vulkan_Host buffer of size 534404800
+llama_init_from_model: failed to allocate compute buffers
+llama_init_from_gpt_params: error: failed to create context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+ggml_vulkan: 0 = Radeon RX 580 Series (AMD proprietary driver) | uma: 0 | fp16: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+ggml_vulkan: Failed to allocate pinned memory (vk::Device::allocateMemory: ErrorOutOfDeviceMemory)
+ ERR [              load_model] unable to load model | tid="1" timestamp=1797435518 model="F:\\data\\models\\qwen4\\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf"
+
+[2026-12-16 12:38:44] 
+==============================================================================================
+[2026-12-16 12:38:44] [SOTA] S11_ik_cpu_10t_ser6_mtp_mtprot | ik_llama.cpp (Haswell IQK) | ik_llama CPU 10T (Fused-MoE + -dple + -rtr + -ser 6,1 Smart Expert Reduction + MTP + -mtprot q4_0)
+[2026-12-16 12:38:44]   RAM Livre: 16.47 GiB | BIN=F:\tools\ik_llama_build\bin\llama-server.exe
+[2026-12-16 12:39:53]   [BOOT FAILED] EXITED_3221225477 em 68.76s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+ = 1
+llama_init_from_model: grouped er    = 0
+llama_init_from_model: fused_up_gate = 1
+llama_init_from_model: fused_mmad    = 1
+llama_init_from_model: rope_cache    = 0
+llama_init_from_model: graph_reuse   = 1
+llama_init_from_model: feod          = 0
+llama_init_from_model: k_cache_hadam = 0
+llama_init_from_model: v_cache_hadam = 0
+llama_init_from_model: split_mode_graph_scheduling = 0
+llama_init_from_model: reduce_type   = f16
+llama_init_from_model: sched_async   = 0
+llama_init_from_model: ser           = 6, 1
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =    97.15 MiB
+llama_init_from_model: KV self size  =   26.30 MiB, K (q4_0):   13.15 MiB, V (q4_0):   13.15 MiB
+llama_init_from_model: KV self indexer size =    7.76 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.98 MiB
+
+[2026-12-16 12:39:56] 
+==============================================================================================
+[2026-12-16 12:39:56] [SOTA] S12_ik_cpu_10t_chained_ngram_mtp | ik_llama.cpp (Haswell IQK) | ik_llama CPU 10T (2-Stage Chained: ngram-mod + MTP n=2 p_min=0.45 + -rtr -dple -mtprot q4_0)
+[2026-12-16 12:39:56]   RAM Livre: 16.32 GiB | BIN=F:\tools\ik_llama_build\bin\llama-server.exe

@@ -1,0 +1,471 @@
+{
+  "os": {
+    "Caption": "Microsoft Windows 11 Pro",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200",
+    "OSArchitecture": "64 bits",
+    "TotalVisibleMemorySize": 33391356,
+    "FreePhysicalMemory": 4005180,
+    "TotalVirtualMemorySize": 50168572,
+    "FreeVirtualMemory": 8719548
+  },
+  "cs": {
+    "Manufacturer": "MACHINIST",
+    "Model": " ",
+    "NumberOfProcessors": 1,
+    "NumberOfLogicalProcessors": 28,
+    "TotalPhysicalMemory": 34192748544,
+    "HypervisorPresent": true
+  },
+  "board": {
+    "Manufacturer": "MACHINIST",
+    "Product": "X99-MR9A PRO MAX",
+    "Version": "V5.1",
+    "SerialNumber": "MB-202412062024"
+  },
+  "bios": {
+    "Manufacturer": "American Megatrends Inc.",
+    "Name": "5.11",
+    "SMBIOSBIOSVersion": "5.11",
+    "ReleaseDate": "/Date(1733443200000)/",
+    "Version": "ALASKA - 1072009"
+  },
+  "cpu": {
+    "Name": "Intel(R) Xeon(R) CPU E5-2697 v3 @ 2.60GHz",
+    "Manufacturer": "GenuineIntel",
+    "ProcessorId": "BFEBFBFF000306F2",
+    "SocketDesignation": "SOCKET 0",
+    "NumberOfCores": 14,
+    "NumberOfEnabledCore": 14,
+    "NumberOfLogicalProcessors": 28,
+    "MaxClockSpeed": 2601,
+    "CurrentClockSpeed": 2601,
+    "ExtClock": 100,
+    "L2CacheSize": 3584,
+    "L3CacheSize": 35840,
+    "Stepping": null,
+    "Description": "Intel64 Family 6 Model 63 Stepping 2",
+    "VirtualizationFirmwareEnabled": false
+  },
+  "caches": [
+    {
+      "Purpose": "CPU Internal L1",
+      "InstalledSize": 896,
+      "MaxCacheSize": 896,
+      "Level": 3,
+      "Associativity": 7
+    },
+    {
+      "Purpose": "CPU Internal L2",
+      "InstalledSize": 3584,
+      "MaxCacheSize": 3584,
+      "Level": 4,
+      "Associativity": 7
+    },
+    {
+      "Purpose": "CPU Internal L3",
+      "InstalledSize": 35840,
+      "MaxCacheSize": 35840,
+      "Level": 5,
+      "Associativity": 14
+    }
+  ],
+  "ram_arrays": [
+    {
+      "MemoryDevices": 2,
+      "MaxCapacity": 134217728,
+      "MemoryErrorCorrection": 3,
+      "Use": 3
+    },
+    {
+      "MemoryDevices": 2,
+      "MaxCapacity": 134217728,
+      "MemoryErrorCorrection": 3,
+      "Use": 3
+    }
+  ],
+  "ram_dimms": [
+    {
+      "DeviceLocator": "DIMM_A1",
+      "BankLabel": "NODE 1",
+      "Manufacturer": "Undefined",
+      "PartNumber": "AX4U320038G16A-BB10 ",
+      "SerialNumber": "85530000",
+      "Capacity": 8589934592,
+      "Speed": 2667,
+      "ConfiguredClockSpeed": 2133,
+      "ConfiguredVoltage": 1200,
+      "DataWidth": 72,
+      "TotalWidth": 72,
+      "FormFactor": 8,
+      "SMBIOSMemoryType": 26,
+      "MemoryType": 0
+    },
+    {
+      "DeviceLocator": "DIMM_B1",
+      "BankLabel": "NODE 1",
+      "Manufacturer": "Undefined",
+      "PartNumber": "MD408GNSM-1CA2H     ",
+      "SerialNumber": "52280095",
+      "Capacity": 8589934592,
+      "Speed": 3200,
+      "ConfiguredClockSpeed": 2133,
+      "ConfiguredVoltage": 1200,
+      "DataWidth": 72,
+      "TotalWidth": 72,
+      "FormFactor": 8,
+      "SMBIOSMemoryType": 26,
+      "MemoryType": 0
+    },
+    {
+      "DeviceLocator": "DIMM_C1",
+      "BankLabel": "NODE 2",
+      "Manufacturer": "Undefined",
+      "PartNumber": "MD408GNSM-1CA2H     ",
+      "SerialNumber": "55270095",
+      "Capacity": 8589934592,
+      "Speed": 3200,
+      "ConfiguredClockSpeed": 2133,
+      "ConfiguredVoltage": 1200,
+      "DataWidth": 72,
+      "TotalWidth": 72,
+      "FormFactor": 8,
+      "SMBIOSMemoryType": 26,
+      "MemoryType": 0
+    },
+    {
+      "DeviceLocator": "DIMM_D1",
+      "BankLabel": "NODE 2",
+      "Manufacturer": "Undefined",
+      "PartNumber": "AX4U320038G16A-BB10 ",
+      "SerialNumber": "E36A0000",
+      "Capacity": 8589934592,
+      "Speed": 2667,
+      "ConfiguredClockSpeed": 2133,
+      "ConfiguredVoltage": 1200,
+      "DataWidth": 72,
+      "TotalWidth": 72,
+      "FormFactor": 8,
+      "SMBIOSMemoryType": 26,
+      "MemoryType": 0
+    }
+  ],
+  "gpus": [
+    {
+      "Name": "NVIDIA GeForce 210 ",
+      "AdapterCompatibility": "NVIDIA",
+      "AdapterRAM": 1073741824,
+      "DriverVersion": "21.21.13.4201",
+      "DriverDate": "/Date(1479081600000)/",
+      "VideoProcessor": "GeForce 210",
+      "PNPDeviceID": "PCI\\VEN_10DE&DEV_0A65&SUBSYS_13133842&REV_A2\\4&31024D2F&0&0018",
+      "Status": "OK",
+      "CurrentRefreshRate": 75,
+      "VideoModeDescription": "1280 x 1024 x 4294967296 cores"
+    },
+    {
+      "Name": "Radeon RX 580 Series",
+      "AdapterCompatibility": "Advanced Micro Devices, Inc.",
+      "AdapterRAM": 4293918720,
+      "DriverVersion": "31.0.21925.1001",
+      "DriverDate": "/Date(1779235200000)/",
+      "VideoProcessor": "AMD Radeon Graphics Processor (0x67DF)",
+      "PNPDeviceID": "PCI\\VEN_1002&DEV_67DF&SUBSYS_22FC1458&REV_E7\\4&2A43D483&0&0010",
+      "Status": "OK",
+      "CurrentRefreshRate": null,
+      "VideoModeDescription": null
+    }
+  ],
+  "pci_gpus_detail": [
+    {
+      "FriendlyName": "NVIDIA GeForce 210 ",
+      "InstanceId": "PCI\\VEN_10DE&DEV_0A65&SUBSYS_13133842&REV_A2\\4&31024D2F&0&0018",
+      "Status": "OK",
+      "DEVPKEY_Device_HardwareIds": [
+        "PCI\\VEN_10DE&DEV_0A65&SUBSYS_13133842&REV_A2",
+        "PCI\\VEN_10DE&DEV_0A65&SUBSYS_13133842",
+        "PCI\\VEN_10DE&DEV_0A65&CC_030000",
+        "PCI\\VEN_10DE&DEV_0A65&CC_0300"
+      ],
+      "DEVPKEY_Device_LocationInfo": "Barramento PCI 4, dispositivo 0, função 0",
+      "DEVPKEY_Device_BusNumber": 4,
+      "DEVPKEY_Device_Address": 0,
+      "DEVPKEY_PciDevice_BaseClass": 3,
+      "DEVPKEY_PciDevice_CurrentLinkSpeed": 1,
+      "DEVPKEY_PciDevice_CurrentLinkWidth": 16,
+      "DEVPKEY_PciDevice_MaxLinkSpeed": 1,
+      "DEVPKEY_PciDevice_MaxLinkWidth": 16,
+      "DEVPKEY_Device_DriverVersion": "21.21.13.4201"
+    },
+    {
+      "FriendlyName": "Radeon RX 580 Series",
+      "InstanceId": "PCI\\VEN_1002&DEV_67DF&SUBSYS_22FC1458&REV_E7\\4&2A43D483&0&0010",
+      "Status": "OK",
+      "DEVPKEY_Device_HardwareIds": [
+        "PCI\\VEN_1002&DEV_67DF&SUBSYS_22FC1458&REV_E7",
+        "PCI\\VEN_1002&DEV_67DF&SUBSYS_22FC1458",
+        "PCI\\VEN_1002&DEV_67DF&CC_030000",
+        "PCI\\VEN_1002&DEV_67DF&CC_0300"
+      ],
+      "DEVPKEY_Device_LocationInfo": "Barramento PCI 3, dispositivo 0, função 0",
+      "DEVPKEY_Device_BusNumber": 3,
+      "DEVPKEY_Device_Address": 0,
+      "DEVPKEY_PciDevice_BaseClass": 3,
+      "DEVPKEY_PciDevice_CurrentLinkSpeed": 3,
+      "DEVPKEY_PciDevice_CurrentLinkWidth": 16,
+      "DEVPKEY_PciDevice_MaxLinkSpeed": 3,
+      "DEVPKEY_PciDevice_MaxLinkWidth": 16,
+      "DEVPKEY_Device_DriverVersion": "31.0.21925.1001"
+    }
+  ],
+  "pci_storage_controllers": [
+    {
+      "FriendlyName": "Controlador AHCI SATA Padrão",
+      "InstanceId": "PCI\\VEN_8086&DEV_8C02&SUBSYS_72708086&REV_05\\3&11583659&0&FA",
+      "Class": "HDC",
+      "DEVPKEY_Device_HardwareIds": [
+        "PCI\\VEN_8086&DEV_8C02&SUBSYS_72708086&REV_05",
+        "PCI\\VEN_8086&DEV_8C02&SUBSYS_72708086",
+        "PCI\\VEN_8086&DEV_8C02&CC_010601",
+        "PCI\\VEN_8086&DEV_8C02&CC_0106"
+      ],
+      "DEVPKEY_Device_LocationInfo": "Barramento PCI 0, dispositivo 31, função 2"
+    },
+    {
+      "FriendlyName": "Controlador de Espaços de Armazenamento da Microsoft",
+      "InstanceId": "ROOT\\SPACEPORT\\0000",
+      "Class": "SCSIAdapter",
+      "DEVPKEY_Device_HardwareIds": [
+        "Root\\Spaceport"
+      ]
+    },
+    {
+      "FriendlyName": "Controlador de Loopback de VHD da Microsoft",
+      "InstanceId": "{8E7BD593-6E6C-4C52-86A6-77175494DD8E}\\MSVHDHBA\\1&3030E83&0&01",
+      "Class": "SCSIAdapter",
+      "DEVPKEY_Device_HardwareIds": [
+        "{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\\MsVhdHba"
+      ],
+      "DEVPKEY_Device_LocationInfo": "VHD Bus 0"
+    }
+  ],
+  "physical_disks": [
+    {
+      "DeviceId": "1",
+      "FriendlyName": "MV512GB",
+      "Model": "MV512GB",
+      "SerialNumber": "2025071400073",
+      "MediaType": "SSD",
+      "BusType": "SATA",
+      "Size": 512110190592,
+      "HealthStatus": "Healthy",
+      "OperationalStatus": "OK",
+      "FirmwareVersion": "HT3C09Ba",
+      "SpindleSpeed": 0
+    },
+    {
+      "DeviceId": "0",
+      "FriendlyName": "KINGSTON SA400S37240G",
+      "Model": "KINGSTON SA400S37240G",
+      "SerialNumber": "50026B77848514AE",
+      "MediaType": "SSD",
+      "BusType": "SATA",
+      "Size": 240053181952,
+      "HealthStatus": "Healthy",
+      "OperationalStatus": "OK",
+      "FirmwareVersion": "SBFK62B3",
+      "SpindleSpeed": 0
+    },
+    {
+      "DeviceId": "3",
+      "FriendlyName": "ST500LM012 HN-M500MBB",
+      "Model": "ST500LM012 HN-M500MBB",
+      "SerialNumber": "S2SKJ5EC817941",
+      "MediaType": "HDD",
+      "BusType": "SATA",
+      "Size": 500107862016,
+      "HealthStatus": "Healthy",
+      "OperationalStatus": "OK",
+      "FirmwareVersion": "2AR10002",
+      "SpindleSpeed": "Unknown"
+    },
+    {
+      "DeviceId": "2",
+      "FriendlyName": "ST500LM012 HN-M500MBB",
+      "Model": "ST500LM012 HN-M500MBB",
+      "SerialNumber": "S2SKJ5AC900461",
+      "MediaType": "HDD",
+      "BusType": "SATA",
+      "Size": 500107862016,
+      "HealthStatus": "Healthy",
+      "OperationalStatus": "OK",
+      "FirmwareVersion": "2AR10002",
+      "SpindleSpeed": "Unknown"
+    }
+  ],
+  "disk_drives": [
+    {
+      "Index": 1,
+      "Model": "MV512GB",
+      "InterfaceType": "IDE",
+      "MediaType": "Fixed hard disk media",
+      "Size": 512105932800,
+      "Partitions": 3,
+      "FirmwareRevision": "HT3C09Ba",
+      "PNPDeviceID": "SCSI\\DISK&VEN_&PROD_MV512GB\\4&4608D35&0&020000"
+    },
+    {
+      "Index": 2,
+      "Model": "ST500LM012 HN-M500MBB",
+      "InterfaceType": "IDE",
+      "MediaType": "Fixed hard disk media",
+      "Size": 500105249280,
+      "Partitions": 3,
+      "FirmwareRevision": "2AR10002",
+      "PNPDeviceID": "SCSI\\DISK&VEN_&PROD_ST500LM012_HN-M5\\4&4608D35&0&030000"
+    },
+    {
+      "Index": 0,
+      "Model": "KINGSTON SA400S37240G",
+      "InterfaceType": "IDE",
+      "MediaType": "Fixed hard disk media",
+      "Size": 240046571520,
+      "Partitions": 3,
+      "FirmwareRevision": "SBFK62B3",
+      "PNPDeviceID": "SCSI\\DISK&VEN_&PROD_KINGSTON_SA400S3\\4&4608D35&0&010000"
+    },
+    {
+      "Index": 3,
+      "Model": "ST500LM012 HN-M500MBB",
+      "InterfaceType": "IDE",
+      "MediaType": "Fixed hard disk media",
+      "Size": 500105249280,
+      "Partitions": 1,
+      "FirmwareRevision": "2AR10002",
+      "PNPDeviceID": "SCSI\\DISK&VEN_&PROD_ST500LM012_HN-M5\\4&4608D35&0&040000"
+    }
+  ],
+  "volumes": [
+    {
+      "DriveLetter": "E",
+      "FileSystemLabel": "",
+      "FileSystem": "NTFS",
+      "DriveType": "Fixed",
+      "Size": 499400589312,
+      "SizeRemaining": 5012639744,
+      "HealthStatus": "Healthy"
+    },
+    {
+      "DriveLetter": "C",
+      "FileSystemLabel": "",
+      "FileSystem": "NTFS",
+      "DriveType": "Fixed",
+      "Size": 239042818048,
+      "SizeRemaining": 4918259712,
+      "HealthStatus": "Healthy"
+    },
+    {
+      "DriveLetter": "F",
+      "FileSystemLabel": "",
+      "FileSystem": "NTFS",
+      "DriveType": "Fixed",
+      "Size": 511402590208,
+      "SizeRemaining": 3653861376,
+      "HealthStatus": "Healthy"
+    },
+    {
+      "DriveLetter": "D",
+      "FileSystemLabel": "",
+      "FileSystem": "NTFS",
+      "DriveType": "Fixed",
+      "Size": 499035652096,
+      "SizeRemaining": 650625024,
+      "HealthStatus": "Healthy"
+    }
+  ],
+  "pagefiles": [
+    {
+      "Name": "C:\\pagefile.sys",
+      "AllocatedBaseSize": 4096,
+      "CurrentUsage": 3480,
+      "PeakUsage": 3482
+    },
+    {
+      "Name": "E:\\pagefile.sys",
+      "AllocatedBaseSize": 12288,
+      "CurrentUsage": 4747,
+      "PeakUsage": 4747
+    }
+  ],
+  "device_guard_vbs": {
+    "VirtualizationBasedSecurityStatus": 2,
+    "SecurityServicesRunning": [
+      2
+    ],
+    "SecurityServicesConfigured": [
+      2
+    ]
+  },
+  "power_scheme": "GUID do Esquema de Energia: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (Alto desempenho)",
+  "power_schemes_all": "\nEsquemas de Energia Existentes (* Ativos)\n-----------------------------------\nGUID do Esquema de Energia: 2bce1a19-abe5-4d65-b7a2-7174682663b5  (Desempenho Máximo)\nGUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\nGUID do Esquema de Energia: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (Alto desempenho) *\nGUID do Esquema de Energia: 91d53da0-7026-4e0c-a673-abae59c5afb6  (Desempenho Máximo)\nGUID do Esquema de Energia: 92b1f8ee-c906-4d3a-9f8a-3f2bc250ee92  (Desempenho Máximo)\nGUID do Esquema de Energia: 9897998c-92de-4669-853f-b7cd3ecb2790  (AMD Ryzen™ Balanced)\nGUID do Esquema de Energia: 9c79b31d-aea0-4782-93fb-e0b6568b8067  (Desempenho Máximo)\nGUID do Esquema de Energia: a1841308-3541-4fab-bc81-f71556f20b4a  (Economia de energia)\nGUID do Esquema de Energia: dc4d4efe-8272-42dd-97e3-eae69ac829f0  (Desempenho Máximo)",
+  "privileges": "\nINFORMAÇÕES DE PRIVILÉGIOS\n---------------------------\n\nNome de privilégio            Descrição                                 Estado    \n============================= ========================================= ==========\nSeShutdownPrivilege           Desligar o sistema                        Desativado\nSeChangeNotifyPrivilege       Ignorar a verificação completa            Ativada   \nSeUndockPrivilege             Remover o computador da base de encaixe   Desativado\nSeIncreaseWorkingSetPrivilege Aumentar conjunto de trabalho de processo Desativado\nSeTimeZonePrivilege           Alterar fuso horário                      Desativado",
+  "numa_nodes": [
+    {
+      "Name": "0",
+      "AvailableMBytes": 3898,
+      "FreeAndZeroPageListMBytes": 93,
+      "StandbyListMBytes": 3805,
+      "TotalMBytes": 32608
+    },
+    {
+      "Name": "_Total",
+      "AvailableMBytes": 3898,
+      "FreeAndZeroPageListMBytes": 93,
+      "StandbyListMBytes": 3805,
+      "TotalMBytes": 32608
+    }
+  ],
+  "llama_list_devices": "Available devices:\n  Vulkan0: Radeon RX 580 Series (8192 MiB, 7367 MiB free)\n\n",
+  "cpu_registry": {
+    "ProcessorNameString": "Intel(R) Xeon(R) CPU E5-2697 v3 @ 2.60GHz",
+    "Identifier": "Intel64 Family 6 Model 63 Stepping 2",
+    "~MHz": 2594,
+    "Update Revision": [
+      68,
+      0,
+      0,
+      0
+    ],
+    "Previous Update Revision": [
+      61,
+      0,
+      0,
+      0
+    ],
+    "Platform Specific Field 1": 1
+  },
+  "installed_toolchains": {
+    "git": [
+      "git version 2.53.0.windows.1"
+    ],
+    "cmake": [
+      "cmake version 4.3.2",
+      ""
+    ],
+    "cl": [
+      "INFORMAÇÕES: não foi possível localizar arquivos para o(s) padrão(ões) especificado(s)."
+    ],
+    "clang": [
+      "INFORMAÇÕES: não foi possível localizar arquivos para o(s) padrão(ões) especificado(s)."
+    ],
+    "gcc": [
+      "INFORMAÇÕES: não foi possível localizar arquivos para o(s) padrão(ões) especificado(s)."
+    ],
+    "vulkaninfo": [
+      "C:\\Windows\\System32\\vulkaninfo.exe"
+    ],
+    "python": [
+      "Python 3.11.9"
+    ]
+  }
+}

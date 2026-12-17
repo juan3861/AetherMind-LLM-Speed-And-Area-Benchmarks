@@ -1,0 +1,53 @@
+[2026-12-16 16:48:18] [WARN] F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-IQ2_XXS.gguf nao encontrado ou incompleto; rodando apenas R5_C0.
+[2026-12-16 16:48:18] 
+==============================================================================================
+[2026-12-16 16:48:18] [SOTA] R5_C0a_q2k_12t_ser6_nogr | ik_llama.cpp Clang23 Haswell | i1-Q2_K 12T (0x5555550) SEM -gr + -ser 6,1 (6/8 experts)
+[2026-12-16 16:48:18]   RAM Livre: 16.37 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 16:49:31]   [+] Online em 71.92s | RSS inicial=13104.1 MB
+[2026-12-16 16:49:31]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 16:49:45]     [P1:conv_ptbr] ok=True TTFT=1.915s | PP=45.41 t/s | TG=9.75 t/s | loop=False
+[2026-12-16 16:49:51]     [P1:ironia_ptbr] ok=True TTFT=1.193s | PP=70.37 t/s | TG=10.79 t/s | loop=False
+[2026-12-16 16:49:53]     [P1:logica_math] ok=True TTFT=1.577s | PP=49.13 t/s | TG=14.72 t/s | loop=False
+[2026-12-16 16:50:01]     [P1:codigo_py] ok=True TTFT=1.08s | PP=77.38 t/s | TG=11.52 t/s | loop=False
+[2026-12-16 16:50:01]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 16:50:18]     [P2:conv_ptbr] ok=True TTFT=1.069s | PP=77.17 t/s | TG=7.64 t/s | loop=False
+[2026-12-16 16:50:25]     [P2:ironia_ptbr] ok=True TTFT=1.044s | PP=80.04 t/s | TG=9.33 t/s | loop=False
+[2026-12-16 16:50:26]     [P2:logica_math] ok=True TTFT=0.968s | PP=80.21 t/s | TG=16.31 t/s | loop=False
+[2026-12-16 16:50:40]     [P2:codigo_py] ok=True TTFT=1.026s | PP=81.65 t/s | TG=9.25 t/s | loop=False
+[2026-12-16 16:51:00]     [live_chat (KV Quente)] ok=True TTFT=1.307s | PP=82.64 t/s | TG=9.05 t/s
+[2026-12-16 16:51:00]   [=] RESULTADO R5_C0a_q2k_12t_ser6_nogr: Warm TG=10.63 t/s (Conv=8.48 / Tech=12.78) | Pico=16.31 t/s | PP=79.77 t/s | TTFT=1.027s | LiveChat=9.05 t/s | Acc=0.0% | RSS=13372.4 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 16:51:05] 
+==============================================================================================
+[2026-12-16 16:51:05] [SOTA] R5_C0b_q2k_12t_ser5_nogr | ik_llama.cpp Clang23 Haswell | i1-Q2_K 12T (0x5555550) SEM -gr + -ser 5,1 (5/8 experts)
+[2026-12-16 16:51:05]   RAM Livre: 17.07 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 16:52:20]   [+] Online em 74.82s | RSS inicial=13104.8 MB
+[2026-12-16 16:52:20]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 16:52:36]     [P1:conv_ptbr] ok=True TTFT=1.759s | PP=47.64 t/s | TG=8.53 t/s | loop=False
+[2026-12-16 16:52:44]     [P1:ironia_ptbr] ok=True TTFT=1.86s | PP=43.47 t/s | TG=11.29 t/s | loop=False
+[2026-12-16 16:52:45]     [P1:logica_math] ok=True TTFT=1.005s | PP=76.97 t/s | TG=15.04 t/s | loop=False
+[2026-12-16 16:52:55]     [P1:codigo_py] ok=True TTFT=1.076s | PP=77.49 t/s | TG=9.69 t/s | loop=False
+[2026-12-16 16:52:55]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 16:53:12]     [P2:conv_ptbr] ok=True TTFT=1.533s | PP=82.47 t/s | TG=7.85 t/s | loop=False
+[2026-12-16 16:53:19]     [P2:ironia_ptbr] ok=True TTFT=1.491s | PP=81.54 t/s | TG=8.96 t/s | loop=False
+[2026-12-16 16:53:21]     [P2:logica_math] ok=True TTFT=1.098s | PP=70.32 t/s | TG=14.42 t/s | loop=False
+[2026-12-16 16:53:32]     [P2:codigo_py] ok=True TTFT=1.142s | PP=73.81 t/s | TG=8.55 t/s | loop=False
+[2026-12-16 16:53:52]     [live_chat (KV Quente)] ok=True TTFT=1.455s | PP=73.89 t/s | TG=8.39 t/s
+[2026-12-16 16:53:52]   [=] RESULTADO R5_C0b_q2k_12t_ser5_nogr: Warm TG=9.95 t/s (Conv=8.41 / Tech=11.48) | Pico=15.04 t/s | PP=77.03 t/s | TTFT=1.316s | LiveChat=8.39 t/s | Acc=0.0% | RSS=13371.0 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 16:53:57] 
+==============================================================================================
+[2026-12-16 16:53:57] [SOTA] R5_C0c_q2k_12t_ser4_nogr | ik_llama.cpp Clang23 Haswell | i1-Q2_K 12T (0x5555550) SEM -gr + -ser 4,1 (4/8 experts)
+[2026-12-16 16:53:57]   RAM Livre: 17.13 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 16:55:12]   [+] Online em 75.12s | RSS inicial=13106.2 MB
+[2026-12-16 16:55:12]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 16:55:28]     [P1:conv_ptbr] ok=True TTFT=1.514s | PP=56.42 t/s | TG=8.42 t/s | loop=False
+[2026-12-16 16:55:33]     [P1:ironia_ptbr] ok=True TTFT=1.239s | PP=69.72 t/s | TG=9.69 t/s | loop=False
+[2026-12-16 16:55:35]     [P1:logica_math] ok=True TTFT=1.038s | PP=74.38 t/s | TG=7.75 t/s | loop=False
+[2026-12-16 16:55:48]     [P1:codigo_py] ok=True TTFT=1.213s | PP=68.45 t/s | TG=10.11 t/s | loop=False
+[2026-12-16 16:55:48]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 16:56:03]     [P2:conv_ptbr] ok=True TTFT=1.087s | PP=75.66 t/s | TG=9.25 t/s | loop=False
+[2026-12-16 16:56:10]     [P2:ironia_ptbr] ok=True TTFT=1.053s | PP=80.18 t/s | TG=10.85 t/s | loop=False
+[2026-12-16 16:56:12]     [P2:logica_math] ok=True TTFT=1.016s | PP=76.03 t/s | TG=10.55 t/s | loop=False
+[2026-12-16 16:56:20]     [P2:codigo_py] ok=True TTFT=1.074s | PP=77.9 t/s | TG=11.41 t/s | loop=False
+[2026-12-16 16:56:38]     [live_chat (KV Quente)] ok=True TTFT=1.403s | PP=75.96 t/s | TG=10.59 t/s
+[2026-12-16 16:56:38]   [=] RESULTADO R5_C0c_q2k_12t_ser4_nogr: Warm TG=10.52 t/s (Conv=10.05 / Tech=10.98) | Pico=11.41 t/s | PP=77.44 t/s | TTFT=1.057s | LiveChat=10.59 t/s | Acc=0.0% | RSS=13372.1 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 16:56:43] [DONE] Round 5C IQK Quants concluido!

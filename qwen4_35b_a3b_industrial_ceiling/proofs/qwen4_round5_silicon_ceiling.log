@@ -1,0 +1,115 @@
+[2026-12-16 15:28:24] 
+==============================================================================================
+[2026-12-16 15:28:24] [SOTA] R5_A1_12t_gr_full8 | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 12T (T02 + -gr Graph Reuse, 8/8 experts)
+[2026-12-16 15:28:24]   RAM Livre: 16.48 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 15:29:37]   [+] Online em 72.35s | RSS inicial=13102.8 MB
+[2026-12-16 15:29:37]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:29:47]     [P1:conv_ptbr] ok=True TTFT=1.293s | PP=64.91 t/s | TG=12.56 t/s | loop=False
+[2026-12-16 15:29:57]     [P1:ironia_ptbr] ok=True TTFT=1.073s | PP=76.68 t/s | TG=13.25 t/s | loop=False
+[2026-12-16 15:30:00]     [P1:logica_math] ok=True TTFT=1.16s | PP=66.26 t/s | TG=13.92 t/s | loop=False
+[2026-12-16 15:30:06]     [P1:codigo_py] ok=True TTFT=1.063s | PP=78.39 t/s | TG=13.01 t/s | loop=False
+[2026-12-16 15:30:06]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 15:30:17]     [P2:conv_ptbr] ok=True TTFT=1.021s | PP=82.41 t/s | TG=12.93 t/s | loop=False
+[2026-12-16 15:30:23]     [P2:ironia_ptbr] ok=True TTFT=1.016s | PP=81.08 t/s | TG=12.91 t/s | loop=False
+[2026-12-16 15:30:25]     [P2:logica_math] ok=True TTFT=1.13s | PP=68.04 t/s | TG=13.95 t/s | loop=False
+[2026-12-16 15:30:31]     [P2:codigo_py] ok=True TTFT=1.238s | PP=68.16 t/s | TG=13.28 t/s | loop=False
+[2026-12-16 15:30:46]     [live_chat (KV Quente)] ok=True TTFT=1.314s | PP=82.81 t/s | TG=12.96 t/s
+[2026-12-16 15:30:46]   [=] RESULTADO R5_A1_12t_gr_full8: Warm TG=13.27 t/s (Conv=12.92 / Tech=13.61) | Pico=13.95 t/s | PP=74.92 t/s | TTFT=1.101s | LiveChat=12.96 t/s | Acc=0.0% | RSS=13374.6 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 15:30:50] 
+==============================================================================================
+[2026-12-16 15:30:50] [SOTA] R5_A2_12t_gr_ser6 | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 12T (T02 + -gr + -ser 6,1 — 6/8 experts)
+[2026-12-16 15:30:50]   RAM Livre: 17.46 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 15:32:00]   [+] Online em 70.28s | RSS inicial=13104.1 MB
+[2026-12-16 15:32:00]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:32:11]     [P1:conv_ptbr] ok=True TTFT=1.19s | PP=69.77 t/s | TG=13.47 t/s | loop=False
+[2026-12-16 15:32:15]     [P1:ironia_ptbr] ok=True TTFT=1.116s | PP=73.77 t/s | TG=13.61 t/s | loop=False
+[2026-12-16 15:32:17]     [P1:logica_math] ok=True TTFT=0.995s | PP=77.97 t/s | TG=16.36 t/s | loop=False
+[2026-12-16 15:32:28]     [P1:codigo_py] ok=True TTFT=1.071s | PP=77.87 t/s | TG=13.75 t/s | loop=False
+[2026-12-16 15:32:28]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 15:32:38]     [P2:conv_ptbr] ok=True TTFT=1.015s | PP=81.53 t/s | TG=13.44 t/s | loop=False
+[2026-12-16 15:32:43]     [P2:ironia_ptbr] ok=True TTFT=1.11s | PP=75.95 t/s | TG=13.47 t/s | loop=False
+[2026-12-16 15:32:45]     [P2:logica_math] ok=True TTFT=0.985s | PP=78.86 t/s | TG=14.55 t/s | loop=False
+[2026-12-16 15:32:51]     [P2:codigo_py] ok=True TTFT=1.007s | PP=83.19 t/s | TG=13.9 t/s | loop=False
+[2026-12-16 15:33:05]     [live_chat (KV Quente)] ok=True TTFT=1.25s | PP=84.88 t/s | TG=13.19 t/s
+[2026-12-16 15:33:05]   [=] RESULTADO R5_A2_12t_gr_ser6: Warm TG=13.84 t/s (Conv=13.46 / Tech=14.23) | Pico=16.36 t/s | PP=79.88 t/s | TTFT=1.029s | LiveChat=13.19 t/s | Acc=0.0% | RSS=13371.4 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 15:33:10] 
+==============================================================================================
+[2026-12-16 15:33:10] [SOTA] R5_A3_12t_gr_ser5 | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 12T (T02 + -gr + -ser 5,1 — 5/8 experts)
+[2026-12-16 15:33:10]   RAM Livre: 17.67 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 15:34:20]   [+] Online em 70.14s | RSS inicial=13103.5 MB
+[2026-12-16 15:34:20]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:34:30]     [P1:conv_ptbr] ok=True TTFT=1.326s | PP=64.39 t/s | TG=13.36 t/s | loop=False
+[2026-12-16 15:34:40]     [P1:ironia_ptbr] ok=True TTFT=1.143s | PP=72.84 t/s | TG=13.21 t/s | loop=False
+[2026-12-16 15:34:41]     [P1:logica_math] ok=True TTFT=1.0s | PP=77.57 t/s | TG=15.7 t/s | loop=False
+[2026-12-16 15:34:48]     [P1:codigo_py] ok=True TTFT=1.079s | PP=77.43 t/s | TG=13.2 t/s | loop=False
+[2026-12-16 15:34:48]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 15:34:58]     [P2:conv_ptbr] ok=True TTFT=1.015s | PP=81.48 t/s | TG=13.18 t/s | loop=False
+[2026-12-16 15:35:05]     [P2:ironia_ptbr] ok=True TTFT=1.017s | PP=81.27 t/s | TG=12.98 t/s | loop=False
+[2026-12-16 15:35:06]     [P2:logica_math] ok=True TTFT=0.99s | PP=78.31 t/s | TG=16.13 t/s | loop=False
+[2026-12-16 15:35:18]     [P2:codigo_py] ok=True TTFT=1.165s | PP=71.6 t/s | TG=13.0 t/s | loop=False
+[2026-12-16 15:35:33]     [live_chat (KV Quente)] ok=True TTFT=1.303s | PP=83.67 t/s | TG=13.05 t/s
+[2026-12-16 15:35:33]   [=] RESULTADO R5_A3_12t_gr_ser5: Warm TG=13.82 t/s (Conv=13.08 / Tech=14.56) | Pico=16.13 t/s | PP=78.16 t/s | TTFT=1.047s | LiveChat=13.05 t/s | Acc=0.0% | RSS=13377.3 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 15:35:37] 
+==============================================================================================
+[2026-12-16 15:35:37] [SOTA] R5_A4_12t_gr_ngram | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 12T (T02 + -gr + ngram-simple zero-VRAM)
+[2026-12-16 15:35:37]   RAM Livre: 17.79 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 15:36:46]   [+] Online em 69.07s | RSS inicial=14116.2 MB
+[2026-12-16 15:36:46]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:36:57]     [P1:conv_ptbr] ok=True TTFT=1.215s | PP=68.34 t/s | TG=13.18 t/s | loop=False
+[2026-12-16 15:37:02]     [P1:ironia_ptbr] ok=True TTFT=1.088s | PP=75.65 t/s | TG=13.72 t/s | loop=False
+[2026-12-16 15:37:03]     [P1:logica_math] ok=True TTFT=1.059s | PP=72.89 t/s | TG=14.99 t/s | loop=False
+[2026-12-16 15:37:15]     [P1:codigo_py] ok=True TTFT=1.081s | PP=77.16 t/s | TG=13.04 t/s | loop=False | draft=0/16 (0.0%)
+[2026-12-16 15:37:15]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 15:37:25]     [P2:conv_ptbr] ok=True TTFT=1.017s | PP=81.19 t/s | TG=12.86 t/s | loop=False
+[2026-12-16 15:37:32]     [P2:ironia_ptbr] ok=True TTFT=1.034s | PP=79.77 t/s | TG=13.14 t/s | loop=False
+[2026-12-16 15:37:33]     [P2:logica_math] ok=True TTFT=0.956s | PP=81.14 t/s | TG=15.72 t/s | loop=False
+[2026-12-16 15:37:39]     [P2:codigo_py] ok=True TTFT=1.02s | PP=82.13 t/s | TG=13.15 t/s | loop=False
+[2026-12-16 15:37:54]     [live_chat (KV Quente)] ok=True TTFT=1.291s | PP=83.62 t/s | TG=13.14 t/s
+[2026-12-16 15:37:54]   [=] RESULTADO R5_A4_12t_gr_ngram: Warm TG=13.72 t/s (Conv=13.0 / Tech=14.44) | Pico=15.72 t/s | PP=81.06 t/s | TTFT=1.007s | LiveChat=13.14 t/s | Acc=0.0% | RSS=14398.4 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 15:37:58] 
+==============================================================================================
+[2026-12-16 15:37:58] [SOTA] R5_B1_vk_ot_output_only | ik_llama.cpp Clang23 + RX580 VK | ik_llama VK Cirurgico 1-Hop: APENAS output.weight (398MB Q6_K)=Vulkan0, resto CPU
+[2026-12-16 15:37:58]   RAM Livre: 17.93 GiB | BIN=E:\ik_llama_clang_vk_build\bin\llama-server.exe
+[2026-12-16 15:39:19]   [+] Online em 79.18s | RSS inicial=13534.4 MB
+[2026-12-16 15:39:19]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 15:39:24]     [P1:conv_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 15:39:26]     [P1:ironia_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 15:39:26]     [EARLY-STOP GPU] max TG=0.0 < 4.5 t/s nos 2 primeiros prompts; avançando.
+[2026-12-16 15:39:31]   [=] RESULTADO R5_B1_vk_ot_output_only: Warm TG=0.0 t/s (Conv=0.0 / Tech=0.0) | Pico=0.0 t/s | PP=0.0 t/s | TTFT=99.0s | LiveChat=N/A t/s | Acc=0.0% | RSS=13534.4 MB | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+[2026-12-16 15:39:34] 
+==============================================================================================
+[2026-12-16 15:39:34] [SOTA] R5_B2_vk_ot_asi_attn_gpu_exps_cpu | ik_llama.cpp Clang23 + RX580 VK | ik_llama VK Cirurgia ASI: Atencao/SSM/Roteador/SharedExp/Output/KV=Vulkan0, _exps/PLE=CPU
+[2026-12-16 15:39:34]   RAM Livre: 17.61 GiB | BIN=E:\ik_llama_clang_vk_build\bin\llama-server.exe
+[2026-12-16 15:40:41]   [BOOT FAILED] EXITED_3221226505 em 65.6s | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+g up/gate experts weight in layer 29
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 30
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 31
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 32
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 33
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 34
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 35
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 36
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 37
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 38
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 39
+F:/tools/ik_llama_src/ggml/src/ggml-backend.cpp:1723: GGML_ASSERT(ggml_backend_supports_op(sched->backends[*storage_backend_id], node)) failed
+
+[2026-12-16 15:40:44] 
+==============================================================================================
+[2026-12-16 15:40:44] [SOTA] R5_B3_vk_ot_last8_contiguous | ik_llama.cpp Clang23 + RX580 VK | ik_llama VK 1-Hop Contiguo: blk.32..39 + output.weight=Vulkan0, blk.0..31=CPU
+[2026-12-16 15:40:44]   RAM Livre: 17.57 GiB | BIN=E:\ik_llama_clang_vk_build\bin\llama-server.exe
+[2026-12-16 15:41:50]   [BOOT FAILED] EXITED_3221226505 em 64.38s | TDR={'wer_141_count': 0, 'display_4101_count': 0}
+g up/gate experts weight in layer 29
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 30
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 31
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 32
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 33
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 34
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 35
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 36
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 37
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 38
+llama_repack_up_gate_exps: repacking up/gate experts weight in layer 39
+F:/tools/ik_llama_src/ggml/src/ggml-backend.cpp:1723: GGML_ASSERT(ggml_backend_supports_op(sched->backends[*storage_backend_id], node)) failed
+
+[2026-12-16 15:41:52] [DONE] Round 5A/5B concluido!

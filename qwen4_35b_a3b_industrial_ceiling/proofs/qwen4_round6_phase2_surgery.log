@@ -1,0 +1,68 @@
+[2026-12-16 19:01:54] [CLEAN] Removendo arquivo temporario anterior: Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q8_0.gguf
+[2026-12-16 19:01:54] [COOLDOWN] 20s para normalizar PL1/temperatura antes do controle...
+[2026-12-16 19:02:14] 
+==============================================================================================
+[2026-12-16 19:02:14] [SOTA] R6_CTRL_orig_q2k_ger_kvq8 | ik_llama 7b101f5 ThinLTO (Controle Original) | Controle Fresco: i1-Q2_K Original (685 MiB BF16) + 7b101f5 ThinLTO + -ger + KV q8_0
+[2026-12-16 19:02:14]   RAM Livre: 21.27 GiB | BIN=F:\tools\ik_llama_clang_lto_build\bin\llama-server.exe
+[2026-12-16 19:02:47]   [+] Online em 31.7s | RSS inicial=13138.6 MB
+[2026-12-16 19:02:47]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 19:03:00]     [P1:conv_ptbr] ok=True TTFT=1.161s | PP=71.11 t/s | TG=9.69 t/s | loop=False
+[2026-12-16 19:03:07]     [P1:ironia_ptbr] ok=True TTFT=1.069s | PP=77.03 t/s | TG=11.82 t/s | loop=False
+[2026-12-16 19:03:09]     [P1:logica_math] ok=True TTFT=1.035s | PP=74.71 t/s | TG=14.85 t/s | loop=False
+[2026-12-16 19:03:19]     [P1:codigo_py] ok=True TTFT=1.176s | PP=71.91 t/s | TG=8.54 t/s | loop=False
+[2026-12-16 19:03:19]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 19:03:31]     [P2:conv_ptbr] ok=True TTFT=0.988s | PP=83.54 t/s | TG=11.14 t/s | loop=False
+[2026-12-16 19:03:38]     [P2:ironia_ptbr] ok=True TTFT=1.007s | PP=82.09 t/s | TG=13.15 t/s | loop=False
+[2026-12-16 19:03:40]     [P2:logica_math] ok=True TTFT=0.964s | PP=82.59 t/s | TG=16.18 t/s | loop=False
+[2026-12-16 19:03:48]     [P2:codigo_py] ok=True TTFT=1.01s | PP=82.86 t/s | TG=9.7 t/s | loop=False
+[2026-12-16 19:04:08]     [live_chat (KV Quente)] ok=True TTFT=2.065s | PP=53.43 t/s | TG=11.26 t/s
+[2026-12-16 19:04:08]   [=] RESULTADO R6_CTRL_orig_q2k_ger_kvq8: Warm TG=12.54 t/s (Conv=12.14 / Tech=12.94) | Pico=16.18 t/s | PP=82.77 t/s | TTFT=0.992s | LiveChat=11.26 t/s | Acc=0.0% | RSS=13350.2 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 19:04:13]   [AUDIT] R6_CTRL_orig_q2k_ger_kvq8: TG=12.54 | Conv=12.14 | Live=11.26 | PP=82.77 | TTFT=0.992 | Peak=16.18 | CJK=0 | QC={'math_exact_42_86': True, 'code_has_is_pal': True, 'zero_loops': True}
+[2026-12-16 19:04:13] [SURGERY] Gerando Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q6_0_R4.gguf (BF16 hc_* + indexer -> Q6_0_R4, timeout=1200s)...
+[2026-12-16 19:15:39] [SURGERY OK] Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q6_0_R4.gguf (23.416 GiB) criado em 686.3s!
+[2026-12-16 19:15:39] [COOLDOWN] 20s para normalizar PL1/temperatura antes do benchmark cirurgico...
+[2026-12-16 19:15:59] 
+==============================================================================================
+[2026-12-16 19:15:59] [SOTA] R6_5_surgical_HC_Q6_0_R4 | ik_llama 7b101f5 ThinLTO + BF16 Surgery | Cirurgia BF16->Q6_0_R4 (APENAS hc_* + indexer; -418.4 MiB/tok + kernels AVX2 R4!)
+[2026-12-16 19:15:59]   RAM Livre: 22.06 GiB | BIN=F:\tools\ik_llama_clang_lto_build\bin\llama-server.exe
+[2026-12-16 19:17:11]   [+] Online em 71.7s | RSS inicial=12737.9 MB
+[2026-12-16 19:17:11]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 19:17:21]     [P1:conv_ptbr] ok=True TTFT=1.226s | PP=68.73 t/s | TG=14.06 t/s | loop=False
+[2026-12-16 19:17:27]     [P1:ironia_ptbr] ok=True TTFT=1.363s | PP=60.02 t/s | TG=8.45 t/s | loop=False
+[2026-12-16 19:17:29]     [P1:logica_math] ok=True TTFT=1.0s | PP=78.21 t/s | TG=15.49 t/s | loop=False
+[2026-12-16 19:17:38]     [P1:codigo_py] ok=True TTFT=1.019s | PP=82.19 t/s | TG=10.21 t/s | loop=False
+[2026-12-16 19:17:38]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 19:17:48]     [P2:conv_ptbr] ok=True TTFT=0.974s | PP=85.06 t/s | TG=13.88 t/s | loop=False
+[2026-12-16 19:17:53]     [P2:ironia_ptbr] ok=True TTFT=1.405s | PP=58.13 t/s | TG=14.19 t/s | loop=False
+[2026-12-16 19:17:55]     [P2:logica_math] ok=True TTFT=0.936s | PP=83.27 t/s | TG=15.57 t/s | loop=False
+[2026-12-16 19:18:06]     [P2:codigo_py] ok=True TTFT=1.268s | PP=65.63 t/s | TG=8.74 t/s | loop=False
+[2026-12-16 19:18:24]     [live_chat (KV Quente)] ok=True TTFT=1.893s | PP=58.0 t/s | TG=10.94 t/s
+[2026-12-16 19:18:24]   [=] RESULTADO R6_5_surgical_HC_Q6_0_R4: Warm TG=13.1 t/s (Conv=14.04 / Tech=12.16) | Pico=15.57 t/s | PP=73.02 t/s | TTFT=1.146s | LiveChat=10.94 t/s | Acc=0.0% | RSS=12945.2 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 19:18:29]   [AUDIT] R6_5_surgical_HC_Q6_0_R4: TG=13.1 | Conv=14.04 | Live=10.94 | PP=73.02 | TTFT=1.146 | Peak=15.57 | CJK=0 | QC={'math_exact_42_86': True, 'code_has_is_pal': True, 'zero_loops': True}
+[2026-12-16 19:18:30]   [VEREDITO R6_5_surgical_HC_Q6_0_R4] ok_qual=True | TG=13.10 (vs ctrl 12.54) | Conv=14.04
+[2026-12-16 19:18:32] [SURGERY] Gerando Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q5_0_R4.gguf (BF16 hc_* + indexer -> Q5_0_R4, timeout=1200s)...
+[2026-12-16 19:35:16] [SURGERY OK] Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q5_0_R4.gguf (23.373 GiB) criado em 1004.8s!
+[2026-12-16 19:35:16] [COOLDOWN] 20s para normalizar PL1/temperatura antes do benchmark cirurgico...
+[2026-12-16 19:35:36] 
+==============================================================================================
+[2026-12-16 19:35:36] [SOTA] R6_6_surgical_HC_Q5_0_R4 | ik_llama 7b101f5 ThinLTO + BF16 Surgery | Cirurgia BF16->Q5_0_R4 (APENAS hc_* + indexer; -460 MiB/tok + kernels AVX2 R4!)
+[2026-12-16 19:35:36]   RAM Livre: 19.26 GiB | BIN=F:\tools\ik_llama_clang_lto_build\bin\llama-server.exe
+[2026-12-16 19:36:49]   [+] Online em 66.82s | RSS inicial=12696.8 MB
+[2026-12-16 19:36:49]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 19:37:00]     [P1:conv_ptbr] ok=True TTFT=1.162s | PP=73.79 t/s | TG=11.85 t/s | loop=False
+[2026-12-16 19:37:14]     [P1:ironia_ptbr] ok=True TTFT=3.494s | PP=68.85 t/s | TG=10.33 t/s | loop=False
+[2026-12-16 19:37:17]     [P1:logica_math] ok=True TTFT=2.917s | PP=65.18 t/s | TG=6.11 t/s | loop=False
+[2026-12-16 19:37:32]     [P1:codigo_py] ok=True TTFT=1.38s | PP=60.53 t/s | TG=8.53 t/s | loop=False
+[2026-12-16 19:37:32]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 19:37:48]     [P2:conv_ptbr] ok=True TTFT=1.224s | PP=67.27 t/s | TG=8.25 t/s | loop=False
+[2026-12-16 19:37:57]     [P2:ironia_ptbr] ok=True TTFT=0.996s | PP=83.12 t/s | TG=12.85 t/s | loop=False
+[2026-12-16 19:37:59]     [P2:logica_math] ok=True TTFT=1.339s | PP=58.39 t/s | TG=17.56 t/s | loop=False
+[2026-12-16 19:38:07]     [P2:codigo_py] ok=True TTFT=1.625s | PP=50.69 t/s | TG=10.04 t/s | loop=False
+[2026-12-16 19:38:32]     [live_chat (KV Quente)] ok=True TTFT=4.393s | PP=91.17 t/s | TG=8.07 t/s
+[2026-12-16 19:38:32]   [=] RESULTADO R6_6_surgical_HC_Q5_0_R4: Warm TG=12.17 t/s (Conv=10.55 / Tech=13.8) | Pico=17.56 t/s | PP=64.87 t/s | TTFT=1.296s | LiveChat=8.07 t/s | Acc=0.0% | RSS=12927.9 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 19:38:37]   [AUDIT] R6_6_surgical_HC_Q5_0_R4: TG=12.17 | Conv=10.55 | Live=8.07 | PP=64.87 | TTFT=1.296 | Peak=17.56 | CJK=0 | QC={'math_exact_42_86': True, 'code_has_is_pal': True, 'zero_loops': True}
+[2026-12-16 19:38:37]   [VEREDITO R6_6_surgical_HC_Q5_0_R4] ok_qual=True | TG=12.17 (vs ctrl 12.54) | Conv=10.55
+[2026-12-16 19:38:39] [RESTORE WINNER] Recriando vencedor cirurgico Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q6_0_R4.gguf (Q6_0_R4)...
+[2026-12-16 19:38:39] [SURGERY] Gerando Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q6_0_R4.gguf (BF16 hc_* + indexer -> Q6_0_R4, timeout=1200s)...
+[2026-12-16 19:52:56] [SURGERY OK] Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K-HC_Q6_0_R4.gguf (23.416 GiB) criado em 857.9s!
+[2026-12-16 19:52:56] [DONE] Round 6 Fase 2 concluida! Ctrl=12.54 -> Melhor=13.10 t/s | Winner=Q6_0_R4

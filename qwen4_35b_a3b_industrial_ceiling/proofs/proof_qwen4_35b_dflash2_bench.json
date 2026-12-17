@@ -1,0 +1,118 @@
+{
+  "benchmark": "Qwen4-35B-A3B + DFlash2",
+  "generated_at": "2026-12-10 01:13:17",
+  "results": [
+    {
+      "id": "qwen4_35b_baseline_cpu_t8",
+      "mode": "CPU 8T Baseline (Sem DFlash2)",
+      "status": "COMPLETED",
+      "boot_s": 38.68,
+      "rss_mb": 2672.4,
+      "warm_avg_tg_tps": 4.63,
+      "warm_avg_pp_tps": 14.38,
+      "warm_avg_ttft_s": 5.496,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 16.414,
+          "pp_tps": 4.82,
+          "tg_tps": 5.18,
+          "has_loop": false,
+          "text": "Cara, depende muito do que tá te incomodando. Mas se eu tivesse que dar uma resposta honesta: eu não largaria sem ter um plano mínimo.\n\nO que eu faria no seu lugar: primeiro, entender se o problema é o trabalho em si (função, chefe, cultura) ou se é algo mais amplo tipo estagnação ou burnout. Porque se você sair só pra escapar, a chance de trocar de um problema por outro é grande.\n\nDepois, eu me posicionaria. Mesmo que demore 3 ou 4 meses, eu garanto que"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 4.956,
+          "pp_tps": 16.07,
+          "tg_tps": 5.51,
+          "has_loop": false,
+          "text": "Domingo, 6h da manhã, furadeira no ouvido — isso é tortura, não é \"paz espiritual\". Se ele não tinha autorização pra fazer obra nesse horário, pode até ser infração. Mas antes de qualquer coisa formal, vai lá e bate na porta: às vezes o cara nem sabe que acordou você ou tá com urgência de uma coisa que não esperava. Se for malandro mesmo, aí sim você fala sério — com a prefeitura ou até com a polícia, dependendo do caso."
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 5.149,
+          "pp_tps": 14.54,
+          "tg_tps": 3.48,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 6.384,
+          "pp_tps": 12.54,
+          "tg_tps": 4.91,
+          "has_loop": false,
+          "text": "```python\nimport unicodedata\n\ndef is_pal(s):\n    t = ''.join(c.lower() for c in unicodedata.normalize('NFD', s) if c.isalpha())\n    return t == t[::-1]\n```\n\n`unicodedata.normalize('NFD', ...)` separa acentos em caracteres base + diacríticos, então filtramos com `isalpha()` mantendo apenas letras. Funciona com \"Amém\", \"Óbvio\", espaços e pontuação."
+        }
+      ]
+    },
+    {
+      "id": "qwen4_35b_dflash2_cpu_t8",
+      "mode": "CPU 8T + DFlash2 (draft-dflash2)",
+      "status": "COMPLETED",
+      "boot_s": 23.95,
+      "rss_mb": 2875.3,
+      "warm_avg_tg_tps": 2.62,
+      "warm_avg_pp_tps": 16.94,
+      "warm_avg_ttft_s": 4.695,
+      "tdr_events": {
+        "display_4101_count": 0,
+        "wer_141_count": 0
+      },
+      "runs": [
+        {
+          "name": "conv_ptbr",
+          "ok": true,
+          "ttft_s": 18.526,
+          "pp_tps": 4.27,
+          "tg_tps": 2.04,
+          "has_loop": false,
+          "text": "Cara, depende do que exatamente tá te incomodando. Se é só tédio ou burnout pontual, sair pode não resolver — você troca de cenário e os problemas continuam.\n\nMas se é algo estrutural (cultura tóxica, sem crescimento, salário que não paga o que você precisa), aí segura a ansiedade: **garante mais tempo de reserva antes de pular**. Uns 6 meses de caixa te dá liberdade pra negociar melhor ou até demorar mais na busca sem aceitar qualquer coisa por desespero.\n\nO que eu faria no seu lugar: começaria"
+        },
+        {
+          "name": "ironia_ptbr",
+          "ok": true,
+          "ttft_s": 4.366,
+          "pp_tps": 18.35,
+          "tg_tps": 2.11,
+          "has_loop": false,
+          "text": "Pior que tem gente que acha que domingo de manhã é hora livre pra obra, sem noção do direito de descanso alheio.\n\nSe for algo pontual e necessário, ok. Mas se tá te incomodando, vale uma conversa direta com o vizinho antes de qualquer escalada — muita gente realmente não percebe o incômodo que causa. Se não resolver, dá pra acionar a prefeitura sobre ruído ou até registrar num termo de infração.\n\nDomingo às 6h com furadeira é mesmo uma tortura, o sentimento é legítimo."
+        },
+        {
+          "name": "logica_math",
+          "ok": true,
+          "ttft_s": 4.205,
+          "pp_tps": 17.94,
+          "tg_tps": 2.28,
+          "has_loop": false,
+          "text": "42,86"
+        },
+        {
+          "name": "codigo_py",
+          "ok": true,
+          "ttft_s": 5.514,
+          "pp_tps": 14.52,
+          "tg_tps": 3.48,
+          "has_loop": false,
+          "text": "```python\nimport unicodedata\n\ndef is_pal(s):\n    t = ''.join(c.lower() for c in unicodedata.normalize('NFD', s) if c.isalpha())\n    return t == t[::-1]\n```\n\nNormaliza com `NFD` para decompor acentos, então descarta tudo que não é letra antes de comparar. Exemplos:\n\n```python\nis_pal(\"A cara jarra\")       # True\nis_pal(\"Só os olhos\")        # False\nis_pal(\"Ovo\")                # True\n```"
+        }
+      ]
+    },
+    {
+      "id": "qwen4_35b_dflash2_gpu_rx580",
+      "mode": "GPU RX580 (--n-cpu-moe 28) + DFlash2",
+      "status": "BOOT_FAILED",
+      "reason": "EXITED_1",
+      "boot_s": 58.17,
+      "log_tail": "Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf'\n0.55.082.412 E llama_model_load: error loading model: vk::CommandBuffer::begin: ErrorDeviceLost\n0.55.082.447 E llama_model_load_from_file_impl: failed to load model\n0.55.082.472 E cmn  common_init_: failed to load model 'F:\\data\\models\\qwen4\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf'\n0.55.082.485 E srv    load_model: failed to load model, 'F:\\data\\models\\qwen4\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf'\n0.55.082.567 I srv    operator(): operator(): cleaning up before exit...\n0.55.289.582 E srv  server_run_i: exiting due to model loading error\n"
+    }
+  ]
+}

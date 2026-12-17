@@ -1,0 +1,149 @@
+[2026-12-16 13:12:57] 
+==============================================================================================
+[2026-12-16 13:12:57] [SOTA] C01_ik_clang_10t_dple_nomtp | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (0x5555500, Fused-MoE, -dple, -ictk q8_0, Sem MTP)
+[2026-12-16 13:12:57]   RAM Livre: 16.06 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:14:00]   [+] Online em 62.63s | RSS inicial=13180.5 MB
+[2026-12-16 13:14:00]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 13:14:16]     [P1:conv_ptbr] ok=True TTFT=1.326s | PP=51.5 t/s | TG=7.72 t/s | loop=False
+[2026-12-16 13:14:34]     [P1:ironia_ptbr] ok=True TTFT=1.133s | PP=63.34 t/s | TG=7.48 t/s | loop=False
+[2026-12-16 13:14:43]     [P1:logica_math] ok=True TTFT=1.819s | PP=34.75 t/s | TG=7.82 t/s | loop=False
+[2026-12-16 13:14:58]     [P1:codigo_py] ok=True TTFT=1.193s | PP=59.12 t/s | TG=9.87 t/s | loop=False
+[2026-12-16 13:14:58]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 13:15:12]     [P2:conv_ptbr] ok=True TTFT=0.946s | PP=77.2 t/s | TG=9.18 t/s | loop=False
+[2026-12-16 13:15:26]     [P2:ironia_ptbr] ok=True TTFT=0.93s | PP=78.43 t/s | TG=9.09 t/s | loop=False
+[2026-12-16 13:15:33]     [P2:logica_math] ok=True TTFT=1.195s | PP=75.16 t/s | TG=10.13 t/s | loop=False
+[2026-12-16 13:15:51]     [P2:codigo_py] ok=True TTFT=0.94s | PP=76.8 t/s | TG=8.52 t/s | loop=False
+[2026-12-16 13:16:12]     [live_chat (KV Quente)] ok=True TTFT=2.407s | PP=69.09 t/s | TG=7.83 t/s
+[2026-12-16 13:16:12]   [=] RESULTADO C01_ik_clang_10t_dple_nomtp: Warm TG=9.23 t/s (Conv=9.13 / Tech=9.32) | Pico=10.13 t/s | PP=76.9 t/s | TTFT=1.003s | LiveChat=7.83 t/s | Acc=0.0% | RSS=14169.7 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 13:16:18] 
+==============================================================================================
+[2026-12-16 13:16:18] [SOTA] C02_ik_clang_10t_dple_rtr_nomtp | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (Fused-MoE + -dple + -rtr Run-Time Repack, Sem MTP)
+[2026-12-16 13:16:18]   RAM Livre: 16.28 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:17:16]   [+] Online em 57.81s | RSS inicial=13103.9 MB
+[2026-12-16 13:17:16]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 13:17:28]     [P1:conv_ptbr] ok=True TTFT=1.519s | PP=48.34 t/s | TG=11.02 t/s | loop=False
+[2026-12-16 13:17:45]     [P1:ironia_ptbr] ok=True TTFT=1.02s | PP=71.37 t/s | TG=7.33 t/s | loop=False
+[2026-12-16 13:17:54]     [P1:logica_math] ok=True TTFT=1.848s | PP=34.07 t/s | TG=8.81 t/s | loop=False
+[2026-12-16 13:18:09]     [P1:codigo_py] ok=True TTFT=0.942s | PP=77.18 t/s | TG=9.86 t/s | loop=False
+[2026-12-16 13:18:09]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 13:18:21]     [P2:conv_ptbr] ok=True TTFT=1.035s | PP=71.46 t/s | TG=11.1 t/s | loop=False
+[2026-12-16 13:18:33]     [P2:ironia_ptbr] ok=True TTFT=1.676s | PP=45.21 t/s | TG=11.57 t/s | loop=False
+[2026-12-16 13:18:40]     [P2:logica_math] ok=True TTFT=0.859s | PP=79.7 t/s | TG=9.34 t/s | loop=False
+[2026-12-16 13:18:58]     [P2:codigo_py] ok=True TTFT=0.948s | PP=81.51 t/s | TG=8.46 t/s | loop=False
+[2026-12-16 13:19:03]     [live_chat (KV Quente)] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s
+[2026-12-16 13:19:03]   [=] RESULTADO C02_ik_clang_10t_dple_rtr_nomtp: Warm TG=10.12 t/s (Conv=11.34 / Tech=8.9) | Pico=11.57 t/s | PP=69.47 t/s | TTFT=1.129s | LiveChat=0.0 t/s | Acc=0.0% | RSS=13103.9 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 13:19:07] 
+==============================================================================================
+[2026-12-16 13:19:07] [SOTA] C03_ik_clang_10t_dple_rtr_fusions_nomtp | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (-dple -rtr -mqkv -muge -rcache, Todas Fusões, Sem MTP)
+[2026-12-16 13:19:07]   RAM Livre: 16.45 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:20:18]   [+] Online em 71.12s | RSS inicial=13104.0 MB
+[2026-12-16 13:20:18]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 13:20:32]     [P1:conv_ptbr] ok=True TTFT=1.113s | PP=63.51 t/s | TG=8.88 t/s | loop=False
+[2026-12-16 13:20:45]     [P1:ironia_ptbr] ok=True TTFT=1.081s | PP=71.85 t/s | TG=10.37 t/s | loop=False
+[2026-12-16 13:20:54]     [P1:logica_math] ok=True TTFT=1.745s | PP=36.82 t/s | TG=7.68 t/s | loop=False
+[2026-12-16 13:21:12]     [P1:codigo_py] ok=True TTFT=1.76s | PP=40.39 t/s | TG=8.76 t/s | loop=False
+[2026-12-16 13:21:12]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 13:21:25]     [P2:conv_ptbr] ok=True TTFT=1.053s | PP=70.1 t/s | TG=9.88 t/s | loop=False
+[2026-12-16 13:21:40]     [P2:ironia_ptbr] ok=True TTFT=0.996s | PP=75.98 t/s | TG=8.69 t/s | loop=False
+[2026-12-16 13:21:46]     [P2:logica_math] ok=True TTFT=1.184s | PP=79.59 t/s | TG=11.31 t/s | loop=False
+[2026-12-16 13:21:59]     [P2:codigo_py] ok=True TTFT=0.897s | PP=81.42 t/s | TG=12.07 t/s | loop=False
+[2026-12-16 13:22:08]     [live_chat (KV Quente)] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s
+[2026-12-16 13:22:08]   [=] RESULTADO C03_ik_clang_10t_dple_rtr_fusions_nomtp: Warm TG=10.49 t/s (Conv=9.29 / Tech=11.69) | Pico=12.07 t/s | PP=76.77 t/s | TTFT=1.032s | LiveChat=0.0 t/s | Acc=0.0% | RSS=13958.1 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 13:22:11] 
+==============================================================================================
+[2026-12-16 13:22:11] [SOTA] C04_ik_clang_10t_dple_rtr_mtp_n1_mtprot | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (-dple -rtr + MTP n=1 p_min=0.50 + -mtprot q4_0)
+[2026-12-16 13:22:11]   RAM Livre: 16.54 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:23:22]   [BOOT FAILED] EXITED_1 em 71.24s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+m_model: ser           = -1, 0
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =     3.10 MiB
+llama_init_from_model: KV self size  =    2.39 MiB, K (q4_0):    1.20 MiB, V (q4_0):    1.20 MiB
+llama_init_from_model: KV self indexer size =    0.71 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.98 MiB
+ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 92274720
+ggml_gallocr_reserve_n: failed to allocate CPU buffer of size 92274688
+llama_init_from_model: failed to allocate compute buffers
+common_speculative_init: failed to create MTP context
+srv          init: failed to initialize recurrent speculative context
+ ERR [                    main] server init failed | tid="29588" timestamp=1797438200 error="recurrent speculative context initialization failed"
+
+[2026-12-16 13:23:26] 
+==============================================================================================
+[2026-12-16 13:23:26] [SOTA] C05_ik_clang_10t_dple_rtr_mtp_n2_pmin55 | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (-dple -rtr + MTP n=2 p_min=0.55 + -mtprot q4_0)
+[2026-12-16 13:23:26]   RAM Livre: 16.42 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:24:37]   [BOOT FAILED] EXITED_1 em 71.72s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+m_model: ser           = -1, 0
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =     3.10 MiB
+llama_init_from_model: KV self size  =    2.39 MiB, K (q4_0):    1.20 MiB, V (q4_0):    1.20 MiB
+llama_init_from_model: KV self indexer size =    0.71 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.98 MiB
+ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 92274720
+ggml_gallocr_reserve_n: failed to allocate CPU buffer of size 92274688
+llama_init_from_model: failed to allocate compute buffers
+common_speculative_init: failed to create MTP context
+srv          init: failed to initialize recurrent speculative context
+ ERR [                    main] server init failed | tid="33364" timestamp=1797438275 error="recurrent speculative context initialization failed"
+
+[2026-12-16 13:24:40] 
+==============================================================================================
+[2026-12-16 13:24:40] [SOTA] C06_ik_clang_10t_dple_rtr_mtp_n2_pmin70 | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (-dple -rtr + MTP n=2 p_min=0.70 Alta Confiança + -mtprot q4_0)
+[2026-12-16 13:24:40]   RAM Livre: 16.56 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:25:52]   [+] Online em 71.54s | RSS inicial=13819.6 MB
+[2026-12-16 13:25:52]   --- Passada 1 (Warm-up Experts) ---
+[2026-12-16 13:26:09]     [P1:conv_ptbr] ok=True TTFT=1.786s | PP=41.78 t/s | TG=7.96 t/s | loop=False | draft=51/86 (59.3%)
+[2026-12-16 13:26:09]     [P1:ironia_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 13:26:12]     [P1:logica_math] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 13:26:14]     [P1:codigo_py] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 13:26:14]   --- Passada 2 (Regime Permanente RAM/VRAM Quente) ---
+[2026-12-16 13:26:16]     [P2:conv_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 13:26:18]     [P2:ironia_ptbr] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 13:26:20]     [P2:logica_math] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 13:26:22]     [P2:codigo_py] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s | loop=False
+[2026-12-16 13:26:26]     [live_chat (KV Quente)] ok=False TTFT=0.0s | PP=0.0 t/s | TG=0.0 t/s
+[2026-12-16 13:26:26]   [=] RESULTADO C06_ik_clang_10t_dple_rtr_mtp_n2_pmin70: Warm TG=0.0 t/s (Conv=0.0 / Tech=0.0) | Pico=7.96 t/s | PP=0.0 t/s | TTFT=99.0s | LiveChat=0.0 t/s | Acc=0.0% | RSS=13819.6 MB | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+[2026-12-16 13:26:30] 
+==============================================================================================
+[2026-12-16 13:26:30] [SOTA] C07_ik_clang_12t_dple_rtr_mtp_n2_pmin60 | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 12T (0x5555550, -dple -rtr + MTP n=2 p_min=0.60 + -mtprot q4_0)
+[2026-12-16 13:26:30]   RAM Livre: 16.57 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:28:03]   [BOOT FAILED] EXITED_3221226505 em 93.57s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+: graph_reuse   = 1
+llama_init_from_model: feod          = 0
+llama_init_from_model: k_cache_hadam = 0
+llama_init_from_model: v_cache_hadam = 0
+llama_init_from_model: split_mode_graph_scheduling = 0
+llama_init_from_model: reduce_type   = f16
+llama_init_from_model: sched_async   = 0
+llama_init_from_model: ser           = -1, 0
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =     3.10 MiB
+llama_init_from_model: KV self size  =    2.39 MiB, K (q4_0):    1.20 MiB, V (q4_0):    1.20 MiB
+llama_init_from_model: KV self indexer size =    0.71 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.98 MiB
+ggml_init: insufficient memory (attempted to allocate 203004360 bytes)
+F:/tools/ik_llama_src/ggml/src/ggml.c:5908: fatal error: ggml_init failed to allocate context block (203004360 bytes)
+
+[2026-12-16 13:28:06] 
+==============================================================================================
+[2026-12-16 13:28:06] [SOTA] C08_ik_clang_10t_ser6_rtr_mtp_mtprot | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (-dple -rtr -ser 6,1 Smart Expert Reduction + MTP n=2 p_min=0.55 + -mtprot q4_0)
+[2026-12-16 13:28:06]   RAM Livre: 16.38 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe
+[2026-12-16 13:29:18]   [BOOT FAILED] EXITED_1 em 71.64s | TDR={'display_4101_count': 0, 'wer_141_count': 0}
+it_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:        CPU KV buffer size =    97.15 MiB
+llama_init_from_model: KV self size  =   26.30 MiB, K (q4_0):   13.15 MiB, V (q4_0):   13.15 MiB
+llama_init_from_model: KV self indexer size =    7.76 MiB (q8_0)
+llama_init_from_model:        CPU  output buffer size =     0.98 MiB
+ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 534404736
+ggml_gallocr_reserve_n: failed to allocate CPU buffer of size 534404704
+llama_init_from_model: failed to allocate compute buffers
+llama_init_from_gpt_params: error: failed to create context with model 'F:\data\models\qwen4\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf'
+ ERR [              load_model] unable to load model | tid="27820" timestamp=1797438558 model="F:\\data\\models\\qwen4\\Huihui-Qwen4-35B-A3B-abliterated.i1-Q2_K.gguf"
+
+[2026-12-16 13:29:22] 
+==============================================================================================
+[2026-12-16 13:29:22] [SOTA] C09_ik_clang_10t_chained_ngram_mtp | ik_llama.cpp Clang23 Haswell | ik_llama Clang23 CPU 10T (Chained 2-Stage: ngram-mod + MTP n=2 p_min=0.55 + -dple -rtr -mtprot q4_0)
+[2026-12-16 13:29:22]   RAM Livre: 16.10 GiB | BIN=F:\tools\ik_llama_clang_build\bin\llama-server.exe

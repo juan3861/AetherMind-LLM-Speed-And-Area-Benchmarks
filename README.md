@@ -8,7 +8,11 @@
 
 ---
 
-> 🛠️ **NOVO — [`GUIA_MESTRE_CONFIGURACAO_HARDWARE.md`](GUIA_MESTRE_CONFIGURACAO_HARDWARE.md):** Matriz equilibrada definitiva de configuração (**GPU Vulkan**, **Híbrido** e **CPU Pura AVX2**) para **todas as escalas de LLMs (`0.36B` a `35B+`)**, incluindo variáveis `GGML_VK_*`, assimetria `-ctk q8_0 -ctv f16`, regras de `--repack` vs `--no-repack` e comandos prontos.
+> 🏆 **NOVO MARCO INDUSTRIAL SOTA 2026 (16/12/2026) — [`Huihui-Qwen4-35B-A3B-abliterated` — Teto Físico de Silício (`qwen4_35b_a3b_industrial_ceiling/`)](qwen4_35b_a3b_industrial_ceiling/):**
+> Saltamos o MoE 35B-A3B de **`4.63 t/s`** para **`14.04–14.38 t/s` sustentados** (**`17.37–17.56 t/s` de pico**, **`0.936s` TTFT**, **`85.06 t/s` Prefill**, **`8/8` experts**, **`0` CJK**, **`0` TDR**) no Xeon E5-2697 v3 + DDR4-2133 Quad-Channel (`43.01–47.51 GB/s` reais em C), atingindo **`74.6%` da banda pura de leitura DDR4** por meio de **6 rodadas empíricas (>50 perfis)**, compilação nativa **`ik_llama.cpp 7b101f5` Clang 23.1.2 ThinLTO**, **Patch C++ Nativo Windows 2 MiB Hardware Large Pages**, **Cirurgia Binária GGUF `190× BF16 → Q6_0_R4` (`-402.56 MiB/tok = -18.75%` de tráfego DDR4)** e otimização OS **VBS/HVCI OFF**.
+> 👉 **[Guia Reprodutível, Patch C++, Scripts & Provas](qwen4_35b_a3b_industrial_ceiling/README.md)** · **[Dossiê Técnico Completo (Rounds 1–6 + Roofline)](DOSSIER_HARDWARE_E_ACELERACAO_QWEN4_SOTA_2026.md)** · **[Painel Visual HTML Consolidado](PAINEL_QWEN4_SOTA_2026_IK_LLAMA.html)**
+
+> 🛠️ **[`GUIA_MESTRE_CONFIGURACAO_HARDWARE.md`](GUIA_MESTRE_CONFIGURACAO_HARDWARE.md):** Matriz equilibrada definitiva de configuração (**GPU Vulkan**, **Híbrido** e **CPU Pura AVX2**) para **todas as escalas de LLMs (`0.36B` a `35B+`)**, incluindo variáveis `GGML_VK_*`, assimetria `-ctk q8_0 -ctv f16`, regras de `--repack` vs `--no-repack` e comandos prontos.
 
 ## 1. Hardware de Referência (Testbed Bare-Metal)
 
@@ -90,6 +94,7 @@ Medições empíricas via `llama-bench` (`pp512` / `tg128`) e `llama-server` (`c
 
 | Arquivo / Pasta | O que Contém |
 | :--- | :--- |
+| **[`qwen4_35b_a3b_industrial_ceiling/`](qwen4_35b_a3b_industrial_ceiling/)** · **[`DOSSIER_HARDWARE_E_ACELERACAO_QWEN4_SOTA_2026.md`](DOSSIER_HARDWARE_E_ACELERACAO_QWEN4_SOTA_2026.md)** · [`PAINEL_QWEN4_SOTA_2026_IK_LLAMA.html`](PAINEL_QWEN4_SOTA_2026_IK_LLAMA.html) | **Teto Industrial de Silício `Huihui-Qwen4-35B-A3B` (Rounds 1–6, >50 perfis):** Patch C++ `ik_llama.cpp 7b101f5` (Windows 2 MiB Large Pages + `IK_ONLY_QUANTIZE_FLOAT`), build Clang 23 ThinLTO, cirurgia binária `190× BF16 → Q6_0_R4` (`-402.56 MiB/tok`), scripts Windows VBS/HVCI OFF, prova Roofline (`14.04 t/s` Chat PT-BR, `17.56 t/s` pico, `0.936s` TTFT) e todos os JSONs/logs brutos. |
 | **[`RELATORIO_OMEGA_HUMAN_CONV_V5.md`](RELATORIO_OMEGA_HUMAN_CONV_V5.md)** · [`human_conv_v5.html`](human_conv_v5.html) | **Arena Conversacional Humana & Velocidade v5 (`20` modelos no KoboldCPP v1.125.1):** `TTFT`, `TG t/s` e naturalidade PT-BR em 3 sessões (`1B` a `26B-A4B`, incl. trio `12B`), com JSON bruto em [`raw_data/proof_omega_human_conv_v5.json`](raw_data/proof_omega_human_conv_v5.json). |
 | **[`RELATORIO_FINALISTAS_5_QUANT_HARDWARE.md`](RELATORIO_FINALISTAS_5_QUANT_HARDWARE.md)** · [`finalistas_5.html`](finalistas_5.html) | **5 Finalistas · Quantizações & RX 580 vs CPU AVX2 (`24` rodadas + A/B `Fiendish 3B`):** Campeão `Human-Like-Qwen2.5-1.5B [Q8_0]` = `100.0/100 @ 36.40 t/s` GPU Vulkan, zero TDR. |
 | **[`GUIA_MESTRE_CONFIGURACAO_HARDWARE.md`](GUIA_MESTRE_CONFIGURACAO_HARDWARE.md)** | **Guia Mestre Prático (GPU, Híbrido e CPU Pura):** matriz equilibrada de flags, variáveis `GGML_VK_*`, KV `f16` vs `q8_0`, `--repack` e comandos prontos para modelos de `0.36B` a `35B+`. |

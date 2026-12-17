@@ -1,0 +1,48 @@
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261216172312
+Nome de Usuário: JUAN-NOVAES-PC\juanp
+Executar como Usuário: JUAN-NOVAES-PC\juanp
+Nome da Configuração: 
+Computador: JUAN-NOVAES-PC (Microsoft Windows NT 10.0.26200.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File F:\AetherMind_Speed_Area_Repo\raw_data\hardware_configs\APLICAR_TURBO_WINDOWS_VBS_OFF_LARGEPAGES.ps1
+ID do Processo: 22880
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== [1/3] VERIFICANDO PRIVILEGIO ADMIN ===
+IS_ADMIN=True | USER=juanp | TIME=2026-12-16 17:23:12
+=== [2/3] DESATIVANDO VBS + HVCI (INTEGRIDADE DA MEMORIA) + HYPERVISOR ===
+A operação foi concluída com êxito.
+A operação foi concluída com êxito.
+A operação foi concluída com êxito.
+A operação foi concluída com êxito.
+A operação foi concluída com êxito.
+BCDEDIT_EXIT=0
+=== [3/3] HABILITANDO LARGE PAGES (SeLockMemoryPrivilege) PARA juanp ===
+USER_SID=<REDACTED_LOCAL_SID>
+
+A tarefa foi concluída com êxito.
+Consulte o log %windir%\security\logs\scesrv.log para obter informações detalhadas.
+
+SECEDIT_EXIT=1
+=== [VERIFICACAO FINAL] ===
+
+EnableVirtualizationBasedSecurity
+---------------------------------
+                                0
+
+
+
+TURBO_WINDOWS_DONE=OK
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261216172315
+**********************
+

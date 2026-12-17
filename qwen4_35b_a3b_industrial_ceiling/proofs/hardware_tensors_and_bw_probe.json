@@ -1,0 +1,166 @@
+{
+  "gguf_analysis": {
+    "gguf_version": 3,
+    "n_tensors": 912,
+    "total_tensor_gib": 23.814,
+    "arch_meta": {
+      "general.architecture": "qwen4exp",
+      "qwen4exp.block_count": 41,
+      "qwen4exp.embedding_length": 2048,
+      "qwen4exp.attention.head_count": 16,
+      "qwen4exp.attention.head_count_kv": 2,
+      "qwen4exp.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+      "qwen4exp.expert_count": 256,
+      "qwen4exp.expert_used_count": 8,
+      "qwen4exp.attention.key_length": 256,
+      "qwen4exp.attention.value_length": 256,
+      "qwen4exp.expert_feed_forward_length": 512,
+      "qwen4exp.expert_shared_feed_forward_length": 512,
+      "qwen4exp.nextn_predict_layers": 1,
+      "qwen4exp.ssm.conv_kernel": 4,
+      "qwen4exp.ssm.state_size": 128,
+      "qwen4exp.ssm.group_count": 16,
+      "qwen4exp.ssm.time_step_rank": 32,
+      "qwen4exp.ssm.inner_size": 4096,
+      "qwen4exp.attention.recurrent_layers": "<array[41]>",
+      "qwen4exp.full_attention_interval": 4,
+      "qwen4exp.attention.indexer.head_count": 4,
+      "qwen4exp.attention.indexer.key_length": 128,
+      "qwen4exp.attention.indexer.top_k": 2048,
+      "qwen4exp.attention.compress_ratios": "<array[41]>",
+      "qwen4exp.embedding_length_per_layer_input": 128,
+      "general.quantization_version": 2,
+      "general.file_type": 10
+    },
+    "tensor_groups": {
+      "moe_routed_experts (_exps)": {
+        "count": 120,
+        "size_mib": 11120.0,
+        "size_gib": 10.859,
+        "types": {
+          "Q3_K": 40,
+          "Q2_K": 80
+        },
+        "samples": [
+          "blk.0.ffn_down_exps.weight [512, 2048, 256] [Q3_K] (110.0 MB)",
+          "blk.0.ffn_gate_exps.weight [2048, 512, 256] [Q2_K] (84.0 MB)",
+          "blk.0.ffn_up_exps.weight [2048, 512, 256] [Q2_K] (84.0 MB)",
+          "blk.1.ffn_down_exps.weight [512, 2048, 256] [Q3_K] (110.0 MB)"
+        ]
+      },
+      "per_layer_embd (PLE)": {
+        "count": 1,
+        "size_mib": 10986.6,
+        "size_gib": 10.729,
+        "types": {
+          "Q4_0": 1
+        },
+        "samples": [
+          "per_layer_token_embd.weight [128, 160003584] [Q4_0] (10986.6 MB)"
+        ]
+      },
+      "attention_and_ssm": {
+        "count": 381,
+        "size_mib": 880.3,
+        "size_gib": 0.86,
+        "types": {
+          "Q4_K": 40,
+          "BF16": 111,
+          "F32": 180,
+          "Q2_K": 50
+        },
+        "samples": [
+          "blk.0.attn_qkv_gate.weight [2048, 12288] [Q4_K] (13.5 MB)",
+          "blk.0.hc_attn_down_inject.weight [8192, 260] [BF16] (4.1 MB)",
+          "blk.0.hc_attn_norm.weight [8192] [F32] (0.0 MB)",
+          "blk.0.hc_attn_up.weight [256, 8192] [BF16] (4.0 MB)"
+        ]
+      },
+      "embd_and_lm_head": {
+        "count": 12,
+        "size_mib": 591.4,
+        "size_gib": 0.578,
+        "types": {
+          "Q6_K": 1,
+          "Q2_K": 1,
+          "Q3_K": 10
+        },
+        "samples": [
+          "output.weight [2048, 248320] [Q6_K] (397.9 MB)",
+          "token_embd.weight [2048, 248320] [Q2_K] (159.1 MB)",
+          "blk.3.attn_output.weight [4096, 2048] [Q3_K] (3.4 MB)",
+          "blk.7.attn_output.weight [4096, 2048] [Q3_K] (3.4 MB)"
+        ]
+      },
+      "norms_and_other": {
+        "count": 168,
+        "size_mib": 363.4,
+        "size_gib": 0.355,
+        "types": {
+          "BF16": 102,
+          "F32": 64,
+          "Q2_K": 2
+        },
+        "samples": [
+          "output_hc_down.weight [8192, 256] [BF16] (4.0 MB)",
+          "output_hc_norm.weight [8192] [F32] (0.0 MB)",
+          "output_hc_up.weight [256, 8192] [BF16] (4.0 MB)",
+          "blk.0.hc_ffn_down_inject.weight [8192, 260] [BF16] (4.1 MB)"
+        ]
+      },
+      "mtp_layer (blk.40.nextn)": {
+        "count": 30,
+        "size_mib": 320.1,
+        "size_gib": 0.313,
+        "types": {
+          "Q2_K": 7,
+          "F32": 11,
+          "Q3_K": 3,
+          "Q4_K": 1,
+          "BF16": 8
+        },
+        "samples": [
+          "blk.40.attn_k.weight [2048, 512] [Q2_K] (0.3 MB)",
+          "blk.40.attn_k_norm.weight [256] [F32] (0.0 MB)",
+          "blk.40.attn_output.weight [4096, 2048] [Q3_K] (3.4 MB)",
+          "blk.40.attn_q.weight [2048, 8192] [Q2_K] (5.2 MB)"
+        ]
+      },
+      "moe_router (gate_inp)": {
+        "count": 40,
+        "size_mib": 80.0,
+        "size_gib": 0.078,
+        "types": {
+          "F32": 40
+        },
+        "samples": [
+          "blk.0.ffn_gate_inp.weight [2048, 256] [F32] (2.0 MB)",
+          "blk.1.ffn_gate_inp.weight [2048, 256] [F32] (2.0 MB)",
+          "blk.2.ffn_gate_inp.weight [2048, 256] [F32] (2.0 MB)",
+          "blk.3.ffn_gate_inp.weight [2048, 256] [F32] (2.0 MB)"
+        ]
+      },
+      "moe_shared_experts (shexp)": {
+        "count": 160,
+        "size_mib": 43.8,
+        "size_gib": 0.043,
+        "types": {
+          "Q3_K": 40,
+          "F32": 40,
+          "Q2_K": 80
+        },
+        "samples": [
+          "blk.0.ffn_down_shexp.weight [512, 2048] [Q3_K] (0.4 MB)",
+          "blk.0.ffn_gate_inp_shexp.weight [2048] [F32] (0.0 MB)",
+          "blk.0.ffn_gate_shexp.weight [2048, 512] [Q2_K] (0.3 MB)",
+          "blk.0.ffn_up_shexp.weight [2048, 512] [Q2_K] (0.3 MB)"
+        ]
+      }
+    }
+  },
+  "ssd_f_probe": {
+    "rand_64k_400ops_mb_s": 152.6,
+    "rand_64k_avg_latency_ms": 0.41,
+    "seq_256mb_mb_s": 1809.9
+  }
+}
